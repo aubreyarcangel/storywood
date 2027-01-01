@@ -19,22 +19,28 @@ interface Props {
   gone?: boolean
   /** It is on the board, and a child drags it off. */
   comesOff?: boolean
+  /** It changes the word, and an ending goes on after it. Both can wait together, and this one counts first. */
+  changes?: boolean
 }
 
 /** A finger that has moved this far, in pixels, is dragging and not tapping. */
 export const DRAG_STARTS_AT = 8
 
-/** Sends the waiting tile back to its place. Only one waits at a time, the last one dropped. */
-let sendBack: (() => void) | undefined
+/** Sends the waiting tile back to its place. Of those put on the board only one waits at a time, the last one dropped, and so it is with those taken off
+ *  and those that change the word. One of each can wait together: a child who takes the e off *hope*, or doubles the p of *hop*, and puts *ing* on while the voice is talking has done both. */
+const sendBack: Partial<Record<'on' | 'off' | 'change', (() => void) | undefined>> = {}
+/** Moves the waiting letter that changes the word to the left, where there is no room for the ending after it. */
+let makeRoom: ((by: number) => void) | undefined
 
 /** A wooden letter. A child can tap it, or drag it onto the element marked `data-drop`, or off it. */
-export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced = 0, hinted = false, gone = false, comesOff = false }: Props) {
+export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced = 0, hinted = false, gone = false, comesOff = false, changes = false }: Props) {
   /** Where the finger went down, and how far from its place the tile was then. */
   const from = useRef<{ finger: Point; offset: Point } | null>(null)
   const dragged = useRef(false)
   const [offset, setOffset] = useState<Point | null>(null)
   const [waiting, setWaiting] = useState(false)
   const tile = useWobble(bounced)
+  const goes = comesOff ? 'off' : changes ? 'change' : 'on'
 
   const goBack = useCallback(() => {
     from.current = null
@@ -48,10 +54,12 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
       // A finger that rests on it now has nothing left to choose when it lifts.
       if (from.current) dragged.current = true
       goBack()
-      onChoose()
+      // The tiles lie in any order, and a change that waited too has to count before its ending.
+      if (goes === 'on') queueMicrotask(onChoose)
+      else onChoose()
     }
     return () => {
-      if (sendBack === goBack) sendBack = undefined
+      if (sendBack[goes] === goBack) sendBack[goes] = undefined
     }
     // Once, when it can count. `onChoose` is new each time this renders.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
@@ -63,7 +71,8 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
   }, [waiting, unheard, goBack])
 
   function press(event: PointerEvent<HTMLButtonElement>) {
-    if (!event.isPrimary || event.button !== 0) return
+    // A tile that is switched off takes no taps, but a browser still tells it about a finger.
+    if (!event.isPrimary || event.button !== 0 || wrong || gone) return
     dragged.current = false
     from.current = { finger: { x: event.clientX, y: event.clientY }, offset: offset ?? { x: 0, y: 0 } }
     event.currentTarget.setPointerCapture(event.pointerId)
@@ -88,10 +97,11 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
     // Where the finger lifted, not where the tile was last drawn: after a fast drag that can be a move behind.
     const finger = { x: event.clientX, y: event.clientY }
     const moved = { x: held.offset.x + finger.x - held.finger.x, y: held.offset.y + finger.y - held.finger.y }
-    const landed = whereItLands(event.currentTarget, finger, moved, comesOff)
+    const landed = whereItLands(event.currentTarget, finger, moved, goes)
     if (landed && !ready) {
-      if (sendBack !== goBack) sendBack?.()
-      sendBack = goBack
+      if (sendBack[goes] !== goBack) sendBack[goes]?.()
+      sendBack[goes] = goBack
+      if (goes === 'change') makeRoom = (by) => setOffset((rest) => rest && { x: rest.x - by, y: rest.y })
       setOffset(landed)
       setWaiting(true)
       retry?.()
@@ -117,7 +127,7 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
       data-hinted={hinted || undefined}
       data-gone={gone || undefined}
       data-dragging={(offset !== null && !waiting) || undefined}
-      data-waiting={waiting || undefined}
+      data-waiting={waiting ? goes : undefined}
       disabled={gone || wrong}
       style={offset ? { transform: `translate(${offset.x}px, ${offset.y}px)` } : undefined}
       onPointerDown={press}
@@ -136,10 +146,10 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
 }
 
 /**
- * How far from its place the tile comes to rest, or nothing if it goes back. One that is put on the board rests over the empty place. One that is
- * taken off rests in the empty place under the board, wherever it was let go, because above it would cover the button that says the question again.
+ * How far from its place the tile comes to rest, or nothing if it goes back. One that is put on the board rests over the empty place, and one that
+ * changes the word over the letter or place nearest to where it was let go, which may be right or not. One that is taken off rests in the empty place under the board, wherever it was let go, because above it would cover the button that says the question again.
  */
-function whereItLands(button: HTMLElement, finger: Point, moved: Point, comesOff: boolean): Point | undefined {
+function whereItLands(button: HTMLElement, finger: Point, moved: Point, goes: 'on' | 'off' | 'change'): Point | undefined {
   const onto = document.querySelector('[data-drop]')
   if (!onto) return undefined
   const [drawn, board] = [button.getBoundingClientRect(), onto.getBoundingClientRect()]
@@ -147,13 +157,29 @@ function whereItLands(button: HTMLElement, finger: Point, moved: Point, comesOff
   const home = new DOMRect(drawn.x - shift.e, drawn.y - shift.f, drawn.width, drawn.height)
   const tile = new DOMRect(home.x + moved.x, home.y + moved.y, home.width, home.height)
   const drop = { finger, tile, home, board }
-  if (comesOff) {
+  if (goes === 'off') {
     // Every board that letters come off has an `OffPlace` under it.
     const off = document.querySelector('[data-off]')
     return off && comesOffBoard(drop) ? over(off, home) : undefined
   }
   if (!landsOn(drop)) return undefined
-  return over(onto.querySelector('[data-next]') ?? onto.querySelector('.slot:not([data-filled])') ?? onto, home)
+  if (goes === 'change') {
+    const away = (place: Element) => Math.abs(over(place, home).x - moved.x)
+    const near = over([...onto.querySelectorAll('.board-letter')].reduce((near, place) => (away(place) < away(near) ? place : near)), home)
+    return beside(near, home, 'on')
+  }
+  return beside(over(onto.querySelector('[data-next]:not(.board-letter:not(.slot))') ?? onto.querySelector('.slot:not(.print, [data-filled])') ?? onto, home), home, 'change')
+}
+
+/** Moved over where a tile of the other kind waits in the same place already, so that a child sees both: a letter goes before the ending. */
+function beside(rest: Point, home: DOMRect, waits: 'on' | 'change'): Point {
+  const other = document.querySelector(`.tile[data-waiting='${waits}']`)?.getBoundingClientRect()
+  const x = home.x + rest.x
+  if (!other || x >= other.right || x + home.width <= other.left) return rest
+  const clear = waits === 'on' ? other.left - home.width : other.right
+  const fits = Math.min(Math.max(clear, 0), innerWidth - home.width)
+  if (fits < clear) makeRoom?.(clear - fits)
+  return { x: fits - home.x, y: rest.y }
 }
 
 /** How far a tile goes from its home to lie in the middle of this. */

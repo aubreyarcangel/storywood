@@ -19,7 +19,17 @@
   ],
   "questions": [
     { "ask": "Where did Kangaroo and her daughter go?", "answer": "lake", "wrong": ["school", "barn", "hill"] },
-    { "ask": "What did Robot unload?", "answer": "truck", "wrong": ["wagon", "boat", "sled"] },
     { "ask": "What did Robot unfold?", "answer": "tent", "wrong": ["rug", "hat", "map"] }
-  ]
+  ],
+  "why": {
+    "ask": "Why did Kangaroo's daughter ask Robot to unload the truck?",
+    "answer": "She wanted him to load it.",
+    "wrong": ["She wanted to stay at home.", "She wanted to hide the bag."],
+    "clue": {
+      "page": 4,
+      "line": "But Robot unloaded it!",
+      "wrong": ["Robot likes to help!", "Kangaroo laughed and laughed."]
+    },
+    "because": "Kangaroo asked Robot to load the truck, but he unloaded it. So her daughter asked him to unload it, and he loaded it!"
+  }
 }

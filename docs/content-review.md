@@ -50,6 +50,13 @@ not check. `npm run check` catches part of this and proves none of it.
    the page that says it has one. What is there at the end is there on every earlier page that shows the same thing.
    Lay all ten pages side by side: count the stack, the boxes or the photos on each, and check that a rug keeps its color.
    Counts add up, a character is never *it*, and the child has just read the words that answer each question.
+   **A question that asks why** (`why` in a story's file) is the one kind whose answer the story does not say. Check that:
+   - the clue is in the words, because the pictures come later, and no page states the answer
+   - the cause runs the right way: painted feet made the spots, and spots do not explain painted feet
+   - every wrong answer is wrong to someone who read the words, and no two wrong ones share a shape that the right one lacks
+   - the clue is not the answer said again (*unrolled his rug on the hill* for *The rug was on a hill*), or there is nothing to work out
+   - only one of the three lines is a clue: try to defend each wrong line as one. And `because` joins that clue to the answer in the answer's own words
+   - nothing gives the clue away before the child looks for it, not even the help after a miss
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.
 8. **Fair across the whole set**, not only line by line. Count who leads, makes, fixes, explores and is brave, and who only helps, dresses up, waits or is
    looked at. Count who is clever, slow, rich, in charge or the joke. Are jobs, and *he* and *she*, shared out? Is anything there because of someone's
@@ -65,6 +72,9 @@ not check. `npm run check` catches part of this and proves none of it.
 10. **Animals that a child can follow.** *He* and *she* are each one animal, and *we* is two or more.
    One kind of animal is not *he* in one lesson and *she* in another: the painter is a fox, a *he*. Nobody can see which animal is a *he*, so no wrong
    picture asks a child to. A *kid* is never beside a goat. The worker is never beside the same plain animal as a wrong answer.
+11. **True books are true.** Every page of a book in `content/stories/` with a `trueLine` lists its sources and the words each one uses. Open each source and find those words. Then read the
+   page as a child would, and check that everything it adds is true as well. A picture is true too: count legs, tusks and fingers at the tip of a trunk, and check the color,
+   the home and what is in season. Follow each trunk from the face to its tip: a baby's once grew into its own chin where the words said its tip was in its mouth. Where the words put its face in the water, its mouth is under it. Check that the ground meets the sky at one height on both sides of an animal.
 
 ## As one journey
 

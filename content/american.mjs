@@ -50,6 +50,9 @@ const LOOKED_UP = {
 /** Said near the vowel of its word and not in it, because this voice then sounds right. Three listeners heard the first three as their words. */
 const TUNED = new Set(['met', 'step', 'send', 'to']); // A quick *to* inside a line is *tuh*.
 
+/** Merriam-Webster has these beside the first way: *owl* with a short uh before the l. The voice's first way is heard as *I'll*. */
+const ALSO_SAID = { owl: 'AW1 AH0 L' };
+
 const bare = (sounds) => sounds.replace(/\d/g, '').split(' ');
 // Americans differ on the vowels of hot and dog, and many use one for both, so either counts.
 const same = (a, b) => a === b || ('AA AO'.includes(a) && 'AA AO'.includes(b));
@@ -118,7 +121,7 @@ function saidWrong(word, phonemes) {
   const sounds = [...phonemes.replace(/[ˈˌːʰ ]/g, '').replace('oʊ', 'O').replace('Oʊ', 'O').replace(/[ɜə]ɹ/g, 'R')]
     .map((one) => (one === 'R' ? 'ER' : (VOICE[one] ?? one.toUpperCase())));
   const ours = sounds.filter((sound, i) => sound !== sounds[i - 1]);
-  return matches(ours, american) ? [] : [`pronounce.json says ${word} as ${phonemes} (${ours.join(' ')}), and American English says ${american}`];
+  return matches(ours, american) || (ALSO_SAID[word] && matches(ours, ALSO_SAID[word])) ? [] : [`pronounce.json says ${word} as ${phonemes} (${ours.join(' ')}), and American English says ${american}`];
 }
 
 /** Beats of a long word that are spelled like a whole word: the end of *lion* is not *on*. Only this exact pair, said this way, is let through. */

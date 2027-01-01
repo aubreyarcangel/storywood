@@ -1,7 +1,7 @@
 {
   "approval": "approved",
   "invitation": "Go and find someone to read to! Or read by yourself.",
-  "invitationNotReady": "This story has some new sounds. Find a grown-up to read it with! Or read by yourself.",
+  "invitationNotReady": "This book has some new sounds. Find a grown-up to read it with! Or read by yourself.",
   "foundSomeone": "I found someone",
   "readAlone": "Read by myself",
   "back": "Back",
@@ -13,6 +13,8 @@
   "lookBack": "Look back",
   "closeLookBack": "Close the story",
   "tryAgain": "Try again, or look back.",
+  "howDoYouKnow": "How do you know? Tap the line that gives you a clue.",
+  "readPageAgain": "Let's read this page again. Look for a clue.",
   "hearPage": "Read it to me",
   "onTheShelf": "It is on your shelf!",
   "listenerAsk": "For the listener: how did the reading go?",
@@ -25,6 +27,7 @@
   "moreStories": "More stories",
   "noMoreStories": "No more stories here right now.",
   "withGrownUp": "With a grown-up",
+  "trueBook": "True book",
   "shelf": "My shelf",
   "emptyShelf": "Read a story and it will live here.",
   "pageOf": "{page} of {pages}"

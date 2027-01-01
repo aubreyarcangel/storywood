@@ -1,5 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { partwayThrough, storyFiles } from './bookmarks'
 import { addChild } from './children'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
@@ -543,4 +544,197 @@ test('missing the questions brings back only patterns that show', async ({ page 
   await readTheCake(page, 'Read by myself', missingAll, ['1', '2'])
   const { patterns } = await recordOf(page)
   expect(Object.keys(patterns).filter((id) => patterns[id].wantsPractice)).toEqual(['a_e'])
+})
+
+/** A child who has read The Colorful Boat and answered its two questions with pictures, so that why is asked next. */
+async function askedWhy(page: Page) {
+  await addChild(page, 'Ada')
+  await page.goto('/#/story/the-colorful-boat')
+  await tap(page, 'Read by myself')
+  const finished = page.getByRole('button', { name: 'I read it!' })
+  while (!(await finished.isVisible())) await tap(page, 'Next')
+  await tap(page, 'I read it!')
+  for (const name of ['owl', 'Next', 'rock', 'Next']) await tap(page, name)
+  await expect(page.getByRole('heading', { name: 'Why did the boat have orange spots?' })).toBeVisible()
+}
+const orangeFeet = 'And Frog had orange paint on his feet.'
+
+test('a child answers why, hears an answer without choosing it, and finds the clue', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await askedWhy(page)
+  await expect.poll(voice.spoken).toContain('Why did the boat have orange spots?')
+  await expectReadable(page)
+  await tap(page, 'Hear it again: The sun made the spots.')
+  await expect.poll(voice.spoken).toContain('The sun made the spots.')
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeHidden()
+  await tap(page, 'Frog hopped on it.')
+  await expectReadable(page)
+  await tap(page, 'Next')
+  await expect.poll(voice.spoken).toContain('How do you know? Tap the line that gives you a clue.')
+  await expectReadable(page)
+  await tap(page, orangeFeet)
+  // Nothing was missed, so nothing is explained.
+  await expect(page.locator('.story-because')).toBeHidden()
+  await tap(page, 'Next')
+  await expect(page.getByText('1 of 10')).toBeVisible()
+  await expect(page.getByRole('img')).toBeVisible()
+})
+
+test('a miss on why or its clue opens the page with the clue, without its picture, and is explained at the end', async ({ page }) => {
+  const voice = await giveVoice(page)
+  const twice = await tapEverythingTwice(page)
+  await askedWhy(page)
+  const again = "Let's read this page again. Look for a clue."
+  await tap(page, 'Owl painted it yellow.')
+  await expect(page.getByText(again)).toBeVisible()
+  await expect(page.locator('.story-text')).toHaveCount(1)
+  await expect(page.locator('.story-text')).toContainText('It had orange spots!')
+  await expect(page.getByRole('img')).toHaveCount(0)
+  await expect.poll(voice.spoken).toContain(again)
+  await expectReadable(page)
+  await tap(page, 'Back')
+  await expect(page.getByRole('button', { name: 'Owl painted it yellow.', exact: true })).toBeDisabled()
+  await tap(page, 'The sun made the spots.')
+  await expect(page.getByRole('button', { name: 'Frog hopped on it.', exact: true })).toHaveClass(/is-answer/)
+  // It holds the clue the child is about to look for.
+  await expect(page.locator('.story-because')).toBeHidden()
+  await tap(page, 'Next')
+  await tap(page, 'They painted all of the boat green.')
+  await tap(page, 'Back')
+  // Partway through, the child stops and comes back.
+  await page.reload()
+  // The question again, and not the line about a page that is closed. A reload empties the list of what was said.
+  await expect.poll(voice.spoken).toContain('How do you know? Tap the line that gives you a clue.')
+  await page.waitForTimeout(300)
+  expect(await voice.spoken()).not.toContain(again)
+  await tap(page, orangeFeet)
+  await expect(page.locator('.story-because')).toContainText('So Frog hopped on the boat')
+  await expect.poll(async () => (await voice.spoken()).join()).toContain('So Frog hopped on the boat')
+  await expectReadable(page)
+  await tap(page, 'Next')
+  await expect(page.getByText('1 of 10')).toBeVisible()
+  await twice.hitNothingNew()
+})
+
+/** Checks that the screen fits sideways at every size, and that the button that goes on is in sight. */
+function fitsEverySize(page: Page) {
+  const { width: own, height: tall } = page.viewportSize()!
+  return async (what: string, goesOn?: string) => {
+    for (const [width, height] of [[own, tall], [1024, 768], [768, 1024], [844, 390], [390, 664], [320, 568]] as const) {
+      await page.setViewportSize({ width, height })
+      // Longer than the smallest phones, and one held sideways, can show at once. There the child scrolls to Next, as in many lessons.
+      const scrolls = goesOn === 'Next' && (width === 320 || height === 390)
+      if (goesOn && !scrolls) {
+        const end = await page.getByRole('button', { name: goesOn, exact: true }).evaluate((button) => button.getBoundingClientRect().bottom)
+        expect.soft(end, `${what} at ${width}`).toBeLessThanOrEqual(height)
+      }
+      expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${what} at ${width}`).toBeLessThanOrEqual(0)
+    }
+    await page.setViewportSize({ width: own, height: tall })
+  }
+}
+
+test('why and its clue fit on every size of screen, with the button that goes on in sight', async ({ page }) => {
+  await giveVoice(page)
+  await askedWhy(page)
+  const { width: own, height: tall } = page.viewportSize()!
+  const fits = fitsEverySize(page)
+  await fits('why')
+  await tap(page, 'Owl painted it yellow.')
+  await fits('the page again', 'Back')
+  // The clue is the last thing on the page.
+  await page.setViewportSize({ width: 844, height: 390 })
+  expect(await page.locator('.story-look-back-pages').evaluate((box) => box.scrollHeight - box.clientHeight)).toBeLessThanOrEqual(0)
+  await page.setViewportSize({ width: own, height: tall })
+  await tap(page, 'Back')
+  await tap(page, 'Frog hopped on it.')
+  await tap(page, 'Next')
+  await tap(page, orangeFeet)
+  await fits('the clue, explained', 'Next')
+})
+
+test('why and its clue fit for every story that asks why, however long their lines are', async ({ page }, info) => {
+  test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
+  test.slow()
+  await giveVoice(page)
+  const answered = { right: true, scored: true }
+  await partwayThrough(page, storyFiles.filter(({ why }) => why), ({ questions, why }) => ({
+    stage: 'questions',
+    question: questions.length,
+    answers: questions.map(() => answered),
+    choices: [...questions, why!, { answer: why!.clue.line, wrong: why!.clue.wrong }].map(({ answer, wrong }) => [answer, ...wrong]),
+  }))
+  const fits = fitsEverySize(page)
+  for (const { id, title, why } of storyFiles) {
+    if (!why) continue
+    await page.goto(`/?${id}#/story/${id}`)
+    await expect(page.getByRole('heading', { name: why.ask })).toBeVisible()
+    await tap(page, why.wrong[0]!)
+    await fits(`${title}: the page again`, 'Back')
+    await tap(page, 'Back')
+    await tap(page, why.answer)
+    await fits(`${title}: why`, 'Next')
+    await tap(page, 'Next')
+    await tap(page, why.clue.line)
+    await expect(page.locator('.story-because')).toBeVisible()
+    await fits(`${title}: the clue, explained`, 'Next')
+  }
+})
+
+test('a true book is told from a story before it is opened, when it opens, and on the shelf', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await addChild(page, 'Ada')
+  await tap(page, 'Treehouse')
+  const cover = page.getByRole('button', { name: /What Can a Trunk Do/ })
+  await expect(cover.getByText('True book')).toBeVisible()
+  await expect(page.getByText('True book')).toHaveCount(1)
+  await expectReadable(page)
+  await cover.click()
+
+  await expect(page.getByText('True book')).toBeVisible()
+  await expect(page.getByText('All of this is true. Real elephants do it!')).toBeVisible()
+  await expect.poll(voice.spoken).toContain('All of this is true. Real elephants do it!')
+  await expect.poll(voice.spoken).toContain('This book has some new sounds. Find a grown-up to read it with! Or read by yourself.')
+  await expectReadable(page)
+  await tap(page, 'Read by myself')
+
+  const finished = page.getByRole('button', { name: 'I read it!' })
+  while (!(await finished.isVisible())) await tap(page, 'Next')
+  await finished.click()
+  for (const answer of ['sun', 'lake', 'elephant-trunk']) {
+    // Four made pictures, and no stand-in among them.
+    await expect(page.locator('.story-choice img')).toHaveCount(4)
+    await expectReadable(page)
+    await tap(page, answer)
+    await tap(page, 'Next')
+  }
+  for (let i = 1; i <= 10; i++) {
+    await expect(page.getByText(`${i} of 10`)).toBeVisible()
+    await expect(page.getByRole('img')).toHaveJSProperty('tagName', 'IMG')
+    await expectReadable(page)
+    await tap(page, 'Next')
+  }
+  await tap(page, 'To the treehouse')
+  const read = page.locator('.shelf-book.is-read')
+  await expect(read.getByText('True book')).toBeVisible()
+  const [book, title, picture, label] = await Promise.all(['', '.shelf-title', '.shelf-cover', '.true-mark'].map((part) => (part ? read.locator(part) : read).boundingBox()))
+  expect(title!.y + title!.height).toBeLessThanOrEqual(book!.y + book!.height)
+  // The animal's face is in the upper part of its picture.
+  expect(label!.y).toBeGreaterThan(picture!.y + picture!.height * 0.6)
+  await expectReadable(page)
+})
+
+test('on the smallest phone, the cover of a true book holds all it says, and the book opens at its top', async ({ page }) => {
+  await giveVoice(page)
+  await page.setViewportSize({ width: 320, height: 568 })
+  await addChild(page, 'Ada')
+  await tap(page, 'Treehouse')
+  const cover = page.getByRole('button', { name: /What Can a Trunk Do/ })
+  await cover.scrollIntoViewIfNeeded()
+  const [book, note] = await Promise.all([cover.boundingBox(), cover.getByText('With a grown-up').boundingBox()])
+  expect(note!.y + note!.height).toBeLessThanOrEqual(book!.y + book!.height)
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+  await cover.click()
+  await expect(page.getByText('True book')).toBeInViewport({ ratio: 1 })
+  expect(await page.evaluate(() => scrollY)).toBe(0)
 })
