@@ -8,8 +8,8 @@
     "before": [
       "Let them read out loud. Storywood stays quiet.",
       "If a word is hard, count to five in your head. Then say it, and let them read on.",
-      "Tap a word if you said it for them, or if they read it as another word. If they fixed it themselves, leave it.",
-      "Stop any time. Hard words are fine."
+      "Tap a word if you said it for them, or if what they read was not that word. If they worked it out or fixed it, leave it.",
+      "Stop any time. Hard words are fine, and so is their own way of saying a sound."
     ],
     "start": "Start",
     "notNow": "Not now",
@@ -19,7 +19,7 @@
     "done": "Done",
     "stop": "Stop here",
     "thanks": "Thank you for reading!",
-    "kept": "Grown-up: what you heard is on your page.",
+    "kept": "Grown-up: what you heard is on the page for grown-ups.",
     "back": "Back to the page for grown-ups",
     "heardOn": "You listened on {day}.",
     "alone": "New words they read with no help",
