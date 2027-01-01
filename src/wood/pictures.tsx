@@ -20,6 +20,7 @@ type Creature =
   | 'chimp' | 'dog' | 'cub' | 'hen'
   | 'beetle' | 'otter' | 'glider' | 'ostrich' | 'ponies' | 'beaver' | 'grasshopper' | 'hare' | 'reindeer' | 'swan' | 'gnu' | 'wren'
   | 'hermit-crab' | 'pheasant' | 'honey-possum' | 'dove' | 'warbler' | 'roller' | 'crocodile' | 'lion' | 'caracal' | 'axolotl' | 'bowerbird' | 'chipmunk'
+  | 'bush-baby' | 'emu' | 'oyster' | 'wolf' | 'yak' | 'polar-bear' | 'okapi' | 'lynx' | 'guinea-pig' | 'chamois' | 'catbird'
   | 'meerkat' | 'seahorse' | 'pelican' | 'narwhal' | 'hamster' | 'dinosaur' | 'rhino' | 'ladybug' | 'buffalo' | 'jellyfish' | 'kiwi' | 'zebra'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
@@ -177,6 +178,16 @@ export const CREATURES: Record<PatternId, Creature> = {
   ture: 'axolotl',
   sion: 'bowerbird',
   age: 'chipmunk',
+  u_uu: 'bush-baby',
+  e_e: 'emu',
+  ear_er: 'oyster',
+  f_to_v: 'wolf',
+  ain: 'yak',
+  ci_ti: 'polar-bear',
+  i_ee: 'okapi',
+  y_i: 'lynx',
+  gu_rh: 'guinea-pig',
+  ch_sh: 'chamois',
   start3: 'springbok',
   igh: 'nightingale',
   y_eye: 'butterfly',
