@@ -463,6 +463,10 @@
     "quick": "after yes 0.88",
     "trunk": "after yes",
     "sticks": "after yes 0.8",
+    "makes": "after yes 0.8",
+    "tips": "after yes 0.8",
+    "stalks": "after yes 0.8",
+    "rests": {"ends": "The word is rests.", "speed": 0.8},
     "bunk": 1.12,
     "chimp": "after yes",
     "path": "after yes",
@@ -3512,6 +3516,8 @@
     "th-i-ng-z": {"slow": 0.65},
     "h-e-l-d": {"slow": 0.75},
     "t-r-u-ng-k-s": {"slow": 0.55},
+    "u-p-s-igh-d": {"slow": 0.55},
+    "r-e-s-t-s": {"slow": 0.65},
     "b-e-n-d": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"}
   }
 }

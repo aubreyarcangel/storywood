@@ -45,3 +45,4 @@ Read this before you record, change a spoken line or change how a word is sounde
 | *Glove*, *olive* and *love* alone were heard as "gloves", "olives" and "loves", and *colt* as "cold" | `tools/voice/listen.py`, run by hand after recording |
 | *Colt* by itself was heard as "cult", until its "oh" was held longer. A pause before it in "Spell colt." then cut off the s, and it was heard as "bell colt" | `tools/voice/listen.py`, run by hand after recording: read what it heard for the whole line, not only the last word |
 | *Sticks* was heard as "stexa", and *trunks* sounded out as "drunks" | "Before new recordings are handed over", steps 1 and 3, in `tools/voice/README.md` |
+| *Makes* was heard as "mix", *tips* as "tipsa", and *upside* sounded out as "oopside" | "Before new recordings are handed over", steps 1 and 3, in `tools/voice/README.md` |
