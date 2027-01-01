@@ -1,0 +1,244 @@
+/* Every rule here starts with .writing. All styles are on every screen, and lessons have .slot and .gap too (`writing.test.ts`). */
+.writing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: clamp(1rem, 3.5vh, 2.25rem);
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* The way out is in the corner. */
+  padding: max(1.25rem, env(safe-area-inset-top)) clamp(1rem, 3vw, 2rem) max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.writing .picking,
+.writing .page-being-written {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.9rem, 3vh, 2rem);
+  width: 100%;
+}
+
+.writing h1.sign {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.writing .ask-row,
+.writing .page-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.writing .pictures {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 38rem, 62vh);
+  max-width: none;
+}
+
+.writing .silly-picture {
+  --wide: min(34vh, 70vw);
+  width: var(--wide);
+}
+/* Safari 15 cannot ask how wide the card is. */
+.writing .silly-picture .scene,
+.writing .leaf-picture .scene {
+  --side: var(--wide);
+}
+@supports (width: 1cqw) {
+  .writing .silly-picture .scene,
+  .writing .leaf-picture .scene {
+    --side: 100cqw;
+  }
+}
+
+/* In the corner across from the way out, so that it is never below the screen or under a letter. */
+.writing .back-a-choice {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  min-width: 7rem;
+  min-height: var(--tap);
+  padding-inline: 1rem;
+  font-size: 1.25rem;
+}
+
+/* The page's line: felt, with the words that are given and hollows for the ones the child writes. */
+.writing .write-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18em 0.3em;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.35em 0.55em 0.4em;
+  border-radius: var(--card-corner);
+  background: var(--felt);
+  box-shadow: inset 0 0 0 3px var(--paper-line), var(--lift);
+  color: var(--on-paper);
+  /* As large as lets the whole sentence stay in one line, or in two on a phone. `--ems` is about how wide it is. */
+  --lines: 1;
+  font-size: clamp(1.4rem, min(8vh, (100vw - 4rem) * var(--lines) / var(--ems)), 4.25rem);
+  line-height: 1.25;
+}
+.writing .write-line[data-made] {
+  box-shadow: inset 0 0 0 5px var(--right-on-paper), var(--lift);
+}
+.writing .write-line .sounded-word {
+  min-height: var(--tap);
+}
+.writing .given {
+  color: var(--on-paper-soft);
+}
+
+.writing .slots {
+  display: flex;
+  gap: 0.1em;
+}
+.writing .slot,
+.writing .gap {
+  height: 1.35em;
+  border-radius: 0.16em;
+}
+.writing .slot {
+  display: grid;
+  place-items: center;
+  width: 0.95em;
+  padding-bottom: 0.12em;
+  background: var(--hollow);
+  outline: 2px dashed var(--hollow-edge);
+  outline-offset: -5px;
+}
+.writing .slot[data-filled] {
+  background: var(--tile);
+  outline: 0;
+  color: var(--ink);
+}
+.writing .gap {
+  width: calc(var(--letters) * 0.8em);
+  border-bottom: 4px solid var(--paper-line);
+  border-radius: 0;
+}
+.writing .slot[data-next],
+.writing .gap[data-next],
+.writing .period[data-next] {
+  border: 5px solid var(--lantern-bright);
+  border-radius: 0.16em;
+  outline: 0;
+  background: var(--hollow-next);
+}
+
+/* The period stays with its word when the line wraps. */
+.writing .last-word {
+  display: inline-flex;
+  align-items: center;
+}
+.writing .period[data-next] {
+  width: 0.7em;
+  height: 1.35em;
+  margin-left: 0.15em;
+}
+
+.writing .tray-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+}
+.writing .tray-row .tray {
+  --gap: clamp(0.4rem, 2vw, 1.5rem);
+  --beside: 10rem;
+  flex-wrap: nowrap;
+  gap: var(--gap);
+  min-height: 0;
+}
+/* All in one row, however many there are, so that nobody has to look for a letter. */
+.writing .tray-row .tile {
+  --room: calc((100vw - 2rem - var(--beside) - (var(--tiles) - 1) * var(--gap)) / var(--tiles));
+  min-width: min(clamp(4.6rem, 17vh, 8.5rem), var(--room));
+  padding-inline: 0.15em;
+  font-size: clamp(1.6rem, min(10vh, var(--room) * 0.72), 5.5rem);
+}
+.writing .tray-row .sign {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.writing.my-book {
+  justify-content: start;
+}
+.writing .leaves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  width: min(100%, 44rem, 80vh);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.writing .leaf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  width: 100%;
+  aspect-ratio: 1.2;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--felt);
+  box-shadow: inset 0 0 0 3px var(--paper-line), var(--lift);
+  color: var(--on-paper);
+  font-size: clamp(0.95rem, 2.2vw, 1.4rem);
+  line-height: 1.25;
+}
+.writing .leaf-picture {
+  --wide: min(20vh, 22vw, 12rem);
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: 1;
+  container-type: size;
+  border-radius: 0.9rem;
+  background: var(--picture-card);
+}
+.writing .leaf.is-empty {
+  border: 4px dashed var(--paper-line);
+  background: rgb(18 43 36 / 45%);
+  box-shadow: none;
+}
+
+@media (max-width: 37.5rem) {
+  .writing .tray-row {
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .writing .tray-row .tray {
+    --beside: 0rem;
+  }
+  .writing .write-line {
+    --lines: 1.7;
+  }
+  .writing .write-line .sounded-word {
+    min-height: 3rem;
+  }
+  .writing .back-a-choice {
+    min-width: 5rem;
+    padding-inline: 0.5rem;
+    font-size: 1.1rem;
+  }
+  .writing .silly-picture {
+    --wide: 21vh;
+  }
+  /* Below the way out. */
+  .writing .picking {
+    padding-top: 3.5rem;
+  }
+}
