@@ -26,6 +26,8 @@ export type Route =
   | { place: 'grown-ups' }
   /** The homepage, which says what Storywood is. */
   | { place: 'about' }
+  /** Questions on words that sound the same, to try before their lesson is finished. */
+  | { place: 'sound-alikes' }
   /** The reading sheets to print, or one of them. */
   | { place: 'sheets'; id?: string }
 
@@ -37,7 +39,7 @@ export function parseRoute(hash: string): Route {
   if (place === 'letters' && id) return { place, id }
   if (place === 'sentences' || place === 'words' || place === 'sheets') return id ? { place, id } : { place }
   if (place === 'check' && id) return { place, id }
-  if (place === 'treehouse' || place === 'mix' || place === 'starting-check' || place === 'letter-check' || place === 'letter-garden' || place === 'children' || place === 'grown-ups' || place === 'about') return { place }
+  if (place === 'treehouse' || place === 'mix' || place === 'starting-check' || place === 'letter-check' || place === 'letter-garden' || place === 'children' || place === 'grown-ups' || place === 'about' || place === 'sound-alikes') return { place }
   return { place: 'wood' }
 }
 

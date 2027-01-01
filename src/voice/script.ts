@@ -13,6 +13,7 @@ import { halvesToSpell, partsSaid } from '../content/split'
 import { allAloud, aloudLines } from '../content/letter-aloud'
 import { isLive } from '../content/optional'
 import { readToLines, wordsToReadTo } from '../content/read-to-someone'
+import { allSoundAlikes } from '../content/sound-alikes'
 import { allStories, lines as storyLines } from '../content/stories'
 import { wordsIn } from '../content/story'
 import { allTrickyWordPractice } from '../content/tricky-word-practice'
@@ -102,8 +103,9 @@ export function fullScript(content = everything): Script {
   const letters = allLetterLessons.flatMap(saidInLetters)
   const aloud = saidAloud()
   const start = saidInLetterCheck()
-  const byContent = [...saidIn(content), ...letters, ...start, ...aloud]
-  const mustHave = new Set([...saidIn(onLiveSite(content)), ...(lettersLive ? [...letters, ...start, ...(isLive('letter-aloud.json') ? aloud : [])] : []), ...shared()].map(clipKey))
+  const alikes = saidInSoundAlikes()
+  const byContent = [...saidIn(content), ...letters, ...start, ...aloud, ...alikes]
+  const mustHave = new Set([...saidIn(onLiveSite(content)), ...(lettersLive ? [...letters, ...start, ...(isLive('letter-aloud.json') ? aloud : [])] : []), ...(isLive('sound-alikes.json') ? alikes : []), ...shared()].map(clipKey))
   return {
     all: onceEach([...byContent, ...shared(), ...writtenOut()]),
     mayWait: new Set(byContent.map(clipKey).filter((key) => !mustHave.has(key))),
@@ -153,6 +155,15 @@ const saidAloud = (): Speech[] => [
   ...Object.values(aloudLines).map(sayLine),
   ...[...allAloud.values()].flatMap(({ together, alone }) => [together, ...alone]).flatMap(wordAndSounds),
 ]
+
+/** Everything a child can hear in the questions on words that sound the same. */
+function saidInSoundAlikes(): Speech[] {
+  const { rule, begin, hint, pairs } = allSoundAlikes
+  return [
+    ...[rule, begin, hint, line('lessonTap'), line('done'), ...pairs.flatMap(({ meets }) => meets ?? [])].map(sayLine),
+    ...pairs.flatMap(({ words }) => words).flatMap(({ word, means, sentence }) => [sayWord(word), sayLine(means), sayLine(sentence), sayLine(line('yes', word))]),
+  ]
+}
 
 /** Everything a child can hear in the letter check, besides the lines that every check has. */
 const saidInLetterCheck = (): Speech[] => [sayLine(letterStartLines.begin), sayLine(letterLines.tap), ...letterCheckQuestions.map(({ letter }) => saySound(soundOfLetter(letter)))]

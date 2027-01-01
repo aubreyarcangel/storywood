@@ -13,6 +13,7 @@ import pieces from '../../content/pieces.json'
 import readTo from '../../content/read-to-someone.json'
 import sheets from '../../content/reading-sheets.json'
 import byBeats from '../../content/spelling-by-beats.json'
+import soundAlikes from '../../content/sound-alikes.json'
 import splittingLines from '../../content/splitting-lines.json'
 import practice from '../../content/tricky-word-practice.json'
 import wordBook from '../../content/word-book-lines.json'
@@ -39,6 +40,7 @@ const files: Readonly<Record<OptionalFile, { approval: string; waitsFor?: string
   'helping.json': helping,
   'letter-aloud.json': letterAloud,
   'homepage.json': homepage,
+  'sound-alikes.json': soundAlikes,
 }
 
 /** Whether the live site has what is in this file. */

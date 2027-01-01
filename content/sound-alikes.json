@@ -1,0 +1,23 @@
+{
+  "approval": "draft",
+  "waitsFor": "owner",
+  "note": "Words that sound the same and are spelled two ways, for lesson 102. \"meets\" introduces a pair, the meaning follows a tap, and the sentence is read whole while the child sees it with a gap.",
+  "rule": "The spelling tells you what the word means.",
+  "begin": "Read the whole sentence, and think about what fits.",
+  "hint": "They sound the same. Think about what the sentence means.",
+  "pairs": [
+    {
+      "meets": "Here are two words. They sound the same, but we spell them two ways.",
+      "words": [
+        { "word": "sea", "means": "That word means the big water.", "sentence": "The whale swims in the sea.", "picture": "sea" },
+        { "word": "see", "means": "That word is what your eyes do.", "sentence": "I can see the moon.", "picture": "see" }
+      ]
+    },
+    {
+      "words": [
+        { "word": "eight", "means": "That word is a number.", "sentence": "I can count to eight.", "picture": "eight" },
+        { "word": "ate", "means": "That word tells about eating.", "sentence": "The rabbit ate the leaf.", "picture": "ate" }
+      ]
+    }
+  ]
+}

@@ -62,6 +62,7 @@
     }
   },
   "sounds": [
+    "v",
     "z"
   ],
   "words": [
@@ -124,7 +125,7 @@
       "steps": [
         {
           "word": "leaves",
-          "decoy": "mes"
+          "decoy": "fes"
         }
       ]
     },
@@ -133,7 +134,7 @@
       "steps": [
         {
           "word": "loaves",
-          "decoy": "mes"
+          "decoy": "fes"
         }
       ]
     },
@@ -142,7 +143,7 @@
       "steps": [
         {
           "word": "shelves",
-          "decoy": "mes"
+          "decoy": "fes"
         }
       ]
     },
@@ -151,7 +152,7 @@
       "steps": [
         {
           "word": "scarves",
-          "decoy": "mes"
+          "decoy": "fes"
         }
       ]
     },
@@ -160,7 +161,7 @@
       "steps": [
         {
           "word": "wolves",
-          "decoy": "mes"
+          "decoy": "fes"
         }
       ]
     }

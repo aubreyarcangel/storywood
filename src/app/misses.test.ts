@@ -9,6 +9,7 @@ const { catalog } = await import('./saving')
 const { addToRecord, emptyRecord, isPatternHard, letterLessonToRepeat, mixFor, nextInStartingCheck, nextLetterLesson, suggest, trickyWordBack } = await import('../record')
 const { nextInLetterCheck } = await import('../activities/letter-check/rules')
 const { letterCheckQuestions } = await import('../content/letter-start')
+const { isLive } = await import('../content/optional')
 const { wordsAreTooSoon } = await import('../activities/starting-check/tooSoon')
 
 /*
@@ -146,6 +147,14 @@ const activities = {
       const after = play(record, 2, { type: 'tricky word asked', word: 'the', answer: 'missed' })
       expect(after.trickyWordChecks!.the!.wantsPractice).toBe(true)
       expect(trickyWordBack(after, () => true, day(3))).toEqual({ word: 'the', how: 'practice' })
+    },
+  },
+  // An example to try, which saves nothing. Before the live site has these questions, a miss must be kept as the pairs' are.
+  'sound-alikes': {
+    sends: [],
+    instead: 'is not on the live site',
+    missesEverything() {
+      expect(isLive('sound-alikes.json')).toBe(false)
     },
   },
   'word-book': 'asks nothing',
