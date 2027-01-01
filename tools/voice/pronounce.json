@@ -3919,6 +3919,7 @@
     "w-u-n": {"slow": 0.55},
     "t-r-u-ng-k-s": {"slow": 0.55},
     "b-e-n-d": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"},
+    "k-r-u-s-t": {"slow": 0.55},
     "s-l-ee-p-er": {"slow": 0.55},
     "r-igh-d-er-z": {"slow": 0.55},
     "k-uh-n-d-u-k-t-er": {"slow": 0.55, "stress": 2, "vowel": "ə"},
@@ -3965,7 +3966,6 @@
     "n-ay-m": {"slow": 0.55},
     "b-l-a-ng-k-uh-t": {"slow": 0.65, "uh": "ᵻ"},
     "p-o-m-p-o-m": {"slow": 0.75},
-    "k-r-u-s-t": {"slow": 0.55},
     "r-e-s-t-s": {"slow": 0.65}
   }
 }
