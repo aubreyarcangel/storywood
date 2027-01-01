@@ -70,6 +70,15 @@ const BEFORE_THEIR_LESSON: ReadonlySet<string> = new Set([
   'stomach', 'sunnier', 'thread', 'tough', 'umbrella', 'unroll', 'unrolled',
 ])
 
+/** The `order` of the last lesson before the set that starts with the u of *bush*. */
+const LAST_BEFORE_BUSH = 90
+/** The same for the lessons after that one: *puppies* was read long before the i of *pizza*. */
+const BEFORE_BUSH: ReadonlySet<string> = new Set([
+  'babies', 'bunnies', 'candies', 'chef', 'cities', 'early', 'fluffier', 'fluffiness', 'full', 'funnier', 'funniest', 'guitar', 'happier', 'happiest',
+  'happiness', 'heard', 'leaves', 'lollipop', 'luckiest', 'machine', 'parties', 'pennies', 'piano', 'ponies', 'pull', 'puppies', 'push', 'put',
+  'radio', 'rhymes', 'sillier', 'silliest', 'silliness', 'sleepiness', 'sugar', 'sunnier', 'themselves', 'these',
+])
+
 /** Words that start like *unlock* or *dislike*, with nothing added in front. */
 const ONLY_LOOKS_LIKE_UN: ReadonlySet<string> = new Set(['under', 'dish', 'dishes', 'disk'])
 
@@ -92,6 +101,7 @@ export function patternsIn(text: string, home?: PatternId): PatternId[] {
   const all = patternFiles
     .filter((pattern) => !('choosesSpelling' in pattern) && counts(pattern))
     .filter(({ id, order }) => id === home || order <= LAST_OF_FIRST || !BEFORE_THEIR_LESSON.has(text))
+    .filter(({ id, order }) => id === home || order <= LAST_BEFORE_BUSH || !BEFORE_BUSH.has(text))
     .map((pattern) => ({ pattern, at: partsTaught(found, { spellings: pattern as Spellings, sounds: pattern.sounds }) }))
     .filter(({ at }) => at.length > 0)
   const taughtBy = (id: PatternId) => all.find(({ pattern }) => pattern.id === id)?.at ?? []

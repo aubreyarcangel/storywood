@@ -50,7 +50,7 @@ describe('which sentences can be built', () => {
   // "The dog can dig in the sun" and "The dog in the sun can dig" are both right.
   it('has no place that could move next to who or what is there', () => {
     const couldMove = allSentences.filter((sentence) => extraWords(sentence).length > 0 && / (in|on|under) the \w+\.$/.test(sentence.text))
-      .filter(({ text }) => !/^((The|This|That|My|Four|Eight|Twelve)( \w+){1,2} (is|are)|(He|She|I|We|They)|\w+'(s|re)|I am) (is |are )?(in|on|under) the \w+\.$/.test(text))
+      .filter(({ text }) => !/^((The|This|That|These|My|Four|Eight|Twelve)( \w+){1,2} (is|are)|(He|She|I|We|They)|\w+'(s|re)|I am) (is |are )?(in|on|under) the \w+\.$/.test(text))
     expect(couldMove.map(({ text }) => text)).toEqual([])
   })
 

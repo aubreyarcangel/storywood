@@ -5,7 +5,7 @@
   "grade": "2",
   "label": "-ain",
   "spokenName": "a, i, n at the end, as in mountain.",
-  "clearing": "long-words",
+  "clearing": "short-vowels",
   "example": "mountain",
   "graphemes": [
     "ai n"
@@ -179,7 +179,7 @@
       "steps": [
         {
           "word": "certainly",
-          "decoy": "ed"
+          "decoy": "ay"
         }
       ]
     }

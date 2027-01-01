@@ -537,9 +537,73 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The baker can measure the milk. | drink, rope |  |
 | The sheep measured the door. | painted, bed |  |
 | The treasure is under the tree. | banana, in, bridge |  |
+| The frog is behind the bush. | on, rock |  |
+| The moose can push the cart. | paint, sled |  |
+| The goat has a bowl of pudding. | popcorn, cup |  |
+| The sheep can pull the wagon. | wash, boat |  |
+| The pushcart is full of apples. | boat, books, bed |  |
+| The sugar is in the bowl. | lemon, jar, popcorn |  |
+| The athlete has a blue ball. | bell |  |
+| The trapeze is in the barn. | tractor, tent, train |  |
+| The owl can complete the puzzle. | paint, quilt |  |
+| The path is made of concrete. | bench, wood, shells |  |
+| The centipede has many socks. | hats, two |  |
+| The pearl is in the shell. | bell, cup, under |  |
+| The earthworm is under the leaf. | log |  |
+| The seeds are in the earth. | shells, bag, cup |  |
+| The mouse searched for the pearl. | map, hat |  |
+| The crab has three pearls. | six, keys |  |
+| The cat heard the bell. | painted, drum |  |
+| The frogs learn at school. | play, camp | The frogs at school learn. |
+| The pearls are on the string. | bells, plate, keys |  |
+| The leaves are in the basket. | seeds, bag, shells |  |
+| The books are on the shelves. | cups, stairs |  |
+| The baker has three loaves. | six |  |
+| The sheep have blue scarves. | socks |  |
+| The shelves are by the door. | boots, couch |  |
+| The yellow leaves are on the path. | boots, slide | The leaves are yellow on the path. The leaves on the path are yellow. |
+| The wolves paint the shelves. | wash, stairs |  |
+| The loaves are in the oven. | muffins, basket, pies |  |
 | The package is on the bench. | pancake, pickle, bed |  |
 | The rabbit has a cabbage. | cupcake, candle |  |
 | The village is by the lake. | tent, wagon, road | The lake is by the village. |
 | The mouse is in the cottage. | tent |  |
 | The hippo has yellow luggage. | blue, mittens |  |
 | The cabbage is bigger than the pig. | cupcake |  |
+| The captain has a blue bell. | drum |  |
+| The fountain is in the park. | swing, barn, slide |  |
+| The cat is behind the curtain. | couch, door |  |
+| The captain can steer the ship. | wash, tractor |  |
+| The curtains are yellow. | boots, blue, chairs |  |
+| The mouse sat by the fountain. | danced, tent | The mouse by the fountain sat. |
+| The electrician can fix the lamp. | paint, clock |  |
+| The magician is in the tent. | barn |  |
+| The boat is by the glacier. | sled, barn, tree | The glacier is by the boat. |
+| The pizza is on the plate. | cupcake, box |  |
+| The taxi is yellow. | sled, blue, train |  |
+| The kiwi is in the bowl. | lemon, hat, under |  |
+| The frog has a slice of pizza. | cake, melon |  |
+| The taxi is by the school. | tractor, lake, bike | The school is by the taxi. |
+| The confetti is on the floor. | pencil, bed |  |
+| The skis are by the door. | boots, bed, bikes |  |
+| The pig has a bowl of macaroni. | apples, wagon |  |
+| The gymnast is on the mat. | clock |  |
+| The gym has a blue door. | barn, roof |  |
+| The cub can ride a bicycle. | fix, sled |  |
+| The lynx can play the cymbals. | paint, flute |  |
+| The tricycle is blue. | wagon, sled |  |
+| The cymbals are under the table. | books, chair |  |
+| The gymnasts jump over the bench. | climb, log |  |
+| The rhino can play the guitar. | piano, fix |  |
+| The rhino is in the tub. | tent |  |
+| The guitar is on the chair. | drum, bed |  |
+| The guide is on the bridge. | road |  |
+| The guests are at the door. | boxes, table, bikes |  |
+| The machine makes bubbles. | toast |  |
+| The cow has a blue parachute. | kite |  |
+| The pig has a mustache. | scarf, backpack |  |
+| The chef can stir the pudding. | smell, salad |  |
+| The parachute is on the grass. | kite, road, ball |  |
+| The robot can fix the machine. | paint, fence |  |
+| The chefs are in the kitchen. | bikes, tent, drums |  |
+| The pistachio is on the plate. | potato, leaf |  |

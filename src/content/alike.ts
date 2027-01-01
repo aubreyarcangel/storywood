@@ -46,6 +46,17 @@ export const LOOK_ALIKES: readonly (readonly PatternId[])[] = [
   ['ful', 'ly', 'ness'],
   ['le', 'el_al'],
   ['tion', 'ture', 'sion'],
+  ['oobook', 'u_uu'],
+  ['a_e', 'o_e', 'i_e', 'u_e', 'e_e'],
+  ['ear', 'ear_er', 'er'],
+  ['y_to_i', 'f_to_v'],
+  ['ai', 'ain'],
+  ['tion', 'ain'],
+  ['tion', 'ci_ti', 'sion'],
+  ['y_ee', 'i_ee'],
+  ['y_eye', 'y_i', 'y_ee'],
+  ['kn', 'gu_rh', 'wr'],
+  ['ch', 'ch_k', 'ch_sh'],
 ]
 
 /** Patterns that are like no other. Every pattern is here or in a set above, so that a new one is not forgotten. */
