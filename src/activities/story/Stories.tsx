@@ -14,6 +14,8 @@ interface Props extends ActivityProps {
   storyId: string | null
   /** How many words are in the word book. */
   wordsMade: number
+  /** True when the child has a book of their own to write in. */
+  hasOwnBook: boolean
   /** The stories the child can read alone and has not read, in the order to offer them. */
   toRead: readonly StoryId[]
   /** The patterns whose nests show. Only these can come back for practice. */
@@ -27,7 +29,7 @@ interface Props extends ActivityProps {
 }
 
 /** The treehouse, and whichever story the child has open. */
-export function Stories({ record, report, onLeave, storyId, wordsMade, toRead, showing, grades, onGrades, readAgain, go }: Props) {
+export function Stories({ record, report, onLeave, storyId, wordsMade, hasOwnBook, toRead, showing, grades, onGrades, readAgain, go }: Props) {
   const story = stories.find(({ id }) => id === storyId)
 
   if (!story) {
@@ -42,6 +44,7 @@ export function Stories({ record, report, onLeave, storyId, wordsMade, toRead, s
         onOpen={({ id }) => go({ place: 'story', id })}
         wordsMade={wordsMade}
         onWords={() => go({ place: 'words' })}
+        onOwnBook={hasOwnBook ? () => go({ place: 'my-book' }) : undefined}
         onLeave={onLeave}
       />
     )

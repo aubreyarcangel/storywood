@@ -2,6 +2,8 @@ import { allStories } from '../content/stories'
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import type { Answer, PatternId, ReadingRecord, RecordEvent } from '../record'
+import { isSpelled, litTile, startSpelling, tryTile } from '../activities/questions/spelling'
+import { everyScene, spellingOf } from '../activities/writing/pages'
 
 vi.stubGlobal('window', { localStorage: { getItem: () => null, setItem: () => {} } })
 vi.stubGlobal('addEventListener', () => {})
@@ -147,6 +149,25 @@ const activities = {
       const after = play(record, 2, { type: 'tricky word asked', word: 'the', answer: 'missed' })
       expect(after.trickyWordChecks!.the!.wantsPractice).toBe(true)
       expect(trickyWordBack(after, () => true, day(3))).toEqual({ word: 'the', how: 'practice' })
+    },
+  },
+  // The owner chose that nothing in it is scored. So the help is all in the activity.
+  writing: {
+    sends: [],
+    instead: 'is shown each right letter, and finishes the page with nothing counted against them',
+    missesEverything() {
+      const { who, relation, place } = everyScene[0]!
+      for (const piece of [who, place]) {
+        const { word, tiles } = spellingOf(piece)
+        let spelling = startSpelling(word.text, tiles)
+        const wrong = () => tiles.findIndex((letter, at) => letter !== word.text[spelling.landed.length] && !spelling.landed.includes(at))
+        spelling = tryTile(tryTile(spelling, wrong()), wrong())
+        while (!isSpelled(spelling)) spelling = tryTile(spelling, litTile(spelling)!)
+      }
+      const before = play(emptyRecord(), 1, ...lesson(first))
+      const { pagesWritten, ...rest } = play(before, 1, { type: 'page written', page: { id: 'one', who: who.id, relation, place: place.id } })
+      expect(pagesWritten).toHaveLength(1)
+      expect(rest).toEqual(before)
     },
   },
   'word-book': 'asks nothing',

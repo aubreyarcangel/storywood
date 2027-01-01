@@ -33,6 +33,7 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | Negative or rude words, and wrong tiles that make them | `content/check.mjs`, `kind-words.test.ts` |
 | A picture or a line was unkind with no bad word in it: a hen in a net | read-through |
 | "Negative" was read too narrowly, so stereotypes, royalty and people came out one at a time, after the owner objected to each | `docs/what-storywood-is.md`, content 1 and 8 |
+| A page to write had a bus, where both *in* and *on* are right, so a right answer would have gone back (found in the mock-up) | `writing.test.ts` for the bus, ship and plane, content 2 for others |
 | Building a sentence let a truck go on a pig, by the extra word *on* | `build.test.ts` |
 | Two chimps were told apart by brown and black | content 1 and 9 |
 | A wrong picture showed two animals singing where they also seemed to wait, as the sentence says | content 2 |

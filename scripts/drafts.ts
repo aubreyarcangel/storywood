@@ -5,7 +5,7 @@
  *
  * The live site stops before the first pattern that is a draft or waits for something, and a story waits until every pattern it uses is live.
  * It has everything for learning letters or none of it. A draft pattern, sentence, story, picture piece, or `teaching`, `splitting`, `twoMoves` or `squeezing` part of a pattern is left out of the live site, and so are
- * building sentences, tricky words coming back, the mix, the reading sheets to print, those that mix lessons, the cheers after a right answer, the word book, the
+ * building sentences, tricky words coming back, the mix, the reading sheets to print, those that mix lessons, the cheers after a right answer, the word book, writing, the
  * words whose meaning is explained, and the lines that only those parts use, `lesson-lines.json`, `splitting-lines.json` and `spelling-by-beats.json`. Other buttons and spoken lines cannot be left out,
  * because the screens need them. So while any of those is a draft, no pattern is ready, a live pattern has no
  * approved sentence, or it is in a clearing whose name is a draft, the live site will not build, and Vercel keeps showing the version

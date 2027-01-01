@@ -1,14 +1,27 @@
 /** A sheet as a one-page PDF, for the home screen app: `window.print()` does nothing there, but its share sheet has a Print of its own. */
-import { layOut, TALL, WIDE } from './layout'
-import type { ReadingSheet } from './sheet'
+import { TALL, WIDE, type Mark } from './layout'
 
 /** US Letter in points, 72 to an inch. The sheet sits half an inch in from the top and the sides. */
 const LETTER = { wide: 612, tall: 792, margin: 36 }
 /** Dots for each CSS pixel. This makes 240 to an inch. */
 const SHARP = 2.5
 
+/** A piece of a picture on a sheet, in the units of its own drawing. */
+export interface Drawn {
+  image: CanvasImageSource
+  x: number
+  y: number
+  width: number
+  height: number
+  /** The shape it shows through. */
+  shape: string | undefined
+  /** Where the drawing is on the sheet, and the square of the drawing that shows there. */
+  on: { x: number; y: number; side: number }
+  from: { x: number; y: number; side: number }
+}
+
 /** Draws at once, without waiting for anything, because an iPad only opens the share sheet straight after a tap. */
-export function pdfOf(sheet: ReadingSheet): Uint8Array<ArrayBuffer> {
+export function pdfOf(marks: readonly Mark[], pictures: readonly Drawn[] = []): Uint8Array<ArrayBuffer> {
   const canvas = document.createElement('canvas')
   canvas.width = WIDE * SHARP
   canvas.height = Math.ceil(TALL * SHARP)
@@ -19,7 +32,18 @@ export function pdfOf(sheet: ReadingSheet): Uint8Array<ArrayBuffer> {
   pen.fillStyle = 'black'
   pen.lineWidth = 1.5
   const family = getComputedStyle(document.documentElement).getPropertyValue('--font-reading')
-  for (const mark of layOut(sheet)) {
+  for (const { image, x, y, width, height, shape, on, from } of pictures) {
+    const scale = (SHARP * on.side) / from.side
+    pen.save()
+    pen.setTransform(scale, 0, 0, scale, SHARP * on.x - from.x * scale, SHARP * on.y - from.y * scale)
+    pen.beginPath()
+    pen.rect(from.x, from.y, from.side, from.side)
+    pen.clip()
+    if (shape) pen.clip(new Path2D(shape))
+    pen.drawImage(image, x, y, width, height)
+    pen.restore()
+  }
+  for (const mark of marks) {
     pen.setTransform(SHARP, 0, 0, SHARP, mark.x * SHARP, mark.y * SHARP)
     if ('path' in mark) {
       pen.stroke(new Path2D(mark.path))

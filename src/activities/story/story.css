@@ -586,11 +586,16 @@
   font-size: 0.7em;
 }
 
-/* The child's own book, always in the same corner and covered in felt, so that it does not look like a story. */
-.word-book-cover {
+/* The child's own books, always in the same corner and covered in felt, so that they do not look like stories. */
+.own-books {
   position: absolute;
   top: max(1rem, env(safe-area-inset-top));
   right: max(1rem, env(safe-area-inset-right));
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+.own-book-cover {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -603,15 +608,31 @@
   color: var(--on-dark);
   text-align: left;
 }
-.word-book-cover .icon {
+.own-book-cover .icon {
   width: 2.25rem;
   margin-left: 0.25rem;
 }
-.word-book-title {
+.own-book-title {
   display: block;
   font-size: 1.4rem;
   font-weight: 700;
   line-height: 1.2;
+}
+
+/* Both fit beside the way out on a phone. */
+@media (max-width: 37.5rem) {
+  .own-books {
+    gap: 0.5rem;
+  }
+  .own-book-cover {
+    padding: 0.4rem 0.75rem 0.4rem 1.1rem;
+  }
+  .own-book-cover .icon {
+    display: none;
+  }
+  .own-book-title {
+    font-size: 1.15rem;
+  }
 }
 
 /* Beside the picture the words have a narrow leaf, so on a short screen they are smaller, and Next stays in sight under the longest page. */

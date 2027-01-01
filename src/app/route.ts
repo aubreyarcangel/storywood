@@ -11,6 +11,13 @@ export type Route =
   /** The words a child has made: every page, or one pattern's. */
   | { place: 'words'; id?: string }
   | { place: 'story'; id: string }
+  /** The child's own book. */
+  | { place: 'my-book' }
+  /** A new page of it, being written. */
+  | { place: 'write' }
+  /** One page of it, and that page on paper. */
+  | { place: 'page'; id: string }
+  | { place: 'page-to-print'; id: string }
   /** The later checks of one pattern. */
   | { place: 'check'; id: string }
   /** Questions from several finished patterns. */
@@ -35,9 +42,10 @@ export function parseRoute(hash: string): Route {
   if (place === 'pattern' && id) return { place, id }
   if (place === 'story' && id) return { place, id }
   if (place === 'letters' && id) return { place, id }
+  if ((place === 'page' || place === 'page-to-print') && id) return { place, id }
   if (place === 'sentences' || place === 'words' || place === 'sheets') return id ? { place, id } : { place }
   if (place === 'check' && id) return { place, id }
-  if (place === 'treehouse' || place === 'mix' || place === 'starting-check' || place === 'letter-check' || place === 'letter-garden' || place === 'children' || place === 'grown-ups' || place === 'about') return { place }
+  if (place === 'treehouse' || place === 'my-book' || place === 'write' || place === 'mix' || place === 'starting-check' || place === 'letter-check' || place === 'letter-garden' || place === 'children' || place === 'grown-ups' || place === 'about') return { place }
   return { place: 'wood' }
 }
 
