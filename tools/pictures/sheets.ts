@@ -241,6 +241,7 @@ export const sets: readonly PictureSet[] = [
       ...pages('pizza-at-eight', 10),
       ...pages('what-can-a-trunk-do', 10),
       ...pages('a-snail-has-one-foot', 10),
+      ...pages('what-is-in-the-pouch', 10),
       ...chapterPictures('the-last-bed-on-the-train', 5),
       // What its questions show, already cut out of its pictures.
       ...['bag', 'bat', 'blanket', 'books', 'boot', 'boots', 'cap', 'lamp', 'mitten', 'pillow', 'pompom', 'sock', 'tea', 'wheels'].map((thing) => `stories/the-last-bed-on-the-train-${thing}`),
@@ -269,6 +270,10 @@ export const sets: readonly PictureSet[] = [
       // For the questions of the snail's true book. The shell of the sentences is a seashell.
       'stories/snail-question-rain': ['rain'],
       'stories/snail-question-shell': ['snail-shell'],
+      // For the questions of the seahorse's true book. The parts are cut from its finished pages.
+      'stories/true-seahorse': [['seahorse-tail', 'seahorse-fin'], ['seahorse-pouch', 'seahorse-snout']],
+      'stories/seahorse-question-eggs': ['seahorse-eggs'],
+      'stories/seahorse-question-jelly-bean': ['jelly-bean'],
       'stories/things-90': ['gold-horn', 'blue-drum', 'orange-violin', 'tunnel'],
       'stories/things-102': ['flour', 'flower'],
       'references/bulldog': ['bulldog'],
