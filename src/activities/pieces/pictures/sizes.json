@@ -143,6 +143,34 @@
     "width": 456,
     "height": 473
   },
+  "bread-roll": {
+    "width": 385,
+    "height": 357
+  },
+  "blue-tape": {
+    "width": 358,
+    "height": 421
+  },
+  "drawing-paper": {
+    "width": 215,
+    "height": 538
+  },
+  "gold-horn": {
+    "width": 329,
+    "height": 288
+  },
+  "blue-drum": {
+    "width": 320,
+    "height": 358
+  },
+  "orange-violin": {
+    "width": 288,
+    "height": 550
+  },
+  "tunnel": {
+    "width": 469,
+    "height": 290
+  },
   "octopus": {
     "width": 522,
     "height": 499
@@ -206,6 +234,18 @@
   "goat": {
     "width": 518,
     "height": 688
+  },
+  "squirrel": {
+    "width": 503,
+    "height": 620
+  },
+  "otter": {
+    "width": 520,
+    "height": 597
+  },
+  "beaver": {
+    "width": 576,
+    "height": 596
   },
   "crow": {
     "width": 511,
@@ -1331,6 +1371,10 @@
     "width": 510,
     "height": 637
   },
+  "lion": {
+    "width": 513,
+    "height": 620
+  },
   "hawk": {
     "width": 332,
     "height": 409
@@ -2110,6 +2154,18 @@
   "knitting-sock": {
     "width": 422,
     "height": 416
+  },
+  "bread": {
+    "width": 398,
+    "height": 260
+  },
+  "glove": {
+    "width": 391,
+    "height": 426
+  },
+  "lotion": {
+    "width": 337,
+    "height": 796
   },
   "umbrella": {
     "width": 420,

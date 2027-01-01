@@ -1925,6 +1925,13 @@
       "kind": "thing",
       "pattern": "joined",
       "silly": false
+    },
+    {
+      "id": "lotion",
+      "word": "lotion",
+      "kind": "thing",
+      "pattern": "tion",
+      "silly": false
     }
   ],
   "places": [

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { allPatterns } from './patterns'
 import { VOWEL_SOUNDS } from './sounds'
-import { beatStarts, halvesOf, halvesToSpell, partsSaid, placesToTry } from './split'
+import { beatsOf, beatStarts, halvesOf, halvesToSpell, partsSaid, placesToTry } from './split'
 import { spelled } from './spellings'
 import { word } from './word'
 
@@ -12,6 +12,34 @@ it('takes a word apart between its two words, or between its two beats', () => {
   expect(textOf('r a b / b i t')).toEqual(['rab', 'bit'])
   expect(textOf('s u n | f l ow / er')).toEqual(['sun', 'flower'])
   for (const none of ['c a t', 'b a:uh / n a / n a:uh']) expect(() => halvesOf(word(none))).toThrow('one place')
+})
+
+it('takes a word with three beats or more apart into every one of them', () => {
+  const beats = (written: string) => beatsOf(word(written)).map(({ from, to }) => word(written).text.slice(from, to))
+  expect(beats('b a:uh / n a n / a:uh')).toEqual(['ba', 'nan', 'a'])
+  expect(beats('l a:ay / d y:ee | b u g')).toEqual(['la', 'dy', 'bug'])
+  expect(beats('c a t / er / p i l / l ar:er')).toEqual(['cat', 'er', 'pil', 'lar'])
+})
+
+it('asks for every beat only in the lesson on them, and for two sides everywhere else', () => {
+  for (const { id, splitting } of allPatterns) for (const { word, sides } of splitting?.words ?? []) {
+    if (id === 'beats') expect(sides.length, word.text).toBeGreaterThan(2)
+    else expect(sides, `${id}: ${word.text}`).toHaveLength(2)
+  }
+})
+
+// A browser test measures ten on a small phone: the letters, and one more for each place. *Caterpillar*, with 13, was too narrow for a finger.
+// *Sleeveless* and *brightness* have 11 and one place, and are older than this rule.
+it('leaves room for a finger between the letters of every word that comes apart', () => {
+  for (const { id, splitting } of allPatterns) for (const { word, sides } of splitting?.words ?? []) {
+    expect(word.text.length + sides.length - 1, `${id}: ${word.text}`).toBeLessThanOrEqual(sides.length > 2 ? 10 : 11)
+  }
+})
+
+// Merriam-Webster: yel-low, lol-li-pop. An ending keeps the word before it whole: tall-er.
+it('comes apart between two letters alike in the lesson on three beats', () => {
+  for (const { word, sides } of allPatterns.find(({ id }) => id === 'beats')!.splitting!.words)
+    for (const side of sides.slice(0, -1)) expect(word.text.slice(side.from, side.to), word.text).not.toMatch(/(.)\1$/)
 })
 
 it('knows the letters that begin a new beat', () => {

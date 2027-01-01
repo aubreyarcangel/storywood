@@ -1,0 +1,766 @@
+{
+  "id": "o_u",
+  "approval": "approved",
+  "order": 81,
+  "grade": "2",
+  "label": "monkey",
+  "spokenName": "o, and o and u together, as in monkey and touch.",
+  "clearing": "two-letters-one-sound",
+  "example": "monkey",
+  "graphemes": [
+    "o",
+    "ou"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "Sometimes o says uh: monkey, other, front.",
+      "o and u together can say uh too: young, cousin.",
+      "If a word sounds funny, try uh."
+    ],
+    "words": [
+      "monkey",
+      "month",
+      "young"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "monkey",
+        "letters": "o",
+        "put": "Drag the o into the gap."
+      },
+      {
+        "word": "touch",
+        "letters": "ou",
+        "put": "Drag o and u into the gap."
+      }
+    ],
+    "hint": "In some words, o says uh. So do o and u together.",
+    "why": {
+      "touch": "Its o and u together say uh.",
+      "torch": "It has o and r together, and they say or.",
+      "other": "Its o says uh, and it has t, h.",
+      "otter": "It has two t together, and its o says ah.",
+      "month": "Its o says uh, and it has an n.",
+      "moth": "It has no n, and its o sounds like the o in dog.",
+      "front": "Its o says uh, and it has an n.",
+      "frost": "It has an s, and its o sounds like the o in dog."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "u"
+  ],
+  "words": [
+    "monkey",
+    "honey",
+    "month",
+    "front",
+    "other",
+    "another",
+    "mother",
+    "brother",
+    "nothing",
+    "cover",
+    "color",
+    "oven",
+    "shovel",
+    "sponge",
+    "touch",
+    "dozen",
+    "country",
+    "double",
+    "young",
+    "cousin"
+  ],
+  "pairs": [
+    {
+      "word": "touch",
+      "other": "torch"
+    },
+    {
+      "word": "other",
+      "other": "otter"
+    },
+    {
+      "word": "month",
+      "other": "moth"
+    },
+    {
+      "word": "front",
+      "other": "frost"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "month",
+        "others": [
+          "moth",
+          "mouth"
+        ]
+      },
+      {
+        "word": "touch",
+        "others": [
+          "torch",
+          "teach"
+        ]
+      },
+      {
+        "word": "front",
+        "others": [
+          "frost",
+          "found"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "other",
+      "steps": [
+        {
+          "word": "mother",
+          "decoy": "f"
+        }
+      ]
+    },
+    {
+      "start": "moth",
+      "steps": [
+        {
+          "word": "month",
+          "decoy": "r"
+        }
+      ]
+    },
+    {
+      "start": "frost",
+      "steps": [
+        {
+          "word": "front",
+          "decoy": "l"
+        }
+      ]
+    },
+    {
+      "start": "torch",
+      "steps": [
+        {
+          "word": "touch",
+          "decoy": "i"
+        }
+      ]
+    },
+    {
+      "start": "other",
+      "steps": [
+        {
+          "word": "another",
+          "decoy": "ay"
+        }
+      ]
+    },
+    {
+      "start": "over",
+      "steps": [
+        {
+          "word": "cover",
+          "decoy": "n"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "oven",
+      "tiles": [
+        "b",
+        "n",
+        "o",
+        "v",
+        "e"
+      ]
+    },
+    {
+      "word": "cousin",
+      "tiles": [
+        "n",
+        "d",
+        "i",
+        "u",
+        "o",
+        "s",
+        "c"
+      ]
+    },
+    {
+      "word": "monkey",
+      "tiles": [
+        "y",
+        "n",
+        "o",
+        "m",
+        "t",
+        "k",
+        "e"
+      ]
+    },
+    {
+      "word": "month",
+      "tiles": [
+        "h",
+        "n",
+        "t",
+        "d",
+        "o",
+        "m"
+      ]
+    },
+    {
+      "word": "front",
+      "tiles": [
+        "o",
+        "b",
+        "t",
+        "f",
+        "n",
+        "r"
+      ]
+    },
+    {
+      "word": "touch",
+      "tiles": [
+        "c",
+        "t",
+        "h",
+        "y",
+        "o",
+        "u"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "o_u-1",
+      "approval": "approved",
+      "text": "The monkey is in the tree.",
+      "pattern": "o_u",
+      "patternWords": [
+        "monkey"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "nk",
+        "ee",
+        "y_ee",
+        "o_u"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "monkey-in-tree"
+      },
+      "wrong": [
+        {
+          "from": "monkey",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-in-tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "monkey-in-boat"
+          }
+        },
+        {
+          "from": "in",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "monkey-under-tree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_u-2",
+      "approval": "approved",
+      "text": "The pig has a jar of honey.",
+      "pattern": "o_u",
+      "patternWords": [
+        "honey"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar",
+        "y_ee",
+        "tiger",
+        "o_u"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-has-jar-of-honey"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-has-jar-of-honey"
+          }
+        },
+        {
+          "from": "honey",
+          "to": "jam",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-jar-of-jam"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "cub",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-has-jar-of-honey"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_u-3",
+      "approval": "approved",
+      "text": "The bread is in the oven.",
+      "pattern": "o_u",
+      "patternWords": [
+        "oven"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "tiger",
+        "ea_e",
+        "o_u"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bread-in-oven"
+      },
+      "wrong": [
+        {
+          "from": "bread",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "cake-in-oven"
+          }
+        },
+        {
+          "from": "oven",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "bread-in-box"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "drawn",
+            "id": "bread-on-oven"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_u-4",
+      "approval": "approved",
+      "text": "The crab has a red shovel.",
+      "pattern": "o_u",
+      "patternWords": [
+        "shovel"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "tiger",
+        "o_u"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "crab-has-red-shovel"
+      },
+      "wrong": [
+        {
+          "from": "crab",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-has-red-shovel"
+          }
+        },
+        {
+          "from": "shovel",
+          "to": "broom",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-has-red-broom"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-has-blue-shovel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_u-5",
+      "approval": "approved",
+      "text": "The cub is in front of the tent.",
+      "pattern": "o_u",
+      "patternWords": [
+        "front"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "o_u"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-in-front-of-tent"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "mule",
+          "picture": {
+            "kind": "drawn",
+            "id": "mule-in-front-of-tent"
+          }
+        },
+        {
+          "from": "front",
+          "to": "back",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-in-back-of-tent"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "tree",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-in-front-of-tree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_u-6",
+      "approval": "approved",
+      "text": "The frog can touch the cloud.",
+      "pattern": "o_u",
+      "patternWords": [
+        "touch"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "ch",
+        "start-blends",
+        "o_u"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-can-touch-cloud"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "bird",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-can-touch-cloud"
+          }
+        },
+        {
+          "from": "touch",
+          "to": "draw",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-draw-cloud"
+          }
+        },
+        {
+          "from": "cloud",
+          "to": "moon",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-touch-moon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_u-7",
+      "approval": "approved",
+      "text": "The kitten and her brother ride a bike.",
+      "pattern": "o_u",
+      "patternWords": [
+        "brother"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "i_e",
+        "start-blends",
+        "er",
+        "rabbit",
+        "tiger",
+        "o_u"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kitten-and-her-brother-ride-bike"
+      },
+      "wrong": [
+        {
+          "from": "kitten",
+          "to": "puppy",
+          "picture": {
+            "kind": "drawn",
+            "id": "puppy-and-her-brother-ride-bike"
+          }
+        },
+        {
+          "from": "brother",
+          "to": "mother",
+          "picture": {
+            "kind": "drawn",
+            "id": "kitten-and-her-mother-ride-bike"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "sled",
+          "picture": {
+            "kind": "drawn",
+            "id": "kitten-and-her-brother-ride-sled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_u-8",
+      "approval": "approved",
+      "text": "The mouse has a wet sponge.",
+      "pattern": "o_u",
+      "patternWords": [
+        "sponge"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "soft_g",
+        "o_u"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-has-wet-sponge"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-has-wet-sponge"
+          }
+        },
+        {
+          "from": "sponge",
+          "to": "mop",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-wet-mop"
+          }
+        },
+        {
+          "from": "wet",
+          "to": "dry",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-dry-sponge"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_u-9",
+      "approval": "approved",
+      "text": "The young elephant can climb the hill.",
+      "pattern": "o_u",
+      "patternWords": [
+        "young"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "end-blends",
+        "ff",
+        "mb",
+        "ph",
+        "o_u"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "young-elephant-can-climb-hill"
+      },
+      "wrong": [
+        {
+          "from": "young",
+          "to": "big",
+          "picture": {
+            "kind": "drawn",
+            "id": "big-elephant-can-climb-hill"
+          }
+        },
+        {
+          "from": "elephant",
+          "to": "camel",
+          "picture": {
+            "kind": "drawn",
+            "id": "young-camel-can-climb-hill"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "ladder",
+          "picture": {
+            "kind": "drawn",
+            "id": "young-elephant-can-climb-ladder"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_u-10",
+      "approval": "approved",
+      "text": "The fox can cover the chair.",
+      "pattern": "o_u",
+      "patternWords": [
+        "cover"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "er",
+        "tiger",
+        "air",
+        "o_u"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-can-cover-chair"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-cover-chair"
+          }
+        },
+        {
+          "from": "cover",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-can-paint-chair"
+          }
+        },
+        {
+          "from": "chair",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-can-cover-box"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -121,6 +121,8 @@ For lessons 31 to 54, which the owner approved the same day: *springbok*, *night
 *magpie*, *nuthatch*, *badger*, a pair of *mice*, *giraffe*, *rabbit*, *tiger*, *agouti*.
 For lessons 55 to 78, which the owner approved that day too: *beetle*, *otter*, *glider*, *ostrich*, *ponies*, *beaver*, *grasshopper*, *hare*, *reindeer*, *swan*, *gnu*, *wren*, *penguin*, *parrot*, *koala*, *dolphin*,
 *chameleon*, *octopus*, *kangaroo*, *armadillo*, *retriever*, *panda*, *sloth*, *alpaca*.
+For lessons 79 to 90: *hermit crab*, *pheasant*, *honey possum*, *dove*, yellow *warbler*, *roller* (a small bright blue bird), *crocodile*, *lion* (no crown), *caracal*, *flamingo*, *axolotl*, *bowerbird*. The owner
+approved which animals these are, and how all twelve look, on 2026-12-31.
 
 ## Pictures
 
@@ -144,32 +146,32 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 - The voice saying a clearing's name when a child walks in.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
 
-## How it grows to 82 patterns
+## How it grows
 
 **The owner chose fuller clearings on 2026-12-24,** over many small clearings or a trail to scroll. The whole wood stays on one screen, and any pattern is two taps away.
 Since then a nest's first tap says its name, which makes it three.
 `prototypes/wood-growth/` shows it with any number of patterns.
 
-- A clearing holds up to 12 nests. Inside, up to four stand as they always have, and more stand in rows as big as the screen allows, below the way out.
+- A clearing holds up to 16 nests, since *Long words* came to have 16 with patterns 79 to 90. Inside, up to four stand as they always have, and more stand in rows as big as the screen allows, below the way out.
 - The first four clearings keep their places until a pattern opens a fifth. Then the wood is laid out once for all eight, each of the first four as near as it can be to where it was.
 - Once any clearing has more than four nests, the whole wood shows creatures without their tiles or ponds, which would be too small. A child sees them after walking in.
 - All of that goes by the patterns there are, not by the grades that are on, so no clearing jumps when a grade is turned off. The nests inside one do close up.
-- A tile grows with its letters up to a widest size. Longer signs, such as *old ild ind*, are drawn smaller to fit. `signs.test.ts` holds how small, and `layout.test.ts` holds the 12.
+- A tile grows with its letters up to a widest size. Longer signs, such as *old ild ind*, are drawn smaller to fit. `signs.test.ts` holds how small, and `layout.test.ts` holds the 16.
 
 ### Which pattern goes where
 
-**The owner approved this grouping and the names on 2026-12-24.** The numbers are from `docs/pattern-order.md`. The first twelve stay where they are.
+**The owner approved this grouping and the names on 2026-12-24**, before there were patterns 79 to 90. The numbers are from `docs/pattern-order.md`. The first twelve stay where they are.
 
 | Clearing | Land | Patterns | How many |
 |---|---|---|---|
 | Short vowels | Green | 1, 2a to 2d, 2, 7, 13, 14, 15, 31, 48 | 12 |
-| Two letters, one sound | Birch | 3, 8, 9, 11, 17, 18, 19, 65, 66, 69 to 71 | 12 |
-| Magic e, c and g | Plum | 4, 5, 10, 12, 16, 49, 50, 51 | 8 |
-| Long vowels | Blossom | 23 to 28, 32, 33, 34, 39, 47, 72 | 12 |
+| Two letters, one sound | Birch | 3, 8, 9, 11, 17, 18, 19, 65, 66, 69 to 71, 81 | 13 |
+| Magic e, c and g | Plum | 4, 5, 10, 12, 16, 49, 50, 51, 82 | 9 |
+| Long vowels | Blossom | 23 to 28, 32, 33, 34, 39, 47, 72, 80, 84 | 14 |
 | Other vowel sounds | Autumn | 6, 20, 41 to 46, 73 | 9 |
-| Vowels with r | Sand | 35 to 38, 60, 62, 63, 64 | 8 |
+| Vowels with r | Sand | 35 to 38, 60, 62, 63, 64, 83 | 9 |
 | Word endings | Fir | 21, 22, 29, 30, 56 to 59, 61, 76, 77, 78 | 12 |
-| Long words | Puff: mint trees of three stacked puffs, apricot ground, acorns | 40, 52 to 55, 67, 68, 74, 75 | 9 |
+| Long words | Puff: mint trees of three stacked puffs, apricot ground, acorns | 40, 52 to 55, 67, 68, 74, 75, 79, 85 to 90 | 16 |
 
 - *c or k*, *dge*, soft *c* and soft *g* are with magic e because the letter after the c or g, often an e, decides its sound. *tch* is with the short vowels, like *ck*.
 - *Magic e, c and g* was called *Magic e*, and *Other vowel sounds* was *Gliding vowels*, until they had to hold more. Their ids are still `magic-e` and `gliding-vowels`. Only a screen reader says these names now.

@@ -1,4 +1,4 @@
-import type { Half } from '../../content/split'
+import type { Half } from '../../content/types'
 import { sayBeat, saySmooth, saySound, sayWord, type Speech } from '../../voice/speech'
 import { canSay } from '../../voice/voice'
 

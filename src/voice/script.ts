@@ -9,7 +9,7 @@ import { allPatterns, allSentences } from '../content/patterns'
 import { allPieces } from '../content/pieces'
 import { SOUNDS, type SoundId } from '../content/sounds'
 import { allTrickyWords, everyWord, spelled, trickyWord } from '../content/spellings'
-import { halvesOf, halvesToSpell, partsSaid } from '../content/split'
+import { halvesToSpell, partsSaid } from '../content/split'
 import { allAloud, aloudLines } from '../content/letter-aloud'
 import { isLive } from '../content/optional'
 import { readToLines, wordsToReadTo } from '../content/read-to-someone'
@@ -66,7 +66,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
     ...(splitting
       ? [
           ...[...Object.values(splittingLines), ...splitting.words.map(({ hint }) => hint)].map(sayLine),
-          ...split.flatMap(halvesOf).map(({ word, sounds }) => (word ? sayWord(word) : sayBeat(sounds))),
+          ...splitting.words.flatMap(({ sides }) => sides).map(({ word, sounds }) => (word ? sayWord(word) : sayBeat(sounds))),
         ]
       : []),
     ...spelled.flatMap((word) => {

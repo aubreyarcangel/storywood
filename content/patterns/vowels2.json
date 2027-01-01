@@ -1,0 +1,738 @@
+{
+  "id": "vowels2",
+  "approval": "approved",
+  "order": 86,
+  "grade": "2",
+  "label": "lion",
+  "spokenName": "Two vowels side by side, as in lion.",
+  "clearing": "long-words",
+  "example": "lion",
+  "signPicture": "lion",
+  "graphemes": [],
+  "splitsWords": "lion",
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "Two vowels side by side can be in two beats: li, on.",
+      "The first one often says its name: li, on. po, em. In piano, the i says ee.",
+      "If one sound does not make a word, split between the vowels: gi, ant."
+    ],
+    "words": [
+      "lion",
+      "giant",
+      "poem"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "quit",
+        "word": "quiet",
+        "put": "Drag the e in, after the i.",
+        "away": "Take the e away."
+      }
+    ],
+    "hint": "Split between the two vowels.",
+    "why": {
+      "quiet": "It has two beats: qui, et.",
+      "quit": "It has one beat.",
+      "poet": "It has two beats: po, et.",
+      "pot": "It has one beat.",
+      "lion": "It has two beats: li, on.",
+      "line": "It has one beat. It has a magic e, so the i says its name.",
+      "duet": "It has two beats: du, et.",
+      "dust": "It has one beat."
+    },
+    "breakers": null
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split between the two vowels.",
+        "words": [
+          "lion",
+          "giant",
+          "quiet",
+          "poem",
+          "poet",
+          "duet",
+          "create"
+        ]
+      }
+    ]
+  },
+  "sounds": [],
+  "words": [
+    "lion",
+    "giant",
+    "quiet",
+    "poem",
+    "poet",
+    "duet",
+    "idea",
+    "koala",
+    "piano",
+    "radio",
+    "video",
+    "violin",
+    "create",
+    "dandelion"
+  ],
+  "pairs": [
+    {
+      "word": "quiet",
+      "other": "quit"
+    },
+    {
+      "word": "poet",
+      "other": "pot"
+    },
+    {
+      "word": "lion",
+      "other": "line"
+    },
+    {
+      "word": "duet",
+      "other": "dust"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "lion",
+        "others": [
+          "line",
+          "lime"
+        ]
+      },
+      {
+        "word": "quiet",
+        "others": [
+          "quit",
+          "quite"
+        ]
+      },
+      {
+        "word": "poem",
+        "others": [
+          "poke",
+          "pond"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "quit",
+      "steps": [
+        {
+          "word": "quiet",
+          "decoy": "s"
+        },
+        {
+          "word": "quieter",
+          "decoy": "ay"
+        }
+      ]
+    },
+    {
+      "start": "pot",
+      "steps": [
+        {
+          "word": "poet",
+          "decoy": "l"
+        }
+      ]
+    },
+    {
+      "start": "lion",
+      "steps": [
+        {
+          "word": "lions",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "poet",
+      "steps": [
+        {
+          "word": "poem",
+          "decoy": "f"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "piano",
+      "tiles": [
+        "n",
+        "o",
+        "a",
+        "i",
+        "p",
+        "l"
+      ]
+    },
+    {
+      "word": "quiet",
+      "tiles": [
+        "i",
+        "q",
+        "u",
+        "b",
+        "e",
+        "t"
+      ]
+    },
+    {
+      "word": "poem",
+      "tiles": [
+        "l",
+        "p",
+        "m",
+        "e",
+        "o"
+      ]
+    },
+    {
+      "word": "video",
+      "tiles": [
+        "i",
+        "d",
+        "m",
+        "v",
+        "e",
+        "o"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "vowels2-1",
+      "approval": "approved",
+      "text": "The lion is on the rock.",
+      "pattern": "vowels2",
+      "patternWords": [
+        "lion"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "tiger",
+        "vowels2"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "lion-on-rock"
+      },
+      "wrong": [
+        {
+          "from": "lion",
+          "to": "tiger",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiger-on-rock"
+          }
+        },
+        {
+          "from": "rock",
+          "to": "train",
+          "picture": {
+            "kind": "drawn",
+            "id": "lion-on-train"
+          }
+        },
+        {
+          "from": "on",
+          "to": "behind",
+          "picture": {
+            "kind": "drawn",
+            "id": "lion-behind-rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vowels2-2",
+      "approval": "approved",
+      "text": "The goose can play the piano.",
+      "pattern": "vowels2",
+      "patternWords": [
+        "piano"
+      ],
+      "needs": [
+        "short-a",
+        "start-blends",
+        "open",
+        "ai",
+        "oo",
+        "tiger",
+        "beats",
+        "vowels2"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goose-can-play-piano"
+      },
+      "wrong": [
+        {
+          "from": "goose",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-play-piano"
+          }
+        },
+        {
+          "from": "piano",
+          "to": "violin",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-can-play-violin"
+          }
+        },
+        {
+          "from": "play",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-can-paint-piano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vowels2-3",
+      "approval": "approved",
+      "text": "The radio is on the shelf.",
+      "pattern": "vowels2",
+      "patternWords": [
+        "radio"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "open",
+        "tiger",
+        "beats",
+        "vowels2"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "radio-on-shelf"
+      },
+      "wrong": [
+        {
+          "from": "radio",
+          "to": "clock",
+          "picture": {
+            "kind": "drawn",
+            "id": "clock-on-shelf"
+          }
+        },
+        {
+          "from": "shelf",
+          "to": "table",
+          "picture": {
+            "kind": "drawn",
+            "id": "radio-on-table"
+          }
+        },
+        {
+          "from": "shelf",
+          "to": "bench",
+          "picture": {
+            "kind": "drawn",
+            "id": "radio-on-bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vowels2-4",
+      "approval": "approved",
+      "text": "The giant strawberry is on the wagon.",
+      "pattern": "vowels2",
+      "patternWords": [
+        "giant"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "start3",
+        "y_ee",
+        "joined",
+        "aw",
+        "soft_g",
+        "tiger",
+        "beats",
+        "vowels2"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "giant-strawberry-on-wagon"
+      },
+      "wrong": [
+        {
+          "from": "strawberry",
+          "to": "banana",
+          "picture": {
+            "kind": "drawn",
+            "id": "giant-banana-on-wagon"
+          }
+        },
+        {
+          "from": "wagon",
+          "to": "plate",
+          "picture": {
+            "kind": "drawn",
+            "id": "giant-strawberry-on-plate"
+          }
+        },
+        {
+          "from": "giant",
+          "to": "small",
+          "picture": {
+            "kind": "drawn",
+            "id": "small-strawberry-on-wagon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vowels2-5",
+      "approval": "approved",
+      "text": "The dandelion is in the cup.",
+      "pattern": "vowels2",
+      "patternWords": [
+        "dandelion"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "tiger",
+        "beats",
+        "vowels2"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dandelion-in-cup"
+      },
+      "wrong": [
+        {
+          "from": "dandelion",
+          "to": "feather",
+          "picture": {
+            "kind": "drawn",
+            "id": "feather-in-cup"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "boot",
+          "picture": {
+            "kind": "drawn",
+            "id": "dandelion-in-boot"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "dandelion-in-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vowels2-6",
+      "approval": "approved",
+      "text": "The lion has a red violin.",
+      "pattern": "vowels2",
+      "patternWords": [
+        "lion",
+        "violin"
+      ],
+      "needs": [
+        "short-vowels",
+        "tiger",
+        "beats",
+        "vowels2"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "lion-has-red-violin"
+      },
+      "wrong": [
+        {
+          "from": "lion",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-has-red-violin"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "lion-has-blue-violin"
+          }
+        },
+        {
+          "from": "violin",
+          "to": "drum",
+          "picture": {
+            "kind": "drawn",
+            "id": "lion-has-red-drum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vowels2-7",
+      "approval": "approved",
+      "text": "The pig has an idea.",
+      "pattern": "vowels2",
+      "patternWords": [
+        "idea"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "tiger",
+        "beats",
+        "vowels2"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-has-idea"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "sheep",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-has-idea"
+          }
+        },
+        {
+          "from": "idea",
+          "to": "apple",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-apple"
+          }
+        },
+        {
+          "from": "idea",
+          "to": "egg",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-egg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vowels2-8",
+      "approval": "approved",
+      "text": "The koala made a video of the whale.",
+      "pattern": "vowels2",
+      "patternWords": [
+        "koala",
+        "video"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "wh",
+        "open",
+        "tiger",
+        "beats",
+        "vowels2"
+      ],
+      "trickyWords": [
+        "the",
+        "a",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "koala-made-video-of-whale"
+      },
+      "wrong": [
+        {
+          "from": "koala",
+          "to": "panda",
+          "picture": {
+            "kind": "drawn",
+            "id": "panda-made-video-of-whale"
+          }
+        },
+        {
+          "from": "whale",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "koala-made-video-of-crab"
+          }
+        },
+        {
+          "from": "video",
+          "to": "poster",
+          "picture": {
+            "kind": "drawn",
+            "id": "koala-made-poster-of-whale"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vowels2-9",
+      "approval": "approved",
+      "text": "The lion and the mouse play a duet.",
+      "pattern": "vowels2",
+      "patternWords": [
+        "lion",
+        "duet"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "ai",
+        "tiger",
+        "vowels2"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "lion-and-mouse-play-duet"
+      },
+      "wrong": [
+        {
+          "from": "lion",
+          "to": "walrus",
+          "picture": {
+            "kind": "drawn",
+            "id": "walrus-and-mouse-play-duet"
+          }
+        },
+        {
+          "from": "mouse",
+          "to": "sheep",
+          "picture": {
+            "kind": "drawn",
+            "id": "lion-and-sheep-play-duet"
+          }
+        },
+        {
+          "from": "duet",
+          "to": "game",
+          "picture": {
+            "kind": "drawn",
+            "id": "lion-and-mouse-play-game"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vowels2-10",
+      "approval": "approved",
+      "text": "The hen has a poem for the chicks.",
+      "pattern": "vowels2",
+      "patternWords": [
+        "poem"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ch",
+        "s_end",
+        "or",
+        "tiger",
+        "vowels2"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "hen-has-poem-for-chicks"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "owl",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-has-poem-for-chicks"
+          }
+        },
+        {
+          "from": "poem",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-has-cake-for-chicks"
+          }
+        },
+        {
+          "from": "chicks",
+          "to": "lambs",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-has-poem-for-lambs"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -41,3 +41,6 @@ Read this before you record, change a spoken line or change how a word is sounde
 | *We'll* and *well* shared one recording | `speech.test.ts` |
 | *Hut* sounded out was heard as *hot*, and *jet* as *jat*. A child reads *hut* beside a picture of a hat | "Checking" in `tools/voice/README.md`: the vowel of a sounded-out short *e* or *u* |
 | *Other* sounded out was heard as "ah, there" | "Checking" in `tools/voice/README.md`: a word that starts with a held short *u* |
+| "And they say zher" was heard as "and they seizure", and "at the end says cher" as "at the ancestor" | `pronounce.test.ts` |
+| *Glove*, *olive* and *love* alone were heard as "gloves", "olives" and "loves", and *colt* as "cold" | `tools/voice/listen.py`, run by hand after recording |
+| *Colt* by itself was heard as "cult", until its "oh" was held longer. A pause before it in "Spell colt." then cut off the s, and it was heard as "bell colt" | `tools/voice/listen.py`, run by hand after recording: read what it heard for the whole line, not only the last word |

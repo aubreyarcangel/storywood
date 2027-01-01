@@ -1,0 +1,741 @@
+{
+  "id": "sion",
+  "approval": "approved",
+  "order": 90,
+  "grade": "2",
+  "label": "-sion -sure",
+  "spokenName": "s, i, o, n and s, u, r, e at the end.",
+  "clearing": "long-words",
+  "example": "treasure",
+  "graphemes": [
+    "sion",
+    "sure"
+  ],
+  "where": "end",
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "Here is a new sound: zh. It is a soft buzz.",
+      "You know s, s, i, o, n says shun. With one s, it can say zhun: vision, television.",
+      "s, u, r, e at the end can say zher: treasure, measure."
+    ],
+    "words": [
+      "television",
+      "treasure",
+      "measure"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "vision",
+        "letters": "sion",
+        "put": "Drag s, i, o, n to the end."
+      },
+      {
+        "word": "treasure",
+        "letters": "sure",
+        "put": "Drag s, u, r, e to the end."
+      }
+    ],
+    "hint": "s, i, o, n can say zhun, and s, u, r, e can say zher.",
+    "why": {
+      "treasure": "It ends with s, u, r, e, and they say zher.",
+      "treat": "It has no s, u, r, e. There is no zher.",
+      "division": "It ends with s, i, o, n, and they say zhun.",
+      "divide": "It ends with a magic e. There is no zhun.",
+      "version": "It ends with s, i, o, n, and they say zhun.",
+      "verse": "It ends with s and e. There is no zhun.",
+      "television": "It ends with s, i, o, n, and they say zhun.",
+      "telescope": "It ends with a magic e. There is no zhun."
+    },
+    "breakers": null
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split before the part that says zhun or zher.",
+        "words": [
+          "treasure",
+          "measure",
+          "vision",
+          "version",
+          "pleasure"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "zhun",
+    "zher"
+  ],
+  "words": [
+    "vision",
+    "television",
+    "version",
+    "division",
+    "decision",
+    "occasion",
+    "treasure",
+    "treasures",
+    "measure",
+    "measured",
+    "pleasure"
+  ],
+  "pairs": [
+    {
+      "word": "treasure",
+      "other": "treat"
+    },
+    {
+      "word": "division",
+      "other": "divide"
+    },
+    {
+      "word": "version",
+      "other": "verse"
+    },
+    {
+      "word": "television",
+      "other": "telescope"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "treasure",
+        "others": [
+          "treat",
+          "tractor"
+        ]
+      },
+      {
+        "word": "measure",
+        "others": [
+          "meadow",
+          "melted"
+        ]
+      },
+      {
+        "word": "television",
+        "others": [
+          "telescope",
+          "ten"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "treasure",
+      "steps": [
+        {
+          "word": "treasures",
+          "decoy": "d"
+        }
+      ]
+    },
+    {
+      "start": "measure",
+      "steps": [
+        {
+          "word": "measured",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "vision",
+      "steps": [
+        {
+          "word": "division",
+          "decoy": "ay"
+        }
+      ]
+    },
+    {
+      "start": "vision",
+      "steps": [
+        {
+          "word": "television",
+          "decoy": "ay"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "vision",
+      "tiles": [
+        "i",
+        "o",
+        "v",
+        "m",
+        "n",
+        "i",
+        "s"
+      ]
+    },
+    {
+      "word": "treasure",
+      "tiles": [
+        "r",
+        "u",
+        "r",
+        "t",
+        "w",
+        "s",
+        "e",
+        "e",
+        "a"
+      ]
+    },
+    {
+      "word": "measure",
+      "tiles": [
+        "a",
+        "s",
+        "r",
+        "e",
+        "m",
+        "e",
+        "u",
+        "f"
+      ]
+    },
+    {
+      "word": "version",
+      "tiles": [
+        "s",
+        "o",
+        "v",
+        "k",
+        "i",
+        "r",
+        "e",
+        "n"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sion-1",
+      "approval": "approved",
+      "text": "The treasure is in the chest.",
+      "pattern": "sion",
+      "patternWords": [
+        "treasure"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "start-blends",
+        "end-blends",
+        "tiger",
+        "ea_e",
+        "sion"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "treasure-in-chest"
+      },
+      "wrong": [
+        {
+          "from": "treasure",
+          "to": "apple",
+          "picture": {
+            "kind": "drawn",
+            "id": "apple-in-chest"
+          }
+        },
+        {
+          "from": "chest",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "treasure-in-boat"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "drawn",
+            "id": "treasure-on-chest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sion-2",
+      "approval": "approved",
+      "text": "The television is on the desk.",
+      "pattern": "sion",
+      "patternWords": [
+        "television"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "tiger",
+        "beats",
+        "sion"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "television-on-desk"
+      },
+      "wrong": [
+        {
+          "from": "television",
+          "to": "radio",
+          "picture": {
+            "kind": "drawn",
+            "id": "radio-on-desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "floor",
+          "picture": {
+            "kind": "drawn",
+            "id": "television-on-floor"
+          }
+        },
+        {
+          "from": "on",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "television-under-desk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sion-3",
+      "approval": "approved",
+      "text": "The snail can measure the leaf.",
+      "pattern": "sion",
+      "patternWords": [
+        "measure"
+      ],
+      "needs": [
+        "short-a",
+        "start-blends",
+        "ea",
+        "ai",
+        "tiger",
+        "ea_e",
+        "sion"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "snail-can-measure-leaf"
+      },
+      "wrong": [
+        {
+          "from": "snail",
+          "to": "ladybug",
+          "picture": {
+            "kind": "drawn",
+            "id": "ladybug-can-measure-leaf"
+          }
+        },
+        {
+          "from": "measure",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-can-paint-leaf"
+          }
+        },
+        {
+          "from": "leaf",
+          "to": "stick",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-can-measure-stick"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sion-4",
+      "approval": "approved",
+      "text": "The pig found treasure in the sand.",
+      "pattern": "sion",
+      "patternWords": [
+        "treasure"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "end-blends",
+        "tiger",
+        "ea_e",
+        "sion"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-found-treasure-in-sand"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-found-treasure-in-sand"
+          }
+        },
+        {
+          "from": "treasure",
+          "to": "sandals",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-found-sandals-in-sand"
+          }
+        },
+        {
+          "from": "sand",
+          "to": "snow",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-found-treasure-in-snow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sion-5",
+      "approval": "approved",
+      "text": "The robot and the cat watch television.",
+      "pattern": "sion",
+      "patternWords": [
+        "television"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "tch",
+        "tiger",
+        "wa",
+        "beats",
+        "sion"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-and-cat-watch-television"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "rabbit",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-and-cat-watch-television"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-and-dog-watch-television"
+          }
+        },
+        {
+          "from": "television",
+          "to": "fish",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-and-cat-watch-fish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sion-6",
+      "approval": "approved",
+      "text": "The mouse has the treasure map.",
+      "pattern": "sion",
+      "patternWords": [
+        "treasure"
+      ],
+      "needs": [
+        "short-a",
+        "ou",
+        "start-blends",
+        "tiger",
+        "ea_e",
+        "sion"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-has-treasure-map"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "goose",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-has-treasure-map"
+          }
+        },
+        {
+          "from": "map",
+          "to": "chest",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-treasure-chest"
+          }
+        },
+        {
+          "from": "treasure",
+          "to": "weather",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-weather-map"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sion-7",
+      "approval": "approved",
+      "text": "The baker can measure the milk.",
+      "pattern": "sion",
+      "patternWords": [
+        "measure"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "tiger",
+        "er_est",
+        "er_who",
+        "ea_e",
+        "sion"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "baker-can-measure-milk"
+      },
+      "wrong": [
+        {
+          "from": "measure",
+          "to": "drink",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-can-drink-milk"
+          }
+        },
+        {
+          "from": "milk",
+          "to": "rope",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-can-measure-rope"
+          }
+        },
+        {
+          "from": "baker",
+          "to": "farmer",
+          "picture": {
+            "kind": "drawn",
+            "id": "farmer-can-measure-milk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sion-8",
+      "approval": "approved",
+      "text": "The sheep measured the door.",
+      "pattern": "sion",
+      "patternWords": [
+        "measured"
+      ],
+      "needs": [
+        "sh",
+        "ee",
+        "tiger",
+        "ea_e",
+        "our_or",
+        "sion"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sheep-measured-door"
+      },
+      "wrong": [
+        {
+          "from": "sheep",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-measured-door"
+          }
+        },
+        {
+          "from": "measured",
+          "to": "painted",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-painted-door"
+          }
+        },
+        {
+          "from": "door",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-measured-bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sion-9",
+      "approval": "approved",
+      "text": "The treasure is under the tree.",
+      "pattern": "sion",
+      "patternWords": [
+        "treasure"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ee",
+        "er",
+        "rabbit",
+        "tiger",
+        "ea_e",
+        "sion"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "treasure-under-tree"
+      },
+      "wrong": [
+        {
+          "from": "treasure",
+          "to": "banana",
+          "picture": {
+            "kind": "drawn",
+            "id": "banana-under-tree"
+          }
+        },
+        {
+          "from": "under",
+          "to": "in",
+          "picture": {
+            "kind": "drawn",
+            "id": "treasure-in-tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "bridge",
+          "picture": {
+            "kind": "drawn",
+            "id": "treasure-under-bridge"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sion-10",
+      "approval": "approved",
+      "text": "The kitten measured the giraffe.",
+      "pattern": "sion",
+      "patternWords": [
+        "measured"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "soft_g",
+        "rabbit",
+        "tiger",
+        "ea_e",
+        "sion"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kitten-measured-giraffe"
+      },
+      "wrong": [
+        {
+          "from": "kitten",
+          "to": "puppy",
+          "picture": {
+            "kind": "drawn",
+            "id": "puppy-measured-giraffe"
+          }
+        },
+        {
+          "from": "giraffe",
+          "to": "lion",
+          "picture": {
+            "kind": "drawn",
+            "id": "kitten-measured-lion"
+          }
+        },
+        {
+          "from": "measured",
+          "to": "hugged",
+          "picture": {
+            "kind": "drawn",
+            "id": "kitten-hugged-giraffe"
+          }
+        }
+      ]
+    }
+  ]
+}

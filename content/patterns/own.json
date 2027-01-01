@@ -1,0 +1,753 @@
+{
+  "id": "own",
+  "approval": "approved",
+  "order": 79,
+  "grade": "2",
+  "label": "'s",
+  "spokenName": "The little mark and s.",
+  "clearing": "long-words",
+  "example": "dog's",
+  "graphemes": [
+    "+'s"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "The little mark and s can show whose it is: the dog's hat.",
+      "This s is not short for is. The hat belongs to the dog.",
+      "More than one dog has no little mark: dogs."
+    ],
+    "words": [
+      "dog's",
+      "cat's",
+      "pig's"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "dog",
+        "word": "dog's",
+        "put": "Drag the little mark and s to the end.",
+        "away": "Take the little mark and s away."
+      }
+    ],
+    "hint": "The little mark and s show whose it is.",
+    "why": {
+      "dog's": "It has the little mark and s. Something belongs to the dog.",
+      "dog": "It has no little mark. Nothing is added.",
+      "cat's": "It has the little mark and s. Something belongs to the cat.",
+      "cat": "It has no little mark. Nothing is added.",
+      "pig's": "It has the little mark and s. Something belongs to the pig.",
+      "pig": "It has no little mark. Nothing is added.",
+      "hen's": "It has the little mark and s. Something belongs to the hen.",
+      "hen": "It has no little mark. Nothing is added."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "s",
+    "z"
+  ],
+  "words": [
+    "dog's",
+    "cat's",
+    "pig's",
+    "hen's",
+    "cub's",
+    "frog's",
+    "crab's",
+    "goat's",
+    "owl's",
+    "duck's",
+    "sheep's",
+    "cow's",
+    "rabbit's",
+    "robot's"
+  ],
+  "pairs": [
+    {
+      "word": "dog's",
+      "other": "dog"
+    },
+    {
+      "word": "cat's",
+      "other": "cat"
+    },
+    {
+      "word": "pig's",
+      "other": "pig"
+    },
+    {
+      "word": "hen's",
+      "other": "hen"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "dog's",
+        "others": [
+          "dog",
+          "dig"
+        ]
+      },
+      {
+        "word": "cat's",
+        "others": [
+          "cat",
+          "cap"
+        ]
+      },
+      {
+        "word": "goat's",
+        "others": [
+          "goat",
+          "gate"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "dog",
+      "steps": [
+        {
+          "word": "dog's",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "cat",
+      "steps": [
+        {
+          "word": "cat's",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "pig",
+      "steps": [
+        {
+          "word": "pig's",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "hen",
+      "steps": [
+        {
+          "word": "hen's",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "frog",
+      "steps": [
+        {
+          "word": "frog's",
+          "decoy": "'ll"
+        }
+      ]
+    },
+    {
+      "start": "goat",
+      "steps": [
+        {
+          "word": "goat's",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "owl",
+      "steps": [
+        {
+          "word": "owl's",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "duck",
+      "steps": [
+        {
+          "word": "duck's",
+          "decoy": "'m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "dog's",
+      "tiles": [
+        "d",
+        "'",
+        "g",
+        "k",
+        "s",
+        "o"
+      ]
+    },
+    {
+      "word": "cat's",
+      "tiles": [
+        "c",
+        "'",
+        "w",
+        "s",
+        "a",
+        "t"
+      ]
+    },
+    {
+      "word": "hen's",
+      "tiles": [
+        "n",
+        "b",
+        "'",
+        "e",
+        "s",
+        "h"
+      ]
+    },
+    {
+      "word": "frog's",
+      "tiles": [
+        "s",
+        "r",
+        "o",
+        "n",
+        "'",
+        "g",
+        "f"
+      ]
+    },
+    {
+      "word": "goat's",
+      "tiles": [
+        "t",
+        "g",
+        "'",
+        "m",
+        "a",
+        "o",
+        "s"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "own-1",
+      "approval": "approved",
+      "text": "The bug is on the frog's hat.",
+      "pattern": "own",
+      "patternWords": [
+        "frog's"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "own"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bug-on-frogs-hat"
+      },
+      "wrong": [
+        {
+          "from": "bug",
+          "to": "snail",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-on-frogs-hat"
+          }
+        },
+        {
+          "from": "frog's",
+          "to": "pig's",
+          "picture": {
+            "kind": "drawn",
+            "id": "bug-on-pigs-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "back",
+          "picture": {
+            "kind": "drawn",
+            "id": "bug-on-frogs-back"
+          }
+        }
+      ]
+    },
+    {
+      "id": "own-2",
+      "approval": "approved",
+      "text": "The bird is on the goat's horn.",
+      "pattern": "own",
+      "patternWords": [
+        "goat's"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa",
+        "or",
+        "er",
+        "own"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bird-on-goats-horn"
+      },
+      "wrong": [
+        {
+          "from": "bird",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-on-goats-horn"
+          }
+        },
+        {
+          "from": "goat's",
+          "to": "cow's",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-on-cows-horn"
+          }
+        },
+        {
+          "from": "horn",
+          "to": "back",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-on-goats-back"
+          }
+        }
+      ]
+    },
+    {
+      "id": "own-3",
+      "approval": "approved",
+      "text": "The dog's scarf is blue.",
+      "pattern": "own",
+      "patternWords": [
+        "dog's"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ar",
+        "ew",
+        "own"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dogs-scarf-blue"
+      },
+      "wrong": [
+        {
+          "from": "dog's",
+          "to": "cat's",
+          "picture": {
+            "kind": "drawn",
+            "id": "cats-scarf-blue"
+          }
+        },
+        {
+          "from": "scarf",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "dogs-hat-blue"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "dogs-scarf-red"
+          }
+        }
+      ]
+    },
+    {
+      "id": "own-4",
+      "approval": "approved",
+      "text": "The duck is in the hen's nest.",
+      "pattern": "own",
+      "patternWords": [
+        "hen's"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "end-blends",
+        "own"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-in-hens-nest"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-in-hens-nest"
+          }
+        },
+        {
+          "from": "hen's",
+          "to": "owl's",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-in-owls-nest"
+          }
+        },
+        {
+          "from": "nest",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-in-hens-bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "own-5",
+      "approval": "approved",
+      "text": "The cub's kite is in the wagon.",
+      "pattern": "own",
+      "patternWords": [
+        "cub's"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "i_e",
+        "tiger",
+        "own"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cubs-kite-in-wagon"
+      },
+      "wrong": [
+        {
+          "from": "cub's",
+          "to": "pig's",
+          "picture": {
+            "kind": "drawn",
+            "id": "pigs-kite-in-wagon"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "ball",
+          "picture": {
+            "kind": "drawn",
+            "id": "cubs-ball-in-wagon"
+          }
+        },
+        {
+          "from": "wagon",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "cubs-kite-in-tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "own-6",
+      "approval": "approved",
+      "text": "The snail is on the pig's boot.",
+      "pattern": "own",
+      "patternWords": [
+        "pig's"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ai",
+        "oo",
+        "own"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "snail-on-pigs-boot"
+      },
+      "wrong": [
+        {
+          "from": "snail",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-on-pigs-boot"
+          }
+        },
+        {
+          "from": "pig's",
+          "to": "cow's",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-on-cows-boot"
+          }
+        },
+        {
+          "from": "boot",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-on-pigs-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "own-7",
+      "approval": "approved",
+      "text": "The sheep's mittens are blue.",
+      "pattern": "own",
+      "patternWords": [
+        "sheep's"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "s_end",
+        "ee",
+        "ew",
+        "rabbit",
+        "own"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sheeps-mittens-blue"
+      },
+      "wrong": [
+        {
+          "from": "sheep's",
+          "to": "rabbit's",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbits-mittens-blue"
+          }
+        },
+        {
+          "from": "mittens",
+          "to": "socks",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheeps-socks-blue"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheeps-mittens-red"
+          }
+        }
+      ]
+    },
+    {
+      "id": "own-8",
+      "approval": "approved",
+      "text": "The moth is on the rabbit's ear.",
+      "pattern": "own",
+      "patternWords": [
+        "rabbit's"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "rabbit",
+        "ear",
+        "own"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "moth-on-rabbits-ear"
+      },
+      "wrong": [
+        {
+          "from": "moth",
+          "to": "bird",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-on-rabbits-ear"
+          }
+        },
+        {
+          "from": "rabbit's",
+          "to": "donkey's",
+          "picture": {
+            "kind": "drawn",
+            "id": "moth-on-donkeys-ear"
+          }
+        },
+        {
+          "from": "ear",
+          "to": "nose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moth-on-rabbits-nose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "own-9",
+      "approval": "approved",
+      "text": "The robot can fix the goat's bike.",
+      "pattern": "own",
+      "patternWords": [
+        "goat's"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "i_e",
+        "oa",
+        "tiger",
+        "own"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-can-fix-goats-bike"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "rabbit",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-can-fix-goats-bike"
+          }
+        },
+        {
+          "from": "goat's",
+          "to": "cow's",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-can-fix-cows-bike"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "clock",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-can-fix-goats-clock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "own-10",
+      "approval": "approved",
+      "text": "The bird sat on the elephant's back.",
+      "pattern": "own",
+      "patternWords": [
+        "elephant's"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "end-blends",
+        "er",
+        "ph",
+        "own"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bird-sat-on-elephants-back"
+      },
+      "wrong": [
+        {
+          "from": "bird",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-sat-on-elephants-back"
+          }
+        },
+        {
+          "from": "elephant's",
+          "to": "donkey's",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-sat-on-donkeys-back"
+          }
+        },
+        {
+          "from": "back",
+          "to": "trunk",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-sat-on-elephants-trunk"
+          }
+        }
+      ]
+    }
+  ]
+}

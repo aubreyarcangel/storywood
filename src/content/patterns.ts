@@ -2,8 +2,10 @@
 import byBeats from '../../content/spelling-by-beats.json'
 import { patternFiles } from './pattern-files'
 import { SOUNDS, VOWEL_SOUNDS, type SoundId } from './sounds'
+import { beatsOf, halvesOf } from './split'
 import { CLEARINGS, GRADES, type Approval, type Pattern, type Picture, type Make, type Sentence, type SqueezedWord, type Squeezing, type Teaching, type TwoTries, type Word } from './types'
 import { oddPlaces, spelled, spelledInSentence, trickyWord } from './spellings'
+import { SPLIT_KINDS } from './uses'
 
 interface WrittenPattern {
   id: string
@@ -134,7 +136,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   spokenName: pattern.spokenName,
   example: spelled(pattern.example),
   ...(pattern.signPicture && { signPicture: pattern.signPicture }),
-  spellings: { graphemes: pattern.graphemes, ...(pattern.where && { where: oneOf(['start', 'end'], pattern.where) }), ...(pattern.joinsWords && { joinsWords: true }), ...(pattern.splitsWords && { splitsWords: oneOf(['rabbit', 'tiger'], pattern.splitsWords) }) },
+  spellings: { graphemes: pattern.graphemes, ...(pattern.where && { where: oneOf(['start', 'end'], pattern.where) }), ...(pattern.joinsWords && { joinsWords: true }), ...(pattern.splitsWords && { splitsWords: oneOf(SPLIT_KINDS, pattern.splitsWords) }) },
   sounds: pattern.sounds.map((sound) => oneOf(Object.keys(SOUNDS) as SoundId[], sound)),
   lesson: { lines: pattern.lesson.lines, words: pattern.lesson.words.map(spelled) },
   words: pattern.words.map(spelled),
@@ -150,7 +152,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   ...(pattern.splitting && {
     splitting: {
       approval: approval(pattern.splitting.approval),
-      words: pattern.splitting.groups.flatMap(({ hint, words }) => words.map((text) => ({ word: spelled(text), hint }))),
+      words: pattern.splitting.groups.flatMap(({ hint, words }) => words.map((text) => ({ word: spelled(text), sides: (pattern.splitsWords === 'banana' ? beatsOf : halvesOf)(spelled(text)), hint }))),
     },
   }),
   ...(byBeats.lessons.includes(pattern.id) && { spellsByBeats: { whole: byBeats.whole, saysRule: !byBeats.ruleUnsaid.includes(pattern.id) } }),

@@ -57,6 +57,19 @@ export function oddPlaces(text: string, odds: readonly string[]): number[] {
   return places
 }
 
+/** The `order` of the last of the first 82 lessons. Lesson 2 has four more beside it, 2a to 2d, so it is not 82. */
+const LAST_OF_FIRST = 78
+/**
+ * Words that sentences, sheets and stories of the first 82 lessons already had. They are read there without the later lessons on their spelling, such as
+ * the one on three beats for *elephant*, so nothing waits for those because of them.
+ */
+const BEFORE_THEIR_LESSON: ReadonlySet<string> = new Set([
+  'almost', 'alphabet', 'chameleon', 'character', 'color', 'colorful', 'disagree', 'disappear', 'elephant', 'elephants', 'enough', 'fluffiness',
+  'funnier', 'funniest', 'give', 'granddaughter', 'happier', 'happiest', 'happiness', 'kangaroo', 'koala', 'listening', 'mechanic', 'octopus',
+  'quietly', 'reopen', 'reuse', 'roll', 'rolled', 'rough', 'sillier', 'silliest', 'silliness', 'sleepily', 'sleepiness', 'sleeveless', 'spread',
+  'stomach', 'sunnier', 'thread', 'tough', 'umbrella', 'unroll', 'unrolled',
+])
+
 /** Words that start like *unlock* or *dislike*, with nothing added in front. */
 const ONLY_LOOKS_LIKE_UN: ReadonlySet<string> = new Set(['under', 'dish', 'dishes', 'disk'])
 
@@ -78,6 +91,7 @@ export function patternsIn(text: string, home?: PatternId): PatternId[] {
   const counts = (pattern: (typeof patternFiles)[number]) => !(pattern.id === 'un' && ONLY_LOOKS_LIKE_UN.has(text)) && (whole ? pattern.id !== whole : !wholeOf(pattern))
   const all = patternFiles
     .filter((pattern) => !('choosesSpelling' in pattern) && counts(pattern))
+    .filter(({ id, order }) => id === home || order <= LAST_OF_FIRST || !BEFORE_THEIR_LESSON.has(text))
     .map((pattern) => ({ pattern, at: partsTaught(found, { spellings: pattern as Spellings, sounds: pattern.sounds }) }))
     .filter(({ at }) => at.length > 0)
   const taughtBy = (id: PatternId) => all.find(({ pattern }) => pattern.id === id)?.at ?? []

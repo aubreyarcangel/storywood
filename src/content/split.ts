@@ -1,31 +1,31 @@
 import { spelledSame } from './spellings'
-import type { SoundId } from './sounds'
-import type { Pattern, Word } from './types'
-
-/** One side of a long word that has come apart, such as the "rab" of *rabbit*. */
-export interface Half {
-  /** Its letters' places in the word: from the first up to, and not with, the last. */
-  from: number
-  to: number
-  sounds: readonly SoundId[]
-  /** The side as a word of its own, where it is one that sounds the same: the *sun* of *sunset*, not the "ten" of *kitten*. */
-  word: Word | undefined
-}
+import type { Half, Pattern, Word } from './types'
 
 /** The place in `parts` where a word comes apart: between its two words, or else between its two beats. */
 const splitAt = ({ secondWordAt, beatsAt = [] }: Word): number | undefined => secondWordAt ?? (beatsAt.length === 1 ? beatsAt[0] : undefined)
 
+/** The sides of a word that comes apart before these places in its `parts`. */
+function sidesBetween(word: Word, places: readonly number[]): Half[] {
+  const starts = [0, ...places]
+  const letterAt = (part: number) => word.parts[part]?.at[0] ?? word.text.length
+  return starts.map((at, i): Half => {
+    const next = starts[i + 1] ?? word.parts.length
+    const [from, to] = [letterAt(at), letterAt(next)]
+    const sounds = word.parts.slice(at, next).map(({ sound }) => sound)
+    return { from, to, sounds, word: spelledSame(word.text.slice(from, to), sounds) }
+  })
+}
+
 /** Throws for a word that does not come apart in one place, such as *cat* or *banana*. */
 export function halvesOf(word: Word): [Half, Half] {
   const at = splitAt(word)
-  const letter = at === undefined ? undefined : word.parts[at]?.at[0]
-  if (letter === undefined) throw new Error(`"${word.text}" does not come apart in one place`)
-  const half = (from: number, to: number, parts: Word['parts']): Half => {
-    const sounds = parts.map(({ sound }) => sound)
-    return { from, to, sounds, word: spelledSame(word.text.slice(from, to), sounds) }
-  }
-  return [half(0, letter, word.parts.slice(0, at)), half(letter, word.text.length, word.parts.slice(at))]
+  if (at === undefined) throw new Error(`"${word.text}" does not come apart in one place`)
+  return sidesBetween(word, [at]) as [Half, Half]
 }
+
+/** Every beat of a long word: the "ba", "nan" and "a" of *banana*. */
+export const beatsOf = (word: Word): Half[] =>
+  sidesBetween(word, [...(word.beatsAt ?? []), ...(word.secondWordAt === undefined ? [] : [word.secondWordAt])].sort((a, b) => a - b))
 
 /** The two sides of a word that this pattern has the child spell one at a time: only a word that the child takes apart in it, and that is not on the list of those still asked for whole. */
 export const halvesToSpell = (word: Word, { spellsByBeats, splitting }: Pattern): [Half, Half] | undefined =>

@@ -1,0 +1,788 @@
+{
+  "id": "tion",
+  "approval": "approved",
+  "order": 88,
+  "grade": "2",
+  "label": "-tion",
+  "spokenName": "t, i, o, n at the end.",
+  "clearing": "long-words",
+  "example": "action",
+  "graphemes": [
+    "tion",
+    "ssion"
+  ],
+  "source": "New for Storywood, not in Spell Book. UFLI Foundations lesson 119 teaches the same ending.",
+  "lesson": {
+    "lines": [
+      "t, i, o, n at the end says shun: act, action.",
+      "Right before shun, a and o say their names: station, motion.",
+      "In some words, s, s, i, o, n says shun too: mission."
+    ],
+    "words": [
+      "action",
+      "station",
+      "mission"
+    ]
+  },
+  "ruleBreakers": [
+    "question"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "act",
+        "word": "action",
+        "put": "Drag i, o, n to the end.",
+        "away": "Take i, o, n away."
+      },
+      {
+        "word": "station",
+        "letters": "tion",
+        "put": "Drag t, i, o, n to the end."
+      }
+    ],
+    "hint": "t, i, o, n at the end says shun.",
+    "why": {
+      "action": "It ends with t, i, o, n, and they say shun.",
+      "act": "It ends with c and t. There is no shun.",
+      "invention": "It ends with t, i, o, n, and they say shun.",
+      "invent": "It ends with n and t. There is no shun.",
+      "station": "It ends with t, i, o, n, and they say shun.",
+      "stay": "It ends with a and y. There is no shun.",
+      "collection": "It ends with t, i, o, n, and they say shun.",
+      "collect": "It ends with c and t. There is no shun."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In question, t, i, o, n says chun, because an s comes before it. Tap it to hear it.",
+      "words": {
+        "question": [
+          "tion"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split before the part that says shun.",
+        "words": [
+          "station",
+          "motion",
+          "action",
+          "lotion",
+          "caption",
+          "fraction"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "shun"
+  ],
+  "words": [
+    "action",
+    "station",
+    "motion",
+    "fraction",
+    "section",
+    "lotion",
+    "caption",
+    "vacation",
+    "invention",
+    "celebration",
+    "collection",
+    "connection",
+    "inspection",
+    "addition",
+    "subtraction",
+    "attention",
+    "mission",
+    "permission"
+  ],
+  "pairs": [
+    {
+      "word": "action",
+      "other": "act"
+    },
+    {
+      "word": "invention",
+      "other": "invent"
+    },
+    {
+      "word": "station",
+      "other": "stay"
+    },
+    {
+      "word": "collection",
+      "other": "collect"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "action",
+        "others": [
+          "act",
+          "add"
+        ]
+      },
+      {
+        "word": "station",
+        "others": [
+          "stay",
+          "stage"
+        ]
+      },
+      {
+        "word": "lotion",
+        "others": [
+          "low",
+          "loaf"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "act",
+      "steps": [
+        {
+          "word": "action",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "invent",
+      "steps": [
+        {
+          "word": "invention",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "collect",
+      "steps": [
+        {
+          "word": "collection",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "connect",
+      "steps": [
+        {
+          "word": "connection",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "subtract",
+      "steps": [
+        {
+          "word": "subtraction",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "inspect",
+      "steps": [
+        {
+          "word": "inspection",
+          "decoy": "ing"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "action",
+      "tiles": [
+        "n",
+        "c",
+        "t",
+        "o",
+        "m",
+        "i",
+        "a"
+      ]
+    },
+    {
+      "word": "motion",
+      "tiles": [
+        "i",
+        "t",
+        "d",
+        "n",
+        "o",
+        "o",
+        "m"
+      ]
+    },
+    {
+      "word": "caption",
+      "tiles": [
+        "p",
+        "a",
+        "i",
+        "c",
+        "v",
+        "t",
+        "o",
+        "n"
+      ]
+    },
+    {
+      "word": "lotion",
+      "tiles": [
+        "i",
+        "t",
+        "d",
+        "o",
+        "o",
+        "l",
+        "n"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "tion-1",
+      "approval": "approved",
+      "text": "The train stopped at the station.",
+      "pattern": "tion",
+      "patternWords": [
+        "station"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ai",
+        "ed_end",
+        "tiger",
+        "dbl",
+        "tion"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "train-stopped-at-station"
+      },
+      "wrong": [
+        {
+          "from": "train",
+          "to": "truck",
+          "picture": {
+            "kind": "drawn",
+            "id": "truck-stopped-at-station"
+          }
+        },
+        {
+          "from": "station",
+          "to": "stage",
+          "picture": {
+            "kind": "drawn",
+            "id": "train-stopped-at-stage"
+          }
+        },
+        {
+          "from": "station",
+          "to": "store",
+          "picture": {
+            "kind": "drawn",
+            "id": "train-stopped-at-store"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tion-2",
+      "approval": "approved",
+      "text": "The pig had cupcakes at the celebration.",
+      "pattern": "tion",
+      "patternWords": [
+        "celebration"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "s_end",
+        "joined",
+        "soft_c",
+        "tiger",
+        "beats",
+        "tion"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-had-cupcakes-at-celebration"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "puppy",
+          "picture": {
+            "kind": "drawn",
+            "id": "puppy-had-cupcakes-at-celebration"
+          }
+        },
+        {
+          "from": "cupcakes",
+          "to": "cookies",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-had-cookies-at-celebration"
+          }
+        },
+        {
+          "from": "celebration",
+          "to": "station",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-had-cupcakes-at-station"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tion-3",
+      "approval": "approved",
+      "text": "The robot fixed the invention.",
+      "pattern": "tion",
+      "patternWords": [
+        "invention"
+      ],
+      "needs": [
+        "short-vowels",
+        "ed_end",
+        "rabbit",
+        "tiger",
+        "beats",
+        "tion"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-fixed-invention"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "rabbit",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-fixed-invention"
+          }
+        },
+        {
+          "from": "invention",
+          "to": "wagon",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-fixed-wagon"
+          }
+        },
+        {
+          "from": "invention",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-fixed-tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tion-4",
+      "approval": "approved",
+      "text": "The lotion is in the bag.",
+      "pattern": "tion",
+      "patternWords": [
+        "lotion"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "tiger",
+        "tion"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "lotion",
+        "relation": "in",
+        "place": "bag"
+      },
+      "wrong": [
+        {
+          "from": "lotion",
+          "to": "lemon",
+          "picture": {
+            "kind": "scene",
+            "who": "lemon",
+            "relation": "in",
+            "place": "bag"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "lotion",
+            "relation": "on",
+            "place": "bag"
+          }
+        },
+        {
+          "from": "bag",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "lotion",
+            "relation": "in",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tion-5",
+      "approval": "approved",
+      "text": "The hippo took a vacation at the beach.",
+      "pattern": "tion",
+      "patternWords": [
+        "vacation"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "open",
+        "ea",
+        "oobook",
+        "rabbit",
+        "tiger",
+        "beats",
+        "tion"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "hippo-took-vacation-at-beach"
+      },
+      "wrong": [
+        {
+          "from": "hippo",
+          "to": "horse",
+          "picture": {
+            "kind": "drawn",
+            "id": "horse-took-vacation-at-beach"
+          }
+        },
+        {
+          "from": "vacation",
+          "to": "bath",
+          "picture": {
+            "kind": "drawn",
+            "id": "hippo-took-bath-at-beach"
+          }
+        },
+        {
+          "from": "beach",
+          "to": "lake",
+          "picture": {
+            "kind": "drawn",
+            "id": "hippo-took-vacation-at-lake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tion-6",
+      "approval": "approved",
+      "text": "The cow has a collection of shells.",
+      "pattern": "tion",
+      "patternWords": [
+        "collection"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ou",
+        "ff",
+        "s_end",
+        "rabbit",
+        "beats",
+        "tion"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cow-has-collection-of-shells"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-has-collection-of-shells"
+          }
+        },
+        {
+          "from": "collection",
+          "to": "photo",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-has-photo-of-shells"
+          }
+        },
+        {
+          "from": "shells",
+          "to": "bells",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-has-collection-of-bells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tion-7",
+      "approval": "approved",
+      "text": "The bunny sat on a bench in the station.",
+      "pattern": "tion",
+      "patternWords": [
+        "station"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "start-blends",
+        "y_ee",
+        "rabbit",
+        "tiger",
+        "tion"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bunny-sat-on-bench-in-station"
+      },
+      "wrong": [
+        {
+          "from": "bunny",
+          "to": "puppy",
+          "picture": {
+            "kind": "drawn",
+            "id": "puppy-sat-on-bench-in-station"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "bunny-sat-on-box-in-station"
+          }
+        },
+        {
+          "from": "station",
+          "to": "store",
+          "picture": {
+            "kind": "drawn",
+            "id": "bunny-sat-on-bench-in-store"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tion-8",
+      "approval": "approved",
+      "text": "The invention made a cupcake.",
+      "pattern": "tion",
+      "patternWords": [
+        "invention"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "joined",
+        "rabbit",
+        "beats",
+        "tion"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "invention-made-cupcake"
+      },
+      "wrong": [
+        {
+          "from": "invention",
+          "to": "elephant",
+          "picture": {
+            "kind": "drawn",
+            "id": "elephant-made-cupcake"
+          }
+        },
+        {
+          "from": "cupcake",
+          "to": "pancake",
+          "picture": {
+            "kind": "drawn",
+            "id": "invention-made-pancake"
+          }
+        },
+        {
+          "from": "cupcake",
+          "to": "candle",
+          "picture": {
+            "kind": "drawn",
+            "id": "invention-made-candle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tion-9",
+      "approval": "approved",
+      "text": "The dog has lotion and the cat has soap.",
+      "pattern": "tion",
+      "patternWords": [
+        "lotion"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "oa",
+        "tiger",
+        "tion"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-has-lotion-and-cat-has-soap"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-has-lotion-and-cat-has-soap"
+          }
+        },
+        {
+          "from": "lotion",
+          "to": "lights",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-has-lights-and-cat-has-soap"
+          }
+        },
+        {
+          "from": "soap",
+          "to": "toast",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-has-lotion-and-cat-has-toast"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tion-10",
+      "approval": "approved",
+      "text": "The sheep sang at the celebration.",
+      "pattern": "tion",
+      "patternWords": [
+        "celebration"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "ng",
+        "ee",
+        "soft_c",
+        "tiger",
+        "beats",
+        "tion"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sheep-sang-at-celebration"
+      },
+      "wrong": [
+        {
+          "from": "sheep",
+          "to": "seal",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-sang-at-celebration"
+          }
+        },
+        {
+          "from": "sang",
+          "to": "sat",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-sat-at-celebration"
+          }
+        },
+        {
+          "from": "celebration",
+          "to": "station",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-sang-at-station"
+          }
+        }
+      ]
+    }
+  ]
+}

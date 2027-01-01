@@ -24,7 +24,7 @@ The first run downloads the model (about 340 MB).
   them on 2026-12-25, each twice and with a word, and chose longer ones for a, o, u (`HELD_LONGER`) and h, a louder f, and a y and a j
   with less "uh" after them. Later that day the owner
   went with our picks for d, r, l, z and the word *dog*, "for now". Made longer by laying pieces end to end, r, l and z sounded like a robot, so
-  now the voice holds them itself (`HELD_BY_VOICE`: "lllif"). Try that first for any other sound that has to be long. Keep those. f, v and both th sounds are too weak to hold, so they are as
+  now the voice holds them itself (`HELD_BY_VOICE`: "lllif"). Try that first for any other sound that has to be long. Keep those. `shun`, `cher`, `zhun` and `zher`, the sounds of *-tion*, *-ture*, *-sion* and *-sure*, are beats, so each is said as a word (`SAID_WHOLE`). f, v and both th sounds are too weak to hold, so they are as
   short as in the word they are cut from (`WEAK`): held, f and v are no longer heard as themselves. b, d and g keep a trace of the vowel after
   them, or nobody would hear them. p, t and k have none.
 - **Sounding a word out** ("hhooop") is one stretch for each word, named by its sounds: `smooth/h-oh-p`. The owner chose it over

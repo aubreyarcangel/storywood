@@ -7,7 +7,7 @@ import { expectReadable } from './readable'
 import { tapEverythingTwice, tapTwice } from './tapTwice'
 import { countWobbles, type Wobbles } from './wobbles'
 
-for (const id of ['short-a', 'ing_end', 'joined', 'dbl', 'nt', 'un']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
+for (const id of ['short-a', 'ing_end', 'joined', 'dbl', 'nt', 'un', 'tion', 'beats']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   const voice = await giveVoice(page)
   const twice = await tapEverythingTwice(page)
@@ -18,8 +18,8 @@ for (const id of ['short-a', 'ing_end', 'joined', 'dbl', 'nt', 'un']) test(`a ch
 })
 
 // Between them these have every kind of step: a second sound to try, endings that go on and come off, long words, and words to take apart.
-// Lesson 67 has the little mark in every word it asks for, lesson 56 makes a word in two moves, and lesson 74 asks for long words one beat at a time.
-for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt', 'dbl', 'un']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
+// Lesson 88 has the longest words so far and a part said as one beat. Lesson 67 has the little mark in every word it asks for, lesson 56 makes a word in two moves, and lesson 74 asks for long words one beat at a time.
+for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt', 'dbl', 'un', 'tion', 'beats', 'vowels2']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
@@ -477,6 +477,56 @@ test('a child finds where a long word comes apart', async ({ page }) => {
   await expect(page.locator('.split-place[data-hinted]')).toHaveCount(0)
 })
 
+test('a child finds every place where a word with three beats comes apart, in any order', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'beats', 5)
+  const board = page.locator('.comes-apart')
+  await expect(board).toHaveAttribute('aria-label', 'banana')
+  await expect(page.locator('.split-place[data-hinted]')).toHaveAttribute('aria-label', 'ba nana')
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Tap where it comes apart.')
+
+  await button(page, 'banan a').click()
+  // It is open there, and the child is asked for the other place.
+  await expect(page.locator('.board-letter[data-second]')).toHaveCount(1)
+  await expect(board).not.toHaveAttribute('data-made')
+  await expect(button(page, 'banan a')).toHaveCount(0)
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Tap where it comes apart.', 'Tap where it comes apart.'])
+  await button(page, 'ba nana').click()
+  await expect.poll(voice.spoken).toContain('Yes! banana.')
+  await expect(board).not.toHaveAttribute('aria-label', 'banana')
+
+  // Help for a place that was missed is gone once that place is found.
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Tap where it comes apart.')
+  await arrived(page)
+  await expect(page.locator('.split-place[data-hinted]')).toHaveCount(0)
+  const places = page.locator('.split-place')
+  for (let i = 0; (await page.locator('.split-place[data-hinted]').count()) === 0; i += 1) await places.nth(i).click()
+  const before = await places.count()
+  await page.locator('.split-place[data-hinted]').click()
+  await expect(places).toHaveCount(before - 1)
+  await expect(page.locator('.split-place[data-hinted]')).toHaveCount(0)
+})
+
+test('the longest words to make and to spell stay on the screen', async ({ page }) => {
+  await giveVoice(page)
+  await openAfter(page, 'beats', 6)
+  const board = page.locator('.board')
+  await expect(board).toBeVisible()
+  // As many letters as *telescope*, *basketball* and *caterpillar*. Only the size matters here.
+  for (const letters of [9, 10, 11]) {
+    await board.evaluate((el, letters) => {
+      el.removeAttribute('style')
+      while (el.children.length < letters) el.append(el.lastElementChild!.cloneNode(true))
+    }, letters)
+    for (const size of [{ width: 1080, height: 810 }, { width: 810, height: 1080 }, { width: 390, height: 664 }, ...SMALL_SCREENS]) {
+      await page.setViewportSize(size)
+      const box = (await board.boundingBox())!
+      expect(box.x, `${letters} letters at ${size.width}`).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width, `${letters} letters at ${size.width}`).toBeLessThanOrEqual(size.width)
+    }
+  }
+})
+
 test('a tap on a long word that could not be heard asks again, and splits nothing', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.addInitScript(() => Object.assign((window as unknown as { fakeVoice: object }).fakeVoice, { silent: 'tap-where-it-comes-apart' }))
@@ -707,25 +757,30 @@ test('a long word spelled by its beats fits the screen, with a gap between them'
   }
 })
 
-test('a long word fits the screen before and after it comes apart, with room to tap', async ({ page }) => {
+// *Umbrella* is as long as they come in the lesson on three beats, and comes apart in two places.
+for (const [id, letters, count, leastWide] of [['joined', 'wm', 9, 28], ['beats', 'mb', 10, 25]] as const) test(`a long word in ${id} fits the screen before and after it comes apart, with room to tap`, async ({ page }) => {
   await giveVoice(page)
-  await openAfter(page, 'joined', 5)
+  await openAfter(page, id, 5)
   const board = page.locator('.comes-apart')
   await expect(page.locator('.split-place[data-hinted]')).toBeVisible()
   // As long as they come in this lesson. Only its size matters here.
-  await board.evaluate((el) => {
-    for (const letter of ['w', 'm']) el.append(Object.assign(el.lastElementChild!.cloneNode(true), { textContent: letter }))
-    ;(el as HTMLElement).style.setProperty('--count', '9')
-  })
+  await board.evaluate((el, [letters, count]) => {
+    for (const letter of letters) el.append(Object.assign(el.lastElementChild!.cloneNode(true), { textContent: letter }))
+    ;(el as HTMLElement).style.setProperty('--count', String(count))
+  }, [letters, count] as const)
   for (const size of [...SMALL_SCREENS, { width: 390, height: 664 }]) {
     await page.setViewportSize(size)
     for (const made of [false, true]) {
-      await board.evaluate((el, made) => el.toggleAttribute('data-made', made), made)
+      // In *beats* a word opens in two places, and in *joined* in one.
+      await board.evaluate((el, [made, places]) => {
+        el.toggleAttribute('data-made', made)
+        for (const at of [2, 5].slice(0, places)) el.children[at]!.toggleAttribute('data-second', made)
+      }, [made, id === 'beats' ? 2 : 1] as const)
       await expect.poll(() => board.evaluate((el) => el.getBoundingClientRect().right - innerWidth), `the board at ${size.width}, apart: ${made}`).toBeLessThanOrEqual(0)
       expect(await board.evaluate((el) => el.getBoundingClientRect().left)).toBeGreaterThanOrEqual(0)
     }
     const place = (await page.locator('.split-place').first().boundingBox())!
-    expect(place.width, `room to tap at ${size.width}`).toBeGreaterThanOrEqual(28)
+    expect(place.width, `room to tap at ${size.width}`).toBeGreaterThanOrEqual(leastWide)
     expect(place.height).toBeGreaterThanOrEqual(44)
   }
 })

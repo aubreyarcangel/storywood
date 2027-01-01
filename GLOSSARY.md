@@ -106,7 +106,8 @@ _Avoid_: Contraction, short form
 Making a longer word by changing the word first and then putting its ending on: *hop*, *hopp*, *hopping*. A word that takes its ending as it is, such as *jump*, is mixed in.
 
 **Split**:
-To find the one place where a long word comes apart: between its two short words (*sun, set*), or between its two beats (*rab, bit*).
+To find where a long word comes apart: between its two short words (*sun, set*), between its two beats (*rab, bit*), or between two vowels (*li, on*).
+A word of three beats or more comes apart in more than one place (*ba, nan, a*).
 _Avoid_: Divide, break
 
 **Explained word**:

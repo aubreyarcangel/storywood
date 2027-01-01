@@ -7,7 +7,7 @@ const ARPABET = {
   a: 'AE', e: 'EH', i: 'IH', o: 'AA', u: 'AH', uh: 'AH', ay: 'EY', ee: 'IY', igh: 'AY', oh: 'OW', you: 'Y UW', oo: 'UW', uu: 'UH', ow: 'AW',
   oy: 'OY', aw: 'AO', ar: 'AA R', or: 'AO R', er: 'ER', air: 'EH R', eer: 'IH R', ul: 'AH L',
   b: 'B', k: 'K', d: 'D', f: 'F', g: 'G', h: 'HH', j: 'JH', l: 'L', m: 'M', n: 'N',
-  ng: 'NG', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', y: 'Y', z: 'Z', sh: 'SH', ch: 'CH', th: 'TH', dh: 'DH', zh: 'ZH', ks: 'K S', kw: 'K W', wu: 'W AH',
+  ng: 'NG', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', y: 'Y', z: 'Z', sh: 'SH', ch: 'CH', th: 'TH', dh: 'DH', zh: 'ZH', ks: 'K S', kw: 'K W', wu: 'W AH', shun: 'SH AH N', cher: 'CH ER', zhun: 'ZH AH N', zher: 'ZH ER',
 };
 for (const sound of Object.keys(SOUNDS)) if (!ARPABET[sound]) throw new Error(`american.mjs does not know the sound "${sound}"`);
 
@@ -19,6 +19,14 @@ const VOICE = {
 
 /** Words the dictionary lacks, or has another way, with what an American dictionary says. Look a word up before adding it. */
 const LOOKED_UP = {
+  "donkey's": 'D AO1 NG K IY0 Z', // Merriam-Webster
+  "crab's": 'K R AE1 B Z', // Merriam-Webster
+  "cub's": 'K AH1 B Z', // Merriam-Webster
+  "owl's": 'AW1 L Z', // Merriam-Webster
+  "rabbit's": 'R AE1 B AH0 T S', // Merriam-Webster
+  "caterpillar": 'K AE1 T ER0 P IH2 L ER0', // Merriam-Webster
+  "live": 'L IH1 V', // Merriam-Webster
+
   squish: 'S K W IH1 SH', // Merriam-Webster
   oink: 'OY1 NG K', // Merriam-Webster
   woof: 'W UH1 F', // Merriam-Webster gives the sound of book first, for a dog
@@ -33,6 +41,7 @@ const LOOKED_UP = {
   sunnier: 'S AH1 N IY0 ER0', // Merriam-Webster, under sunny
   reuse: 'R IY0 Y UW1 Z', // Merriam-Webster, to do it. The noun ends in S
   sloth: 'S L AA1 TH', // Merriam-Webster gives the vowel of *cloth* first, and *both* last
+  pretzel: 'P R EH1 T S AH0 L', // Merriam-Webster has only this one, and CMUdict only a z
   kangaroo: 'K AE2 NG G AH0 R UW1', // Merriam-Webster
   octopus: 'AA1 K T AH0 P AH0 S', // Merriam-Webster gives this one first
   wiggling: 'W IH1 G L IH0 NG', // Merriam-Webster has it with and without a soft vowel after the g
@@ -112,9 +121,13 @@ function saidWrong(word, phonemes) {
   return matches(ours, american) ? [] : [`pronounce.json says ${word} as ${phonemes} (${ours.join(' ')}), and American English says ${american}`];
 }
 
+/** Beats of a long word that are spelled like a whole word: the end of *lion* is not *on*. Only this exact pair, said this way, is let through. */
+const BEATS_LIKE_WORDS = ['[li](/lˈI/), [on](/ˈʌn/)', '[gi](/ʤˈI/), [ant](/ˈʌnt/)'];
+const withoutBeats = (line) => BEATS_LIKE_WORDS.reduce((rest, pair) => rest.replaceAll(pair, ''), line);
+
 /** Checks the voice's own entries: whole words, and words marked inside a line. `real` keeps out letters and lone sounds. */
 export function voiceNotAmerican({ words, lines }, real) {
-  const marked = Object.values(lines).flatMap((line) => [...line.matchAll(/\[([a-z]{2,})\]\(\/([^)]*)\/\)/gi)].map(([, word, said]) => [word.toLowerCase(), said]));
+  const marked = Object.values(lines).flatMap((line) => [...withoutBeats(line).matchAll(/\[([a-z]{2,})\]\(\/([^)]*)\/\)/gi)].map(([, word, said]) => [word.toLowerCase(), said]));
   const wrong = [...Object.entries(words), ...marked].filter(([word]) => real(word)).flatMap(([word, said]) => saidWrong(word, said));
   return [...new Set(wrong)];
 }

@@ -1,7 +1,7 @@
 import { useState, type ComponentProps, type CSSProperties } from 'react'
 import { line, splittingLines } from '../../content/lines'
-import { halvesOf, placesToTry, type Half } from '../../content/split'
-import type { SplitWord } from '../../content/types'
+import { placesToTry } from '../../content/split'
+import type { Half, SplitWord } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { usePrompt } from '../../ui/usePrompt'
 import { useReady } from '../../ui/useReady'
@@ -17,20 +17,22 @@ interface Props extends QuestionProps {
   shown?: boolean
 }
 
-/** Hear a long word, and tap the place where it comes apart. */
-export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, onDone }: Props) {
-  const halves = halvesOf(word)
-  const apartAt = halves[1].from
+/** Hear a long word, and tap the place where it comes apart. *Banana* has two places, found in any order. */
+export function SplitQuestion({ split: { word, sides, hint }, shown = false, onAnswer, onDone }: Props) {
+  const places = sides.slice(1).map(({ from }) => from)
+  const [found, setFound] = useState<readonly number[]>([])
   const [misses, setMisses] = useState(0)
+  // Since the last place was found, so that help for one place is gone at the next.
+  const [missedHere, setMissedHere] = useState(false)
   const [justMissed, setJustMissed] = useState<number | null>(null)
-  const [apart, setApart] = useState(false)
+  const apart = found.length === places.length
   const [sounding, setSounding] = useState<Half | null>(null)
   const { heard, unheard, ask, retry } = usePrompt([...(shown ? [sayLine(splittingLines.first)] : []), sayWord(word), sayLine(splittingLines.ask)], apart)
-  useReady([...halves.flatMap(sayHalf), sayLine(line('yes', word)), sayLine(hint)])
+  useReady([...sides.flatMap(sayHalf), sayLine(line('yes', word)), sayLine(hint)])
 
   /** Lights each side as it is said. */
-  async function sayHalves(): Promise<Heard> {
-    for (const half of halves) {
+  async function saySides(): Promise<Heard> {
+    for (const half of sides) {
       setSounding(half)
       const result = await say(...sayHalf(half))
       if (result === 'cut') return result
@@ -44,17 +46,24 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
     if (!heard || apart) return
     // Whatever was lit belongs to help that this tap cuts short.
     setSounding(null)
-    if (place !== apartAt) {
+    if (!places.includes(place)) {
       setJustMissed(place)
       setMisses(misses + 1)
+      setMissedHere(true)
       if (misses === 0) onAnswer?.('missed')
       if ((await say(sayLine(hint), sayLine(line('listen')))) === 'cut') return
-      if ((await sayHalves()) !== 'cut') await say(sayWord(word))
+      if ((await saySides()) !== 'cut') await say(sayWord(word))
       return
     }
-    setApart(true)
+    setJustMissed(null)
+    setMissedHere(false)
+    setFound([...found, place])
+    if (found.length + 1 < places.length) {
+      await say(sayLine(splittingLines.ask))
+      return
+    }
     if (misses === 0) onAnswer?.('right')
-    if ((await sayHalves()) === 'cut') return
+    if ((await saySides()) === 'cut') return
     if ((await say(sayLine(line('yes', word)))) !== 'cut') onDone()
   }
 
@@ -64,7 +73,8 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
     ask()
   }
 
-  const places = placesToTry(word)
+  const toTry = placesToTry(word).filter((place) => !found.includes(place))
+  const next = places.find((place) => !found.includes(place))
   return (
     <div className="question">
       <HearButton onHear={hearAgain} unheard={unheard} disabled={apart} />
@@ -73,22 +83,22 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
         data-made={apart || undefined}
         role="group"
         aria-label={word.text}
-        // One more than its letters, for the room it needs once it is apart.
-        style={{ '--count': word.text.length + 1 } as CSSProperties}
+        // More than its letters, for the room it needs once it is apart.
+        style={{ '--count': word.text.length + places.length } as CSSProperties}
       >
         {[...word.text].map((letter, at) => (
           <span
             className="board-letter"
             key={at}
-            data-second={at === apartAt || undefined}
+            data-second={found.includes(at) || undefined}
             data-sounding={(sounding && at >= sounding.from && at < sounding.to) || undefined}
           >
             {letter}
-            {!apart && places.includes(at) && (
+            {!apart && toTry.includes(at) && (
               <SplitPlace
                 bounced={at === justMissed ? misses : 0}
                 aria-label={`${word.text.slice(0, at)} ${word.text.slice(at)}`}
-                data-hinted={(at === apartAt && heard && (shown || misses > 0)) || undefined}
+                data-hinted={(at === next && heard && (shown || missedHere)) || undefined}
                 onClick={() => void choose(at)}
               />
             )}

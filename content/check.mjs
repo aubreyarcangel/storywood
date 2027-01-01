@@ -43,11 +43,13 @@ for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) =>
 
 // Where a word comes apart: at its bar, or else at its slashes.
 const halvesOf = (word) => (words[word] ?? '').split(words[word]?.includes('|') ? ' | ' : ' / ').map((half) => spell(half.split(' ')));
+// Every beat, for a lesson on words like *banana*.
+const beatsOf = (word) => (words[word] ?? '').split(/ [/|] /).map((beat) => spell(beat.split(' ')));
 
 // Whether two words share their first word, as *snow, snowman, snowball* do, so that one move puts the second word on.
 const joinedTo = (before, word) => {
   const [first, second] = words[word]?.split(' | ') ?? [];
-  return second && words[before]?.split(' | ')[0] === first;
+  return second && (words[before]?.split(' | ')[0] === first || words[before] === first);
 };
 
 const uses = (p, word) => word in words && writtenUses(p, words[word]);
@@ -68,7 +70,7 @@ function changes(a, b) {
 }
 
 // Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
-const soundsLike = { le: ['e', 'a', 'o', 'u', 'i'], air: ['e', 'y'], are: ['i', 'y'], ear: ['i', 'y'], eer: ['a', 'i', 'y'], kn: ['g'], gn: ['k'], wr: ['h'], igh: ['y', 'e'], y: ['i', 'e'], oo: ['u', 'e'], or: ['e', 'a', 'u'], ore: ['a', 'u'], oar: ['e', 'u'], er: ['i', 'u', 'o'], ir: ['e', 'u', 'o'], ur: ['e', 'i', 'o'], c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
+const soundsLike = { tion: ['s', 'c'], ssion: ['t', 'c'], le: ['e', 'a', 'o', 'u', 'i'], air: ['e', 'y'], are: ['i', 'y'], ear: ['i', 'y'], eer: ['a', 'i', 'y'], kn: ['g'], gn: ['k'], wr: ['h'], igh: ['y', 'e'], y: ['i', 'e'], oo: ['u', 'e'], or: ['e', 'a', 'u'], ore: ['a', 'u'], oar: ['e', 'u'], er: ['i', 'u', 'o'], ir: ['e', 'u', 'o'], ur: ['e', 'i', 'o'], c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
 // One more letter that makes another word with the same sound. *Red* must not offer an a, because *read* is right by ear.
 const addedLetter = {
   be: 'e', born: 'e', boy: 'u', by: 'eu', cord: 'h', for: 'eu', him: 'n', hole: 'w', in: 'n', jam: 'b', led: 'a', new: 'k', night: 'k', not: 'k',
@@ -81,13 +83,14 @@ const between = { t: 'd', tt: 'd', d: 't', dd: 't' };
 // In *c or k* the spare is always the other letter, so this one cannot change.
 // The owner chose the l for *ready*.
 const mayBuild = { cub: 'buck', ready: 'lard' };
-const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', "n't", "'m", "'s", "'re", "'ll"];
+const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', 'ion', 'al', 'ture', 'ure', 'ive', 'fly', "n't", "'m", "'s", "'re", "'ll"];
 // Parts that go on the front as one move.
-const beginnings = ['un', 'dis', 're'];
+const beginnings = ['un', 'dis', 're', 'an', 'di', 'tele'];
 // Letters that say something else in just a few words, so they have no pattern of their own. Only these words may use them.
 const rareParts = {
   'au:a': ['laugh', 'laughs', 'laughing'], 'ou:u': ['rough', 'tough', 'enough'], 'ou:oo': ["you'll"], 'ou:uu': ["you're"], 'ar:air': ['character'],
   'a:u': ["wasn't"], 'oe:u': ["doesn't"], 'oul:uu': ["couldn't", "wouldn't"], 'are:ar': ["aren't"], 'ey:e': ["they're"], 'ey:ay': ["they'll"],
+  'irr:er': ['squirrel'], 'i:ee': ['lollipop'], 'rr:r': ['strawberry', 'blueberry'], 'u:oo': ['duet'], 'z:s': ['pretzel'],
   'o:u': ['colorful', 'stomach'], 'u:uu': ['full'], 'I:igh': ["I'm", "I'll"], 've:v': ["haven't", 'sleeveless'],
 };
 const isRare = (word, part) => Boolean(rareParts[part]?.includes(word));
@@ -156,7 +159,7 @@ for (const p of patterns) {
       expect(hasParts(word), `${p.id}: chain word ${word} has no parts`);
       const isEnding = (i && (withEnding(chain[i - 1], word) || withEnding(word, chain[i - 1])))
         || beginnings.some((part) => word === part + chain[i - 1])
-        || (p.joinsWords && Boolean(joinedTo(chain[i - 1], word)));
+        || ((p.joinsWords || p.splitsWords) && Boolean(joinedTo(chain[i - 1], word)));
       if (i) expect(isEnding || changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
     });
     steps.forEach(({ word, decoy }, i) => {
@@ -195,8 +198,8 @@ for (const p of patterns) {
     expect(hint?.trim(), `${p.id}: ${apart.join(', ')} come apart with no hint for a wrong tap`);
     for (const word of apart) {
       expect(p.words.includes(word), `${p.id}: ${word} comes apart, but is not one of its words`);
-      const halves = halvesOf(word);
-      expect(halves.length === 2, `${p.id}: ${word} does not come apart in one place`);
+      const halves = p.splitsWords === 'banana' ? beatsOf(word) : halvesOf(word);
+      expect(p.splitsWords === 'banana' ? halves.length > 2 : halves.length === 2, `${p.id}: ${word} does not come apart in ${p.splitsWords === 'banana' ? 'two places or more' : 'one place'}`);
       // A child sees each half by itself for a moment.
       for (const half of halves) {
         const wrong = wrongWithTry(half, (made) => made in words);
@@ -420,7 +423,8 @@ function readableBy(word, order) {
   const spellings = new Set(['b c d f g h j k l m n p r s t v w x y z', ...early.flatMap((p) => p.graphemes)].join(' ').split(' '));
   const blend = parts.some((part, i) => i > 0 && !isVowel(part) && !isVowel(parts[i - 1]));
   // Blends come at both ends of words, so they wait until both kinds are taught.
-  const blends = patterns.filter((p) => p.graphemes.some((grapheme) => grapheme.includes(' ')));
+  // A run with a vowel in it, such as the ost of *most*, is no blend.
+  const blends = patterns.filter((p) => p.graphemes.some((grapheme) => grapheme.includes(' ') && !grapheme.split(' ').some(isVowel)));
   return parts.length > 0 && parts.every((part) => spellings.has(part)) && (!blend || blends.every((p) => p.order <= order));
 }
 const sameSound = [['to', 'two'], ['for', 'four'], ['no', 'know'], ['our', 'are'], ['in', 'inn'], ['there', 'their'], ['there', "they're"], ['their', "they're"], ['one', 'won'], ['would', 'wood'], ['where', 'wear'], ['your', "you're"], ['do', 'due'], ['do', 'dew']];

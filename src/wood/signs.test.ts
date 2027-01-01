@@ -23,7 +23,8 @@ it.each(signs.map(({ label, example }) => [label, example]))('the word for "%s" 
 
 const LETTERS_ALONE = [
   'a_start', 'aw', 'ed_end', 'ing_end', 'joined', 'old', 'open', 'tch', 'le', 'dbl', 'drop_e', 'er_est', 'y_to_i', 'er_end', 'er_who', 'kn', 'wr',
-  'nt', 'mark', 'augh', 'un', 're', 'ful', 'ly', 'ness',
+  'nt', 'mark', 'augh', 'un', 're', 'ful', 'ly', 'ness', 'tion',
+  'own', 'o_u', 'our_or', 'ost', 'beats', 'el_al', 'ture', 'sion',
 ]
 
 it('shows letters alone only where the owner knows that no picture fits', () => {
@@ -42,7 +43,7 @@ it('never shows one picture twice in a clearing', () => {
 })
 
 /** Long names the owner chose. Each was looked at on a phone at this size. */
-const SMALLER: Record<string, number> = { 'ew ue ui': 0.63, 'ear eer': 0.67, 'wa wor': 0.7, 'air are': 0.71, 'old ild ind': 0.67, 'ore oar': 0.67, 'er ir ur': 0.69 }
+const SMALLER: Record<string, number> = { 'ew ue ui': 0.63, 'ear eer': 0.67, 'wa wor': 0.7, 'air are': 0.71, 'old ild ind': 0.67, 'ore oar': 0.67, 'er ir ur': 0.69, 'four door': 0.7, 'ost oll olt': 0.69, '-sion -sure': 0.61 }
 
 it.each(allPatterns.map(({ label, signPicture }) => [label, signPicture] as const))('the sign "%s" is big enough to read', (label, picture) => {
   expect(signFor(label, picture !== undefined).scale).toBeGreaterThanOrEqual(SMALLER[label] ?? 0.75)

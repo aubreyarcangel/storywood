@@ -81,6 +81,18 @@
   "ful": "helpful seedless playful thankful / joyful hopeful restful spotless / cheerful careful useful peaceful / graceful endless colorful wireless",
   "ly": "slowly lightly smoothly brightly / quietly sweetly gladly neatly / closely loudly safely softly / nicely quickly kindly",
   "ness": "kindness wetness loudness / darkness neatness goodness / fitness redness softness",
+  "own": "dog's frog's sheep's cat's / crab's cow's pig's goat's / rabbit's hen's owl's robot's / cub's duck's",
+  "ea_e": "bread weather spread head / sweater steady heavy meadow / instead ready health breath / feather thread",
+  "o_u": "monkey shovel mother young / double other oven color / front country cover month / honey nothing dozen touch",
+  "ve": "have above curve give / twelve olive glove active / gloves live massive sleeve / dove love",
+  "our_or": "four course outdoors reward / court indoors award pour / floor swarm fourth doorbell / warmer fourteen door warm",
+  "ost": "most host scroll almost / roll colt post rolled / bolt poster rolling jolt / postcard stroll",
+  "beats": "banana kangaroo ladybug / lollipop computer umbrella / potato elephant tomato",
+  "vowels2": "lion duet video poem / piano giant idea violin / poet radio quiet koala",
+  "el_al": "tunnel nickel sandal total / pretzel metal final label / petal animal bagel squirrel / signal towel travel sandals",
+  "tion": "action vacation section station / addition lotion caption motion / mission fraction",
+  "ture": "picture pasture mixture texture / creature nature fixture future",
+  "sion": "vision treasure version / measure division measured / decision pleasure occasion",
   "mixed sheet mixed-short-vowels": "cat web pig van / cup lid log net / fox sun six jam / bed map rug hop",
   "mixed sheet mixed-blends": "duck catch frog lamp / string nest bell swim / moss splash jump buzz / kitchen sock flag pack",
   "mixed sheet mixed-two-letters": "ship much wing quack / bunk this quilt thin / shell chip moth bench / long sink dash sing",
@@ -96,5 +108,7 @@
   "mixed sheet mixed-long-vowels": "snail feet rain tree / seal go toes so / sheep play beach road / hi goat snow team",
   "mixed sheet mixed-night-and-sky": "pie light field valley / wild neigh night fly / bright key gold candy / why eight sky find",
   "mixed sheet mixed-long-words": "sunset basket asleep tiger / muffin backpack lemon purple / away little popcorn around / puzzle kitten robot rainbow",
-  "mixed sheet mixed-shortened-words": "we'll refill didn't disagree / can't that's unfold isn't / it's remix they're unlock / redraw don't unplug replay"
+  "mixed sheet mixed-shortened-words": "we'll refill didn't disagree / can't that's unfold isn't / it's remix they're unlock / redraw don't unplug replay",
+  "mixed sheet mixed-bread-and-monkey": "bread monkey door roll / active most heavy sleeve / warm twelve month feather / colt four poster touch",
+  "mixed sheet mixed-big-words": "lion picture dog's station / banana quiet treasure towel / action telescope tunnel hen's / vision nature poem butterfly"
 }
