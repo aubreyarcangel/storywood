@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
 import { findPattern, patterns, sentences, wordsIn } from '../../content'
-import type { Pattern, Word } from '../../content/types'
+import type { Pattern, SoundAlikePair, Word } from '../../content/types'
 import { dayOf, hasMade, hasMet, placeIn, warmUpFor, type Misses, type Place, type ReadingRecord } from '../../record'
 import { StepsScreen } from '../../ui/StepsScreen'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { pictureOf } from '../pieces/pieces'
 import { EachInTurn, EachQuestion } from '../questions/inTurn'
+import { GapQuestion } from '../questions/GapQuestion'
 import { PairQuestion } from '../questions/PairQuestion'
 import { SpellingQuestion } from '../questions/SpellingQuestion'
 import { SplitQuestion } from '../questions/SplitQuestion'
@@ -15,6 +16,7 @@ import type { ActivityProps } from '../types'
 import { ChainScreen } from './ChainScreen'
 import { EndStep } from './EndStep'
 import { LessonStep, OtherSoundStep } from './LessonStep'
+import { MeetPair } from './MeetPair'
 import { RuleBreakersStep } from './RuleBreakersStep'
 import { chosenIn, fittingPlace, lastSentence, planSteps, stepAfter, type Step } from './plan'
 import { SentenceStep } from './SentenceStep'
@@ -97,6 +99,15 @@ function plan(pattern: Pattern, record: ReadingRecord, place: Place | undefined)
   })
 }
 
+/** The voice teaches with the first pair. */
+function MeetPairs({ pairs, lines, lit, onDone }: { pairs: readonly SoundAlikePair[]; lines: readonly string[]; lit: Pattern; onDone: () => void }) {
+  return (
+    <EachInTurn items={pairs} onDone={onDone}>
+      {(pair, next) => <MeetPair pair={pair} lines={pair === pairs[0] ? lines : []} lit={lit} onDone={next} />}
+    </EachInTurn>
+  )
+}
+
 interface StepProps {
   step: Step
   pattern: Pattern
@@ -120,7 +131,16 @@ function StepScreen({ step, pattern, onTrickyTaught, onMiss, onMade, onDone }: S
         </EachQuestion>
       )
     case 'lesson':
+      if (step.meets) return <MeetPairs pairs={step.meets} lines={pattern.lesson.lines} lit={pattern} onDone={onDone} />
       return <LessonStep pattern={pattern} onMade={onMade} onDone={onDone} />
+    case 'meet':
+      return <MeetPairs pairs={step.pairs} lines={[]} lit={pattern} onDone={onDone} />
+    case 'gaps':
+      return (
+        <EachQuestion items={step.asked} onMiss={({ asked }) => onMiss('pair', asked.word.text)} onDone={onDone}>
+          {(item, question, isFirst) => <GapQuestion {...item} hint={pattern.soundAlikes!.hint} lit={pattern} opening={step.isFirst && isFirst ? pattern.soundAlikes!.begin : undefined} {...question} />}
+        </EachQuestion>
+      )
     case 'chain':
       return <ChainScreen chain={step.chain} pattern={pattern} onMiss={({ from, step }) => onMiss('chain', `${from.text} ${step.word.text}`)} onMade={onMade} onDone={onDone} />
     case 'two-moves':

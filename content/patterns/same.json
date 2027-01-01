@@ -1,0 +1,845 @@
+{
+  "id": "same",
+  "approval": "approved",
+  "order": 102,
+  "grade": "2",
+  "label": "sea see",
+  "spokenName": "Words that sound the same.",
+  "clearing": "gliding-vowels",
+  "example": "sea",
+  "graphemes": [
+    "ea",
+    "ee",
+    "ai",
+    "a_e",
+    "u",
+    "o",
+    "oa",
+    "o_e",
+    "ue",
+    "ew",
+    "ear",
+    "ere",
+    "ow",
+    "ou",
+    "eigh",
+    "air",
+    "are",
+    "i_e",
+    "igh",
+    "r"
+  ],
+  "choosesSpelling": true,
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "Here are two words. They sound the same, but we spell them two ways.",
+      "The spelling tells you what the word means."
+    ],
+    "words": [
+      "sea",
+      "see"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "ee",
+    "ay",
+    "u",
+    "oh",
+    "oo",
+    "eer",
+    "ow",
+    "air",
+    "igh",
+    "er"
+  ],
+  "words": [
+    "sea",
+    "see",
+    "tail",
+    "tale",
+    "sun",
+    "son",
+    "road",
+    "rode",
+    "blue",
+    "blew",
+    "hear",
+    "here",
+    "flower",
+    "flour",
+    "eight",
+    "ate",
+    "won",
+    "hair",
+    "hare",
+    "write",
+    "right"
+  ],
+  "pairs": [],
+  "soundAlikes": {
+    "begin": "Listen to the whole sentence. Then tap the word that fits.",
+    "hint": "They sound the same. Think about what the sentence means.",
+    "pairs": [
+      [
+        {
+          "word": "sea",
+          "means": "That word means the big water.",
+          "sentence": "The whale swims in the sea."
+        },
+        {
+          "word": "see",
+          "means": "That word is what your eyes do.",
+          "sentence": "I can see the moon."
+        }
+      ],
+      [
+        {
+          "word": "tail",
+          "means": "That word is what a dog wags.",
+          "sentence": "The dog wags her tail."
+        },
+        {
+          "word": "tale",
+          "means": "That word means a story.",
+          "sentence": "Tell me a tale about a frog."
+        }
+      ],
+      [
+        {
+          "word": "sun",
+          "means": "That word is what shines in the day.",
+          "sentence": "The sun shines in the sky."
+        },
+        {
+          "word": "son",
+          "means": "That word means a mom's or dad's cub who is a he.",
+          "sentence": "The lion hugs his son."
+        }
+      ],
+      [
+        {
+          "word": "road",
+          "means": "That word means a street.",
+          "sentence": "The bus is on the road."
+        },
+        {
+          "word": "rode",
+          "means": "That word tells about a ride.",
+          "sentence": "The pig rode a bike."
+        }
+      ],
+      [
+        {
+          "word": "blue",
+          "means": "That word is a color.",
+          "sentence": "The boat is blue."
+        },
+        {
+          "word": "blew",
+          "means": "That word tells what the wind did.",
+          "sentence": "The wind blew the leaf."
+        }
+      ],
+      [
+        {
+          "word": "hear",
+          "means": "That word is what your ears do.",
+          "sentence": "I can hear the bell."
+        },
+        {
+          "word": "here",
+          "means": "That word means this place.",
+          "sentence": "Come here and sit by me."
+        }
+      ],
+      [
+        {
+          "word": "flower",
+          "means": "That word means a plant with petals.",
+          "sentence": "The bee is on a flower."
+        },
+        {
+          "word": "flour",
+          "means": "That word means what we bake bread with.",
+          "sentence": "We need flour to bake bread."
+        }
+      ],
+      [
+        {
+          "word": "eight",
+          "means": "That word is a number.",
+          "sentence": "I can count to eight."
+        },
+        {
+          "word": "ate",
+          "means": "That word tells about eating.",
+          "sentence": "The rabbit ate the leaf."
+        }
+      ],
+      [
+        {
+          "word": "one",
+          "means": "That word is a number.",
+          "sentence": "I have one hat."
+        },
+        {
+          "word": "won",
+          "means": "That word tells about the winner of a race.",
+          "sentence": "The snail won the race."
+        }
+      ],
+      [
+        {
+          "word": "hair",
+          "means": "That word is what grows on a yak.",
+          "sentence": "The yak has long hair."
+        },
+        {
+          "word": "hare",
+          "means": "That word means an animal like a rabbit.",
+          "sentence": "The hare has long ears."
+        }
+      ],
+      [
+        {
+          "word": "write",
+          "means": "That word is what you do with a pencil.",
+          "sentence": "I can write my name."
+        },
+        {
+          "word": "right",
+          "means": "That word means correct.",
+          "sentence": "That is the right key."
+        }
+      ]
+    ]
+  },
+  "chains": [],
+  "spelling": [
+    {
+      "word": "sea",
+      "tiles": [
+        "e",
+        "s",
+        "m",
+        "a"
+      ]
+    },
+    {
+      "word": "tail",
+      "tiles": [
+        "i",
+        "t",
+        "m",
+        "l",
+        "a"
+      ]
+    },
+    {
+      "word": "sun",
+      "tiles": [
+        "u",
+        "n",
+        "s",
+        "r"
+      ]
+    },
+    {
+      "word": "road",
+      "tiles": [
+        "r",
+        "a",
+        "p",
+        "d",
+        "o"
+      ]
+    },
+    {
+      "word": "blue",
+      "tiles": [
+        "k",
+        "b",
+        "u",
+        "e",
+        "l"
+      ]
+    },
+    {
+      "word": "hear",
+      "tiles": [
+        "a",
+        "r",
+        "e",
+        "h",
+        "k"
+      ]
+    },
+    {
+      "word": "flower",
+      "tiles": [
+        "o",
+        "l",
+        "w",
+        "r",
+        "e",
+        "m",
+        "f"
+      ]
+    },
+    {
+      "word": "eight",
+      "tiles": [
+        "b",
+        "e",
+        "i",
+        "g",
+        "t",
+        "h"
+      ]
+    },
+    {
+      "word": "won",
+      "tiles": [
+        "o",
+        "n",
+        "w",
+        "t"
+      ]
+    },
+    {
+      "word": "hair",
+      "tiles": [
+        "r",
+        "p",
+        "a",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "word": "right",
+      "tiles": [
+        "i",
+        "g",
+        "m",
+        "t",
+        "r",
+        "h"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "same-1",
+      "approval": "approved",
+      "text": "The boat is on the sea.",
+      "pattern": "same",
+      "patternWords": [
+        "sea"
+      ],
+      "needs": [
+        "short-vowels",
+        "ea",
+        "oa",
+        "same"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "boat-on-sea"
+      },
+      "wrong": [
+        {
+          "from": "boat",
+          "to": "whale",
+          "picture": {
+            "kind": "drawn",
+            "id": "whale-on-sea"
+          }
+        },
+        {
+          "from": "sea",
+          "to": "sand",
+          "picture": {
+            "kind": "drawn",
+            "id": "boat-on-sand"
+          }
+        },
+        {
+          "from": "sea",
+          "to": "road",
+          "picture": {
+            "kind": "drawn",
+            "id": "boat-on-road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-2",
+      "approval": "approved",
+      "text": "The kite has a long tail.",
+      "pattern": "same",
+      "patternWords": [
+        "tail"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "ng",
+        "ai",
+        "same"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kite-has-long-tail"
+      },
+      "wrong": [
+        {
+          "from": "kite",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-long-tail"
+          }
+        },
+        {
+          "from": "long",
+          "to": "short",
+          "picture": {
+            "kind": "drawn",
+            "id": "kite-has-short-tail"
+          }
+        },
+        {
+          "from": "tail",
+          "to": "nose",
+          "picture": {
+            "kind": "drawn",
+            "id": "kite-has-long-nose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-3",
+      "approval": "approved",
+      "text": "The crab has a blue kite.",
+      "pattern": "same",
+      "patternWords": [
+        "blue"
+      ],
+      "needs": [
+        "short-a",
+        "i_e",
+        "start-blends",
+        "ew",
+        "same"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "crab-has-blue-kite"
+      },
+      "wrong": [
+        {
+          "from": "crab",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-has-blue-kite"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-has-red-kite"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-has-blue-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-4",
+      "approval": "approved",
+      "text": "The hen rode a bike on the road.",
+      "pattern": "same",
+      "patternWords": [
+        "rode",
+        "road"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "i_e",
+        "oa",
+        "same"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "hen-rode-bike-on-road"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-rode-bike-on-road"
+          }
+        },
+        {
+          "from": "rode",
+          "to": "fixed",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-fixed-bike-on-road"
+          }
+        },
+        {
+          "from": "road",
+          "to": "sand",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-rode-bike-on-sand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-5",
+      "approval": "approved",
+      "text": "The sun is above the sea.",
+      "pattern": "same",
+      "patternWords": [
+        "sun",
+        "sea"
+      ],
+      "needs": [
+        "short-vowels",
+        "ea",
+        "a_start",
+        "o_u",
+        "ve",
+        "same"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sun-above-sea"
+      },
+      "wrong": [
+        {
+          "from": "sun",
+          "to": "cloud",
+          "picture": {
+            "kind": "drawn",
+            "id": "cloud-above-sea"
+          }
+        },
+        {
+          "from": "sun",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "kite-above-sea"
+          }
+        },
+        {
+          "from": "sea",
+          "to": "road",
+          "picture": {
+            "kind": "drawn",
+            "id": "sun-above-road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-6",
+      "approval": "approved",
+      "text": "The rabbit has the flour.",
+      "pattern": "same",
+      "patternWords": [
+        "flour"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "rabbit",
+        "same"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rabbit-has-flour"
+      },
+      "wrong": [
+        {
+          "from": "rabbit",
+          "to": "robot",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-has-flour"
+          }
+        },
+        {
+          "from": "flour",
+          "to": "flower",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-has-flower"
+          }
+        },
+        {
+          "from": "flour",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-has-kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-7",
+      "approval": "approved",
+      "text": "The snail won the race.",
+      "pattern": "same",
+      "patternWords": [
+        "won"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "ai",
+        "soft_c",
+        "o_u",
+        "same"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "snail-won-race"
+      },
+      "wrong": [
+        {
+          "from": "snail",
+          "to": "turtle",
+          "picture": {
+            "kind": "drawn",
+            "id": "turtle-won-race"
+          }
+        },
+        {
+          "from": "won",
+          "to": "watched",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-watched-race"
+          }
+        },
+        {
+          "from": "race",
+          "to": "game",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-won-game"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-8",
+      "approval": "approved",
+      "text": "The bees are on the flower.",
+      "pattern": "same",
+      "patternWords": [
+        "flower"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "s_end",
+        "ee",
+        "er",
+        "tiger",
+        "same"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bees-on-flower"
+      },
+      "wrong": [
+        {
+          "from": "bees",
+          "to": "ants",
+          "picture": {
+            "kind": "drawn",
+            "id": "ants-on-flower"
+          }
+        },
+        {
+          "from": "flower",
+          "to": "flour",
+          "picture": {
+            "kind": "drawn",
+            "id": "bees-on-flour"
+          }
+        },
+        {
+          "from": "flower",
+          "to": "leaf",
+          "picture": {
+            "kind": "drawn",
+            "id": "bees-on-leaf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-9",
+      "approval": "approved",
+      "text": "The frog can hear the drum.",
+      "pattern": "same",
+      "patternWords": [
+        "hear"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ear",
+        "same"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-can-hear-drum"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-can-hear-drum"
+          }
+        },
+        {
+          "from": "hear",
+          "to": "lift",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-lift-drum"
+          }
+        },
+        {
+          "from": "drum",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-hear-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-10",
+      "approval": "approved",
+      "text": "The fox ate eight plums.",
+      "pattern": "same",
+      "patternWords": [
+        "ate",
+        "eight"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "s_end",
+        "eigh",
+        "same"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-ate-eight-plums"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-ate-eight-plums"
+          }
+        },
+        {
+          "from": "ate",
+          "to": "painted",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-painted-eight-plums"
+          }
+        },
+        {
+          "from": "eight",
+          "to": "two",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-ate-two-plums"
+          }
+        }
+      ]
+    }
+  ]
+}

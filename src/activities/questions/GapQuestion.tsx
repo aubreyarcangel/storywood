@@ -1,18 +1,21 @@
 import { useState } from 'react'
 import { line } from '../../content/lines'
-import type { SoundAlike, SoundAlikePair } from '../../content/sound-alikes'
+import type { Pattern, SoundAlike, SoundAlikePair } from '../../content/types'
 import { celebrate } from '../../ui/celebrate'
 import { HearButton } from '../../ui/HearButton'
 import { Letters } from '../../ui/Letters'
+import { NextButton } from '../../ui/NextButton'
 import { usePrompt } from '../../ui/usePrompt'
 import { useReady } from '../../ui/useReady'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
-import type { QuestionProps } from '../questions/types'
-import './sound-alikes.css'
+import './soundAlikes.css'
+import type { QuestionProps } from './types'
 
 interface Props extends QuestionProps {
   pair: SoundAlikePair
+  /** The pattern being taught. Its letters light up once the child has answered. */
+  lit: Pattern
   asked: SoundAlike
   hint: string
   /** Said before the first question. */
@@ -20,12 +23,12 @@ interface Props extends QuestionProps {
 }
 
 /** The voice reads a sentence, and the child taps the spelling that fits its gap. The words sound the same, so only the meaning tells. */
-export function GapQuestion({ pair: { words }, asked, hint, opening, onAnswer, onDone }: Props) {
+export function GapQuestion({ pair, lit, asked, hint, opening, onAnswer, onDone, onSkip }: Props) {
   const [missed, setMissed] = useState(false)
   const [found, setFound] = useState(false)
   const { heard, unheard, ask, retry } = usePrompt([sayLine(asked.sentence)], found, opening === undefined ? undefined : sayLine(opening))
   const yes = [sayLine(line('yes', asked.word)), sayLine(asked.means)]
-  useReady([...yes, sayLine(hint), ...words.map(({ means }) => sayLine(means))])
+  useReady([...yes, sayLine(hint), ...pair.map(({ means }) => sayLine(means))])
 
   async function choose(one: SoundAlike, card: Element) {
     if (retry) return retry()
@@ -57,7 +60,7 @@ export function GapQuestion({ pair: { words }, asked, hint, opening, onAnswer, o
         </span>
       </p>
       <div className="pair">
-        {words.map((one) => (
+        {pair.map((one) => (
           <button
             type="button"
             key={one.word.text}
@@ -69,10 +72,11 @@ export function GapQuestion({ pair: { words }, asked, hint, opening, onAnswer, o
             aria-disabled={!heard}
             onClick={({ currentTarget }) => void choose(one, currentTarget)}
           >
-            <Letters word={one.word} sounding={null} />
+            <Letters word={one.word} lit={missed || found ? lit : undefined} sounding={null} />
           </button>
         ))}
       </div>
+      {unheard && onSkip && <NextButton onNext={onSkip} />}
     </div>
   )
 }

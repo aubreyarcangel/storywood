@@ -70,6 +70,8 @@ export interface Place {
   chains?: readonly number[]
   /** The same for the words made in two moves, which take the place of the chains in some patterns. */
   twoMoves?: readonly number[]
+  /** The same for the pairs of words that sound the same. */
+  soundAlikes?: readonly number[]
   /** Questions missed so far in that sitting. Nothing in the record is worth less for them. */
   misses?: Misses
   /** Which questions those were, so that one missed again after leaving counts once. */
@@ -398,10 +400,10 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       })
 
     case 'pattern paused': {
-      const { stepsDone, chains, twoMoves, misses, missed } = event
+      const { stepsDone, chains, twoMoves, soundAlikes, misses, missed } = event
       const before = own(record.patterns, event.pattern)
       return before
-        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone, ...(chains && { chains }), ...(twoMoves && { twoMoves }), ...(misses && { misses }), ...(missed && { missed }) } })
+        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone, ...(chains && { chains }), ...(twoMoves && { twoMoves }), ...(soundAlikes && { soundAlikes }), ...(misses && { misses }), ...(missed && { missed }) } })
         : record
     }
 

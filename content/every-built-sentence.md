@@ -607,3 +607,10 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The robot can fix the machine. | paint, fence |  |
 | The chefs are in the kitchen. | bikes, tent, drums |  |
 | The pistachio is on the plate. | potato, leaf |  |
+| The boat is on the sea. | sand, road |  |
+| The crab has a blue kite. | hat |  |
+| The sun is above the sea. | cloud, kite, road |  |
+| The rabbit has the flour. | kite |  |
+| The snail won the race. | watched, game |  |
+| The bees are on the flower. | leaf |  |
+| The frog can hear the drum. | lift, bell |  |

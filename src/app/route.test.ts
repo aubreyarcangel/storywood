@@ -19,7 +19,6 @@ it('reads back every address it writes', () => {
     { place: 'children' },
     { place: 'grown-ups' },
     { place: 'about' },
-    { place: 'sound-alikes' },
     { place: 'sheets' },
     { place: 'sheets', id: 'sh' },
   ]

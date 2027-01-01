@@ -80,6 +80,8 @@ export interface Pattern {
   twoMoves?: TwoMoves | undefined
   /** Words made by squeezing two into one. Missing in a pattern that has none, or where the owner has not approved it yet. */
   squeezing?: Squeezing | undefined
+  /** Words that sound the same, for the pattern that is about them. Its questions ask with a sentence, in place of pairs and chains. */
+  soundAlikes?: SoundAlikes | undefined
   /** Words to spell, with their tiles in the order they are laid out. */
   spelling: readonly SpellingWord[]
   /** The sentence that ends the activity. */
@@ -228,6 +230,27 @@ export interface TwoTries {
   firstTry: readonly SoundId[]
 }
 
+/** *Sea* and *see*. They cannot be told apart by ear, so only what they mean says which to choose. */
+export interface SoundAlikes {
+  /** Said before the first sentence with a gap. */
+  begin: string
+  /** Said after a miss. */
+  hint: string
+  pairs: readonly SoundAlikePair[]
+}
+
+export type SoundAlikePair = readonly [SoundAlike, SoundAlike]
+
+export interface SoundAlike {
+  word: Word
+  /** Said after the word as it is met, and after it was tapped for the other. */
+  means: string
+  /** What the voice reads. The child sees a gap between `before` and `after`. */
+  sentence: string
+  before: string
+  after: string
+}
+
 export interface Pair {
   word: Word
   other: Word
@@ -249,6 +272,8 @@ export interface SpellingWord {
   word: Word
   /** Every letter of the word and at least one more, in a fixed order, so no tray spells something unwanted. */
   tiles: readonly string[]
+  /** Said after the word, where another word sounds the same. */
+  sentence?: string | undefined
 }
 
 /** The sentence activity may add to this. `words` is what the child reads, in order, without punctuation. */

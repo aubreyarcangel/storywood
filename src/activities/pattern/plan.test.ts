@@ -65,6 +65,30 @@ describe('one sitting', () => {
     expect(kinds({ pattern: { ...joined, splitting: undefined } })).not.toContain('split')
   })
 
+  describe('about words that sound the same', () => {
+    const same = allPatterns.find(({ soundAlikes }) => soundAlikes)!
+    const pairs = same.soundAlikes!.pairs
+    const plan = (input: Partial<Parameters<typeof planSteps>[0]> = {}) => planSteps({ pattern: same, warmUpFrom: [], sentence: undefined, isTaught: () => true, shuffle: inOrder, ...input })
+    const met = (steps: ReturnType<typeof plan>) => steps.flatMap((step) => (step.kind === 'lesson' ? step.meets! : step.kind === 'meet' ? step.pairs : []))
+
+    it('meets two pairs, then three, and asks for each word in a sentence before spelling', () => {
+      const steps = plan()
+      expect(steps.map(({ kind }) => kind)).toEqual(['lesson', 'gaps', 'meet', 'gaps', 'spelling'])
+      expect(met(steps)).toEqual(pairs.slice(0, 5))
+      expect(steps.flatMap((step) => (step.kind === 'gaps' ? [step.asked.length] : []))).toEqual([4, 6])
+      const spelled = steps.flatMap((step) => (step.kind === 'spelling' ? step.words.map(({ word }) => word.text) : []))
+      for (const word of spelled) expect(met(steps).flat().map((one) => one.word.text)).toContain(word)
+    })
+
+    it('has the other pairs the next time, and keeps its pairs when it goes on', () => {
+      const later = pairs.slice(5).flat().map(({ word }) => word.text)
+      const next = plan({ toMake: later })
+      expect(met(next)).toEqual(pairs.slice(5, 10))
+      const place = { stepsDone: 2, ...chosenIn(same, next) }
+      expect(met(plan({ place }))).toEqual(pairs.slice(5, 10))
+    })
+  })
+
   it('has no pairs in a pattern without any', () => {
     expect(kinds({ pattern: { ...shortA, pairs: [] } })).not.toContain('pair')
   })

@@ -201,7 +201,7 @@ function patternRecord(value: unknown): PatternRecord {
 
 function place(value: unknown): PatternRecord['place'] {
   const raw = object(value)
-  return { on: day(raw.on), stepsDone: count(raw.stepsDone), ...(raw.chains !== undefined && { chains: list(raw.chains).map(count) }), ...(raw.twoMoves !== undefined && { twoMoves: list(raw.twoMoves).map(count) }), ...(raw.misses !== undefined && { misses: misses(raw.misses) }), ...(raw.missed !== undefined && { missed: list(raw.missed).map(text) }) }
+  return { on: day(raw.on), stepsDone: count(raw.stepsDone), ...(raw.chains !== undefined && { chains: list(raw.chains).map(count) }), ...(raw.twoMoves !== undefined && { twoMoves: list(raw.twoMoves).map(count) }), ...(raw.soundAlikes !== undefined && { soundAlikes: list(raw.soundAlikes).map(count) }), ...(raw.misses !== undefined && { misses: misses(raw.misses) }), ...(raw.missed !== undefined && { missed: list(raw.missed).map(text) }) }
 }
 
 function misses(value: unknown): Misses {

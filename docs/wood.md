@@ -125,10 +125,7 @@ For lessons 79 to 90: *hermit crab*, *pheasant*, *honey possum*, *dove*, yellow 
 approved which animals these are, and how all twelve look, on 2026-12-31.
 
 For lessons 91 to 102, which the owner approved as animals on 2026-12-31, but whose drawings, but for the chipmunk's, the owner has not seen: *bush baby*, *emu*, *oyster* with a pearl, *wolf*,
-*chipmunk*, *yak*, *polar bear*, *okapi*, *lynx*, *guinea pig*, *chamois* and *gray catbird*.
-
-For lessons 91 to 94 and 96 to 102: *bush baby*, *emu*, *oyster* with a pearl, *wolf*, *yak*, *polar bear*, *okapi*, *lynx*, *guinea pig*, *chamois* (a mountain animal a bit like a goat) and gray *catbird*.
-The owner approved which animals these are on 2026-12-31. How they look is not approved yet.
+*chipmunk*, *yak*, *polar bear*, *okapi*, *lynx*, *guinea pig*, *chamois* (a mountain animal a bit like a goat) and *gray catbird*.
 
 ## Pictures
 

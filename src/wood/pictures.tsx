@@ -188,6 +188,7 @@ export const CREATURES: Record<PatternId, Creature> = {
   y_i: 'lynx',
   gu_rh: 'guinea-pig',
   ch_sh: 'chamois',
+  same: 'catbird',
   start3: 'springbok',
   igh: 'nightingale',
   y_eye: 'butterfly',

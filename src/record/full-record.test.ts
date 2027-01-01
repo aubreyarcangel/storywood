@@ -26,7 +26,7 @@ const full: Full<ReadingRecord> = {
       checks: 4,
       missedChecks: 3,
       missedInLesson: ['spelling ship'],
-      place: { on: jan(10), stepsDone: 2, chains: [1, 0], twoMoves: [3, 0], misses: { pair: 1, chain: 2 }, missed: ['pair hop', 'chain hope', 'chain rope'] },
+      place: { on: jan(10), stepsDone: 2, chains: [1, 0], twoMoves: [3, 0], soundAlikes: [1, 4], misses: { pair: 1, chain: 2 }, missed: ['pair hop', 'chain hope', 'chain rope'] },
       wantsPractice: true,
       readings: ['sh-1', 'sh-2'],
       misreadings: 1,

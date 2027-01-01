@@ -2,11 +2,15 @@ import { askPairs, type PairItem } from '../questions/pairs'
 import type { Shuffle } from '../shuffle'
 import { wordsToShow, type WordToShow } from '../../content/meanings'
 import type { Misses, Place } from '../../record'
-import type { Chain, OtherSound, Pattern, PatternId, RuleBreakers, Sentence, SpellingWord, SplitWord, TwoMoves, TwoMoveWord, Word } from '../../content/types'
+import type { Chain, OtherSound, Pattern, PatternId, RuleBreakers, Sentence, SoundAlike, SoundAlikePair, SoundAlikes, SpellingWord, SplitWord, TwoMoves, TwoMoveWord, Word } from '../../content/types'
 
 export type Step =
   | { kind: 'warm-up' | 'pair'; items: readonly PairItem[] }
-  | { kind: 'lesson' }
+  /** `meets` has the first pairs of words that sound the same, in the pattern about those. */
+  | { kind: 'lesson'; meets?: readonly SoundAlikePair[] }
+  | { kind: 'meet'; pairs: readonly SoundAlikePair[] }
+  /** A sentence with a gap for each word of these pairs. */
+  | { kind: 'gaps'; asked: readonly GapItem[]; isFirst: boolean }
   | { kind: 'chain'; chain: Chain }
   /** Takes the place of the chains, in a pattern where a word changes before its ending. */
   | { kind: 'two-moves'; words: readonly TwoMoveWord[] }
@@ -20,6 +24,12 @@ export type Step =
   /** `together` when it has a pattern the child has not met, so it is one to read with someone. */
   | { kind: 'sentence'; sentence: Sentence; together: boolean }
 
+/** One word to choose from two that sound the same. */
+export interface GapItem {
+  pair: SoundAlikePair
+  asked: SoundAlike
+}
+
 /** How much one sitting asks for. */
 const WARM_UPS_EACH = 2
 const CHAINS = 2
@@ -27,6 +37,9 @@ const CHAINS = 2
 const TWO_MOVES_EACH = 2
 const SPELLINGS = 4
 const SPLITS = 3
+/** Pairs of words that sound the same. They are met and asked about in two goes, so that a child never has more than three new ones in mind. */
+const SOUND_ALIKES = 5
+const SOUND_ALIKES_FIRST = 2
 
 interface Input {
   pattern: Pattern
@@ -71,14 +84,21 @@ function chooseTwoMoves({ words }: TwoMoves, toMake: readonly string[], shuffle:
   return shuffle([...some(words.filter(({ spare }) => !spare)), ...some(words.filter(({ spare }) => spare))])
 }
 
+/** The first pairs with a word still to be made, in the order they are written, and then others to fill up. */
+function choosePairs({ pairs }: SoundAlikes, toMake: readonly string[]): SoundAlikePair[] {
+  const isNew = (pair: SoundAlikePair) => Number(pair.some(({ word }) => toMake.includes(word.text)))
+  return [...pairs].sort((a, b) => isNew(b) - isNew(a)).slice(0, SOUND_ALIKES)
+}
+
 /** A place counts steps, so one saved while the pattern had chains does not fit once it has two moves, or the reverse. Then only the lesson is done. */
 export function fittingPlace({ twoMoves }: Pattern, place: Place | undefined): Place | undefined {
   if (!place || place.stepsDone === 0) return place
   return Boolean(twoMoves) === Boolean(place.twoMoves) ? place : { stepsDone: 0 }
 }
 
-/** Which chains or words made in two moves these steps have, to save with the place. */
-export function chosenIn({ chains, twoMoves }: Pattern, steps: readonly Step[]): Pick<Place, 'chains' | 'twoMoves'> {
+/** Which chains, words made in two moves or pairs that sound the same these steps have, to save with the place. */
+export function chosenIn({ chains, twoMoves, soundAlikes }: Pattern, steps: readonly Step[]): Pick<Place, 'chains' | 'twoMoves' | 'soundAlikes'> {
+  if (soundAlikes) return { soundAlikes: steps.flatMap((step) => (step.kind === 'lesson' ? (step.meets ?? []) : step.kind === 'meet' ? step.pairs : []).map((pair) => soundAlikes.pairs.indexOf(pair))) }
   if (twoMoves) return { twoMoves: steps.flatMap((step) => (step.kind === 'two-moves' ? step.words.map((word) => twoMoves.words.indexOf(word)) : [])) }
   return { chains: steps.flatMap((step) => (step.kind === 'chain' ? chains.indexOf(step.chain) : [])) }
 }
@@ -96,11 +116,15 @@ export function planSteps({ pattern, warmUpFrom, sentence, together = false, isT
   const chains = twoMoves ? [] : place?.chains?.flatMap((at) => pattern.chains[at] ?? []) ?? shuffle(pattern.chains).sort((a, b) => newIn(b) - newIn(a)).slice(0, CHAINS)
   const inChains = new Set([...chains.flatMap(makesOf), ...(changing ?? []).map(({ word }) => word.text)])
   const isNew = ({ word }: SpellingWord) => Number(toMake.includes(word.text) && !inChains.has(word.text))
-  const spelling = shuffle(pattern.spelling).sort((a, b) => isNew(b) - isNew(a)).slice(0, SPELLINGS)
+  const { soundAlikes } = pattern
+  const alikes = soundAlikes && (place?.soundAlikes?.flatMap((at) => (soundAlikes.pairs[at] ? [soundAlikes.pairs[at]] : [])) ?? choosePairs(soundAlikes, toMake))
+  // Words that sound the same are spelled only once the child has met them.
+  const toSpell = alikes ? pattern.spelling.filter(({ word }) => alikes.flat().some((one) => one.word.text === word.text)) : pattern.spelling
+  const spelling = shuffle(toSpell).sort((a, b) => isNew(b) - isNew(a)).slice(0, alikes ? SOUND_ALIKES : SPELLINGS)
 
   return [
     ...(warmUps.length > 0 ? [{ kind: 'warm-up', items: warmUps } as const] : []),
-    { kind: 'lesson' },
+    ...(alikes ? soundAlikeSteps(alikes, shuffle) : [{ kind: 'lesson' } as const]),
     ...(pattern.pairs.length > 0 ? [{ kind: 'pair', items: askPairs(pattern, shuffle) } as const] : []),
     ...(changing ? [{ kind: 'two-moves', words: changing } as const, { kind: 'read', words: changing.map(({ word }) => word) } as const] : []),
     ...chains.flatMap((chain): Step[] => [
@@ -114,6 +138,12 @@ export function planSteps({ pattern, warmUpFrom, sentence, together = false, isT
     ...(newTricky.length > 0 ? [{ kind: 'tricky', words: newTricky } as const] : []),
     ...(sentence ? [{ kind: 'sentence', sentence, together } as const] : []),
   ]
+}
+
+function soundAlikeSteps(pairs: readonly SoundAlikePair[], shuffle: Shuffle): Step[] {
+  const ask = (some: readonly SoundAlikePair[]) => shuffle(some.flatMap((pair) => pair.map((asked) => ({ pair, asked }))))
+  const [first, then] = [pairs.slice(0, SOUND_ALIKES_FIRST), pairs.slice(SOUND_ALIKES_FIRST)]
+  return [{ kind: 'lesson', meets: first }, { kind: 'gaps', asked: ask(first), isFirst: true }, { kind: 'meet', pairs: then }, { kind: 'gaps', asked: ask(then), isFirst: false }]
 }
 
 /** How many misses a part of the lesson may have and still have gone well. Spell Book's rule. */

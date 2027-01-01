@@ -22,7 +22,7 @@ it('goes with the latest grade of its patterns, and every grade has one', () => 
 })
 
 /** The third set of lessons. Its sheet is made once the owner has read it, so take them out of here then. */
-const SHEET_COMES_LATER: readonly PatternId[] = ['age', 'u_uu', 'e_e', 'ear_er', 'f_to_v', 'ain', 'ci_ti', 'i_ee', 'y_i', 'gu_rh', 'ch_sh']
+const SHEET_COMES_LATER: readonly PatternId[] = ['age', 'u_uu', 'e_e', 'ear_er', 'f_to_v', 'ain', 'ci_ti', 'i_ee', 'y_i', 'gu_rh', 'ch_sh', 'same']
 
 it('has every pattern on just one sheet', () => {
   const on = mixedSheetFile.sheets.flatMap(({ patterns: ids }) => ids)

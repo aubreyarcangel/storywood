@@ -9,7 +9,12 @@ const OF_EACH = 2
  * starts further along the lists, so a child does not get the same words every time.
  */
 export function checkQuestions(pattern: Pattern, round: number): Question[] {
-  const { twoMoves } = pattern
+  const { twoMoves, soundAlikes } = pattern
+  const spellings = take(pattern.spelling, round).map((spelling) => ({ kind: 'spelling' as const, spelling }))
+  if (soundAlikes) {
+    // These take the place of the pairs and the chains.
+    return [...take(soundAlikes.pairs, round, 2 * OF_EACH).map((pair, i) => ({ kind: 'gap' as const, pair, asked: pair[(i + (round >> 1)) % 2 === 0 ? 0 : 1], hint: soundAlikes.hint })), ...spellings]
+  }
   const steps = pattern.chains
     .flatMap(({ start, steps }) => steps.map((step, i) => ({ from: i === 0 ? start : steps[i - 1]!.word, step })))
     // Taking a letter away has no wrong choice, so it shows nothing about what a child remembers.
@@ -25,7 +30,7 @@ export function checkQuestions(pattern: Pattern, round: number): Question[] {
     ...(twoMoves
       ? oneOfEach(twoMoves.words, round).map((move) => ({ kind: 'two moves' as const, move, content: twoMoves }))
       : take(steps, round).map((one) => ({ kind: 'chain' as const, ...one }))),
-    ...take(pattern.spelling, round).map((spelling) => ({ kind: 'spelling' as const, spelling })),
+    ...spellings,
   ]
 }
 
@@ -36,7 +41,7 @@ function oneOfEach(words: readonly TwoMoveWord[], round: number): TwoMoveWord[] 
   return round % 2 === 0 ? both : both.reverse()
 }
 
-function take<T>(list: readonly T[], round: number): T[] {
-  const start = (round * OF_EACH) % Math.max(list.length, 1)
-  return [...list.slice(start), ...list.slice(0, start)].slice(0, OF_EACH)
+function take<T>(list: readonly T[], round: number, count = OF_EACH): T[] {
+  const start = (round * count) % Math.max(list.length, 1)
+  return [...list.slice(start), ...list.slice(0, start)].slice(0, count)
 }

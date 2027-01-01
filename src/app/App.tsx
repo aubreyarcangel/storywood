@@ -4,7 +4,6 @@ import { LetterCheck } from '../activities/letter-check/LetterCheck'
 import { LetterActivity } from '../activities/letters/LetterActivity'
 import { MixActivity } from '../activities/mix/MixActivity'
 import { PatternActivity } from '../activities/pattern/PatternActivity'
-import { SoundAlikes } from '../activities/sound-alikes/SoundAlikes'
 import { SentenceActivity } from '../activities/sentence/SentenceActivity'
 import { StartingCheck } from '../activities/starting-check/StartingCheck'
 import { Stories } from '../activities/story/Stories'
@@ -18,7 +17,6 @@ import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
 import { homepage } from '../content/homepage'
-import { soundAlikes } from '../content/sound-alikes'
 import { findLetterLesson, letterCatalog, showsLetters } from '../content/letters'
 import { buttons, childrenLines, mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
@@ -129,7 +127,6 @@ export function App() {
       return <PatternActivity key={pattern.id} {...activity} onLeave={backToClearing} onWords={() => go({ place: 'words', id: pattern.id })} pattern={pattern} />
     }
   }
-  if (route.place === 'sound-alikes' && soundAlikes) return <SoundAlikes content={soundAlikes} onLeave={activity.onLeave} />
   if (route.place === 'mix' && toMix && mixLines) {
     return <MixActivity key={child?.id} patterns={toMix.flatMap((id) => findPattern(id) ?? [])} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
   }

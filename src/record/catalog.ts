@@ -13,6 +13,8 @@ export interface PatternEntry {
   alike?: readonly PatternId[]
   /** The later pattern that mixes this one with others. A child who has that one has met this one. */
   partOf?: PatternId
+  /** There when its words sound the same. The starting check asks which word a child hears, so it leaves this pattern out. */
+  soundAlikes?: object | undefined
 }
 
 export interface SentenceEntry {

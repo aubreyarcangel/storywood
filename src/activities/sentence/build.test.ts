@@ -95,6 +95,13 @@ describe('which sentences can be built', () => {
     expect(notLookedAt.map(({ id, text }) => `${id}: ${text}`)).toEqual([])
   })
 
+  // The voice would read *The bees are on the flour* just like the right sentence.
+  it('never offers an extra word that sounds like the one it stands for', () => {
+    const bees = allSentences.find(({ id }) => id === 'same-8')!
+    expect(bees.wrong.map(({ to }) => to)).toContain('flour')
+    expect(extraWords(bees).map(({ to }) => to)).toEqual(['leaf'])
+  })
+
   // A capital in the middle of a sentence is wrong, so another order starts with the same word.
   it('has other right orders with the same words, and the same capital first', () => {
     const tokens = (text: string) => text.replace(/\.$/, '').split(' ')
