@@ -20,7 +20,7 @@ type Creature =
   | 'chimp' | 'dog' | 'cub' | 'hen'
   | 'beetle' | 'otter' | 'glider' | 'ostrich' | 'ponies' | 'beaver' | 'grasshopper' | 'hare' | 'reindeer' | 'swan' | 'gnu' | 'wren'
   | 'hermit-crab' | 'pheasant' | 'honey-possum' | 'dove' | 'warbler' | 'roller' | 'crocodile' | 'lion' | 'caracal' | 'axolotl' | 'bowerbird' | 'chipmunk'
-  | 'bush-baby' | 'emu' | 'oyster' | 'wolf' | 'yak' | 'polar-bear' | 'okapi' | 'lynx' | 'guinea-pig' | 'chamois' | 'catbird'
+  | 'bush-baby' | 'emu' | 'oyster' | 'wolf' | 'yak' | 'polar-bear' | 'okapi' | 'lynx' | 'guinea-pig' | 'chamois' | 'catbird' | 'golden-eagle'
   | 'meerkat' | 'seahorse' | 'pelican' | 'narwhal' | 'hamster' | 'dinosaur' | 'rhino' | 'ladybug' | 'buffalo' | 'jellyfish' | 'kiwi' | 'zebra'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
@@ -189,6 +189,7 @@ export const CREATURES: Record<PatternId, Creature> = {
   gu_rh: 'guinea-pig',
   ch_sh: 'chamois',
   same: 'catbird',
+  en: 'golden-eagle',
   start3: 'springbok',
   igh: 'nightingale',
   y_eye: 'butterfly',

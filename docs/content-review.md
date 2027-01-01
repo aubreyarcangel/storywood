@@ -48,6 +48,8 @@ not check. `npm run check` catches part of this and proves none of it.
    bird's head like a crown.
    Look at every face enlarged, too: no eyes a child could find creepy, such as stitched buttons, empty black circles, staring rings, or eyes with no face.
    - **Every cut-out on a bright green, enlarged.** A hole in an eye, a scrap of the old background between two handles and a pale fringe all hide on cream. Two round things of one color side by side, each with a knob in the middle, look rude: overlap them, or show one.
+   - **Shiny, white or pale things lose the most in a cut.** Look for missing shine on gold, a missing white forehead, teapot or mitten, and a pale picture on a pale wooden sign.
+   - **A tool touches what it works on, and someone holds it.** The wrench is around the bolt, the brush reaches the paint, and the honey stick is in a paw.
 6. **The story holds together.** Each picture shows what its words claim, above all the last line, where the joke is: a straw hawk had no grin on
    the page that says it has one. What is there at the end is there on every earlier page that shows the same thing.
    Lay all ten pages side by side: count the stack, the boxes or the photos on each, and check that a rug keeps its color.

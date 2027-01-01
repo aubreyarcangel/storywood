@@ -83,7 +83,7 @@ const between = { t: 'd', tt: 'd', d: 't', dd: 't' };
 // In *c or k* the spare is always the other letter, so this one cannot change.
 // The owner chose the l for *ready*.
 const mayBuild = { cub: 'buck', ready: 'lard' };
-const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', 'ion', 'al', 'ture', 'ure', 'ive', 'age', 'fly', 'ain', 'ian', 'ves', "n't", "'m", "'s", "'re", "'ll"];
+const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', 'ion', 'al', 'ture', 'ure', 'ive', 'age', 'fly', 'ain', 'ian', 'ves', 'en', "n't", "'m", "'s", "'re", "'ll"];
 // Parts that go on the front as one move.
 const beginnings = ['un', 'dis', 're', 'an', 'di', 'tele'];
 // Letters that say something else in just a few words, so they have no pattern of their own. Only these words may use them.

@@ -43,7 +43,7 @@ export const LOOK_ALIKES: readonly (readonly PatternId[])[] = [
   ['ai', 'eigh'],
   ['aw', 'augh'],
   ['un', 're'],
-  ['ful', 'ly', 'ness'],
+  ['ful', 'ly', 'ness', 'en'],
   ['le', 'el_al'],
   ['tion', 'ture', 'sion'],
   ['oobook', 'u_uu'],

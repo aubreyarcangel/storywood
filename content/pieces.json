@@ -1967,6 +1967,27 @@
       "kind": "animal",
       "pattern": "rabbit",
       "silly": false
+    },
+    {
+      "id": "boots",
+      "word": "boots",
+      "kind": "thing",
+      "pattern": "oo",
+      "silly": false
+    },
+    {
+      "id": "train",
+      "word": "train",
+      "kind": "thing",
+      "pattern": "ai",
+      "silly": false
+    },
+    {
+      "id": "truck",
+      "word": "truck",
+      "kind": "thing",
+      "pattern": "ck",
+      "silly": false
     }
   ],
   "places": [

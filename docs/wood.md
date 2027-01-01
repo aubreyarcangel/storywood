@@ -132,6 +132,8 @@ approved which animals these are, and how all twelve look, on 2026-12-31.
 For lessons 91 to 102, whose animals and drawings the owner approved on 2026-12-31: *bush baby*, *emu*, *oyster* with a pearl, *wolf*,
 *chipmunk*, *yak*, *polar bear*, *okapi*, *lynx*, *guinea pig*, *chamois* (a mountain animal a bit like a goat) and *gray catbird*.
 
+For *-en*, not approved yet: *golden eagle*.
+
 ## Pictures
 
 **The letter garden** has a creature of its own in each nest, and its name starts with one of the nest's two sounds, by itself: *seahorse* for *s t*. A name that

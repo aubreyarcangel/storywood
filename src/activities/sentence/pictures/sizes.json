@@ -4567,6 +4567,86 @@
     "width": 560,
     "height": 560
   },
+  "beaver-can-sharpen-pencil": {
+    "width": 560,
+    "height": 560
+  },
+  "badger-can-sharpen-pencil": {
+    "width": 560,
+    "height": 560
+  },
+  "beaver-can-paint-pencil": {
+    "width": 560,
+    "height": 560
+  },
+  "beaver-can-sharpen-crayon": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-can-tighten-bolt": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-can-tighten-bolt": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-can-drop-bolt": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-can-tighten-lid": {
+    "width": 560,
+    "height": 560
+  },
+  "bee-can-sweeten-tea": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-can-sweeten-tea": {
+    "width": 560,
+    "height": 560
+  },
+  "bee-can-pour-tea": {
+    "width": 560,
+    "height": 560
+  },
+  "bee-can-sweeten-milk": {
+    "width": 560,
+    "height": 560
+  },
+  "owl-can-brighten-tent": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-can-brighten-tent": {
+    "width": 560,
+    "height": 560
+  },
+  "owl-can-sweep-tent": {
+    "width": 560,
+    "height": 560
+  },
+  "owl-can-brighten-cave": {
+    "width": 560,
+    "height": 560
+  },
+  "elephant-can-flatten-box": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-can-flatten-box": {
+    "width": 560,
+    "height": 560
+  },
+  "elephant-can-lift-box": {
+    "width": 560,
+    "height": 560
+  },
+  "elephant-can-flatten-clay": {
+    "width": 560,
+    "height": 560
+  },
   "boat-on-sea": {
     "width": 560,
     "height": 560

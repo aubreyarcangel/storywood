@@ -491,6 +491,10 @@
     "width": 180,
     "height": 237
   },
+  "golden-eagle-egg": {
+    "width": 180,
+    "height": 237
+  },
   "seahorse-egg": {
     "width": 180,
     "height": 237
@@ -1642,6 +1646,18 @@
   "catbird-grown": {
     "width": 600,
     "height": 551
+  },
+  "golden-eagle-hatching": {
+    "width": 338,
+    "height": 362
+  },
+  "golden-eagle-baby": {
+    "width": 391,
+    "height": 459
+  },
+  "golden-eagle-grown": {
+    "width": 556,
+    "height": 620
   },
   "beetle-hatching": {
     "width": 336,

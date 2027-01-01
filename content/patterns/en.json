@@ -1,0 +1,851 @@
+{
+  "id": "en",
+  "approval": "draft",
+  "order": 103,
+  "grade": "2",
+  "label": "-en",
+  "spokenName": "e, n at the end.",
+  "clearing": "word-endings",
+  "example": "golden",
+  "signPicture": "golden-bell",
+  "graphemes": [
+    "+e +n"
+  ],
+  "source": "New for Storywood, not in Spell Book. Merriam-Webster gives both jobs of the ending, made of and to make, and has sharpen as an example: https://www.merriam-webster.com/dictionary/-en",
+  "lesson": {
+    "lines": [
+      "e, n at the end can say what a thing is made of: wood, wooden.",
+      "It can also turn a word into something you do: sharp, sharpen.",
+      "If the word already ends in e, just add n: wide, widen."
+    ],
+    "words": [
+      "wooden",
+      "sharpen",
+      "widen"
+    ]
+  },
+  "ruleBreakers": [
+    "kitten"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "wood",
+        "word": "wooden",
+        "put": "Drag e and n to the end.",
+        "away": "Take e and n away."
+      },
+      {
+        "from": "sharp",
+        "word": "sharpen",
+        "put": "Drag e and n to the end."
+      }
+    ],
+    "hint": "Look for e and n at the end.",
+    "why": {
+      "golden": "It has e and n at the end.",
+      "gold": "Nothing is added at the end.",
+      "sharpen": "It has e and n at the end.",
+      "sharper": "It has e and r at the end, for more.",
+      "brighten": "It has e and n at the end.",
+      "brighter": "It has e and r at the end, for more.",
+      "sweeten": "It has e and n at the end.",
+      "sweeter": "It has e and r at the end, for more."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In kitten, e, n was not added on. Tap it to hear it.",
+      "words": {
+        "kitten": [
+          "en"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "draft",
+    "groups": [
+      {
+        "hint": "Two letters in the middle are the same. Split between them.",
+        "words": [
+          "flatten"
+        ]
+      },
+      {
+        "hint": "Split before the part at the end.",
+        "words": [
+          "golden",
+          "wooden",
+          "woolen",
+          "brighten",
+          "sweeten",
+          "shorten",
+          "tighten",
+          "freshen"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "uh",
+    "n"
+  ],
+  "words": [
+    "wooden",
+    "sharpen",
+    "golden",
+    "brighten",
+    "woolen",
+    "sweeten",
+    "flatten",
+    "widen",
+    "tighten",
+    "ripen",
+    "freshen",
+    "shorten"
+  ],
+  "pairs": [
+    {
+      "word": "golden",
+      "other": "gold"
+    },
+    {
+      "word": "sharpen",
+      "other": "sharper"
+    },
+    {
+      "word": "brighten",
+      "other": "brighter"
+    },
+    {
+      "word": "sweeten",
+      "other": "sweeter"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "wooden",
+        "others": [
+          "wood",
+          "woolen"
+        ]
+      },
+      {
+        "word": "sharpen",
+        "others": [
+          "sharp",
+          "sharper"
+        ]
+      },
+      {
+        "word": "brighten",
+        "others": [
+          "bright",
+          "brighter"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "gold",
+      "steps": [
+        {
+          "word": "golden",
+          "decoy": "ly"
+        }
+      ]
+    },
+    {
+      "start": "sharp",
+      "steps": [
+        {
+          "word": "sharpen",
+          "decoy": "er"
+        }
+      ]
+    },
+    {
+      "start": "bright",
+      "steps": [
+        {
+          "word": "brighten",
+          "decoy": "er"
+        }
+      ]
+    },
+    {
+      "start": "wood",
+      "steps": [
+        {
+          "word": "wooden",
+          "decoy": "s"
+        }
+      ]
+    },
+    {
+      "start": "sweet",
+      "steps": [
+        {
+          "word": "sweeten",
+          "decoy": "er"
+        }
+      ]
+    },
+    {
+      "start": "wide",
+      "steps": [
+        {
+          "word": "widen",
+          "decoy": "r"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "golden",
+      "tiles": [
+        "g",
+        "d",
+        "l",
+        "n",
+        "o",
+        "v",
+        "e"
+      ]
+    },
+    {
+      "word": "wooden",
+      "tiles": [
+        "o",
+        "n",
+        "v",
+        "d",
+        "e",
+        "w",
+        "o"
+      ]
+    },
+    {
+      "word": "woolen",
+      "tiles": [
+        "l",
+        "o",
+        "e",
+        "v",
+        "w",
+        "n",
+        "o"
+      ]
+    },
+    {
+      "word": "sweeten",
+      "tiles": [
+        "w",
+        "t",
+        "e",
+        "s",
+        "v",
+        "e",
+        "n",
+        "e"
+      ]
+    },
+    {
+      "word": "tighten",
+      "tiles": [
+        "n",
+        "h",
+        "b",
+        "t",
+        "i",
+        "e",
+        "g",
+        "t"
+      ]
+    },
+    {
+      "word": "freshen",
+      "tiles": [
+        "s",
+        "e",
+        "n",
+        "h",
+        "e",
+        "r",
+        "g",
+        "f"
+      ]
+    },
+    {
+      "word": "ripen",
+      "tiles": [
+        "m",
+        "i",
+        "n",
+        "e",
+        "p",
+        "r"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "en-1",
+      "approval": "draft",
+      "text": "The golden bell is on the box.",
+      "pattern": "en",
+      "patternWords": [
+        "golden"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff",
+        "old",
+        "tiger",
+        "en"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "golden-bell",
+        "relation": "on",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "golden",
+          "to": "wooden",
+          "picture": {
+            "kind": "scene",
+            "who": "wooden-bell",
+            "relation": "on",
+            "place": "box"
+          }
+        },
+        {
+          "from": "bell",
+          "to": "spoon",
+          "picture": {
+            "kind": "scene",
+            "who": "golden-spoon",
+            "relation": "on",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "golden-bell",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-2",
+      "approval": "draft",
+      "text": "The tiger has a wooden spoon.",
+      "pattern": "en",
+      "patternWords": [
+        "wooden"
+      ],
+      "needs": [
+        "start-blends",
+        "oo",
+        "oobook",
+        "er",
+        "tiger",
+        "en"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "tiger",
+        "relation": "has",
+        "place": "wooden-spoon"
+      },
+      "wrong": [
+        {
+          "from": "tiger",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "wooden-spoon"
+          }
+        },
+        {
+          "from": "wooden",
+          "to": "golden",
+          "picture": {
+            "kind": "scene",
+            "who": "tiger",
+            "relation": "has",
+            "place": "golden-spoon"
+          }
+        },
+        {
+          "from": "spoon",
+          "to": "bowl",
+          "picture": {
+            "kind": "scene",
+            "who": "tiger",
+            "relation": "has",
+            "place": "wooden-bowl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-3",
+      "approval": "draft",
+      "text": "The rabbit has a woolen hat.",
+      "pattern": "en",
+      "patternWords": [
+        "woolen"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "oobook",
+        "rabbit",
+        "tiger",
+        "en"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "rabbit",
+        "relation": "has",
+        "place": "woolen-hat"
+      },
+      "wrong": [
+        {
+          "from": "rabbit",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "has",
+            "place": "woolen-hat"
+          }
+        },
+        {
+          "from": "woolen",
+          "to": "wooden",
+          "picture": {
+            "kind": "scene",
+            "who": "rabbit",
+            "relation": "has",
+            "place": "wooden-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "scarf",
+          "picture": {
+            "kind": "scene",
+            "who": "rabbit",
+            "relation": "has",
+            "place": "woolen-scarf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-4",
+      "approval": "draft",
+      "text": "The beaver can sharpen the pencil.",
+      "pattern": "en",
+      "patternWords": [
+        "sharpen"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "ea",
+        "ar",
+        "er",
+        "soft_c",
+        "tiger",
+        "en"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "beaver-can-sharpen-pencil"
+      },
+      "wrong": [
+        {
+          "from": "beaver",
+          "to": "badger",
+          "picture": {
+            "kind": "drawn",
+            "id": "badger-can-sharpen-pencil"
+          }
+        },
+        {
+          "from": "sharpen",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "beaver-can-paint-pencil"
+          }
+        },
+        {
+          "from": "pencil",
+          "to": "crayon",
+          "picture": {
+            "kind": "drawn",
+            "id": "beaver-can-sharpen-crayon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-5",
+      "approval": "draft",
+      "text": "The robot can tighten the bolt.",
+      "pattern": "en",
+      "patternWords": [
+        "tighten"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "igh",
+        "tiger",
+        "ost",
+        "en"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-can-tighten-bolt"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "rabbit",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-can-tighten-bolt"
+          }
+        },
+        {
+          "from": "tighten",
+          "to": "drop",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-can-drop-bolt"
+          }
+        },
+        {
+          "from": "bolt",
+          "to": "lid",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-can-tighten-lid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-6",
+      "approval": "draft",
+      "text": "The bee can sweeten the tea.",
+      "pattern": "en",
+      "patternWords": [
+        "sweeten"
+      ],
+      "needs": [
+        "short-a",
+        "start-blends",
+        "ee",
+        "ea",
+        "tiger",
+        "en"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bee-can-sweeten-tea"
+      },
+      "wrong": [
+        {
+          "from": "bee",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-sweeten-tea"
+          }
+        },
+        {
+          "from": "sweeten",
+          "to": "pour",
+          "picture": {
+            "kind": "drawn",
+            "id": "bee-can-pour-tea"
+          }
+        },
+        {
+          "from": "tea",
+          "to": "milk",
+          "picture": {
+            "kind": "drawn",
+            "id": "bee-can-sweeten-milk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-7",
+      "approval": "draft",
+      "text": "The owl can brighten the tent.",
+      "pattern": "en",
+      "patternWords": [
+        "brighten"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "end-blends",
+        "igh",
+        "tiger",
+        "en"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "owl-can-brighten-tent"
+      },
+      "wrong": [
+        {
+          "from": "owl",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-can-brighten-tent"
+          }
+        },
+        {
+          "from": "brighten",
+          "to": "sweep",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-can-sweep-tent"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "cave",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-can-brighten-cave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-8",
+      "approval": "draft",
+      "text": "The elephant can flatten the box.",
+      "pattern": "en",
+      "patternWords": [
+        "flatten"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "rabbit",
+        "ph",
+        "en"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "elephant-can-flatten-box"
+      },
+      "wrong": [
+        {
+          "from": "elephant",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-flatten-box"
+          }
+        },
+        {
+          "from": "flatten",
+          "to": "lift",
+          "picture": {
+            "kind": "drawn",
+            "id": "elephant-can-lift-box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "clay",
+          "picture": {
+            "kind": "drawn",
+            "id": "elephant-can-flatten-clay"
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-9",
+      "approval": "draft",
+      "text": "The pig has golden boots.",
+      "pattern": "en",
+      "patternWords": [
+        "golden"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "old",
+        "oo",
+        "tiger",
+        "en"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "golden-boots"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "has",
+            "place": "golden-boots"
+          }
+        },
+        {
+          "from": "golden",
+          "to": "purple",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "purple-boots"
+          }
+        },
+        {
+          "from": "boots",
+          "to": "mittens",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "golden-mittens"
+          }
+        }
+      ]
+    },
+    {
+      "id": "en-10",
+      "approval": "draft",
+      "text": "The wooden train is on the rug.",
+      "pattern": "en",
+      "patternWords": [
+        "wooden"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ai",
+        "oobook",
+        "tiger",
+        "en"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wooden-train",
+        "relation": "on",
+        "place": "rug"
+      },
+      "wrong": [
+        {
+          "from": "wooden",
+          "to": "golden",
+          "picture": {
+            "kind": "scene",
+            "who": "golden-train",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "train",
+          "to": "truck",
+          "picture": {
+            "kind": "scene",
+            "who": "wooden-truck",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "rug",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "wooden-train",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    }
+  ]
+}

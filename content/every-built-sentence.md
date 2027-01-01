@@ -614,3 +614,8 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The snail won the race. | watched, game |  |
 | The bees are on the flower. | leaf |  |
 | The frog can hear the drum. | lift, bell |  |
+| The golden bell is on the box. | wooden, spoon, bed | The bell on the box is golden. The bell is golden on the box. |
+| The tiger has a wooden spoon. | golden, bowl |  |
+| The rabbit has a woolen hat. | wooden, scarf |  |
+| The pig has golden boots. | purple, mittens |  |
+| The wooden train is on the rug. | golden, truck, bed | The train on the rug is wooden. The train is wooden on the rug. |

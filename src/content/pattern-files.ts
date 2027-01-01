@@ -104,6 +104,7 @@ import yInGym from '../../content/patterns/y_i.json'
 import guRh from '../../content/patterns/gu_rh.json'
 import chInChef from '../../content/patterns/ch_sh.json'
 import soundsTheSame from '../../content/patterns/same.json'
+import enAtEnd from '../../content/patterns/en.json'
 import yToI from '../../content/patterns/y_to_i.json'
 
 export const patternFiles = [
@@ -117,4 +118,5 @@ export const patternFiles = [
   quietBT, phGh, chInSchool, eigh, aughOugh, unDis, re, fulLess, ly, ness, notShort, littleMark,
   whose, eaInBread, oInMonkey, veAtEnd, ourInFour, ostInMost, threeBeats, twoVowels, elAl, tion, ture, sionSure, age,
   uInBush, magicE, earInEarth, fToV, ainAtEnd, ciTi, iInPizza, yInGym, guRh, chInChef, soundsTheSame,
+  enAtEnd,
 ].sort((a, b) => a.order - b.order)

@@ -57,7 +57,7 @@ describe('which sentences can be built', () => {
   // "The spotless plate is on the desk" and "The plate is on the spotless desk" can both be true of one picture. The words listed
   // here were looked at in each sentence that has them. The next test asks for the same in every new sentence, whatever its words.
   it('has no describing word that would fit somewhere else', () => {
-    const staysPut = new Set(['blue', 'yellow', 'gold', 'purple', 'silver', 'unzipped', 'unlocked', 'unwrapped', 'unfolded', 'unplugged', 'unrolled', 'sleeveless', 'colorful', 'fitness', 'two', 'three', 'eight', 'this', 'that', 'my', 'daughter', 'polar', "isn't", "wasn't", 'asleep', 'awake', "we'll", 'go', 'down', 'brought', 'got', 'into'])
+    const staysPut = new Set(['blue', 'yellow', 'gold', 'purple', 'silver', 'golden', 'wooden', 'woolen', 'unzipped', 'unlocked', 'unwrapped', 'unfolded', 'unplugged', 'unrolled', 'sleeveless', 'colorful', 'fitness', 'two', 'three', 'eight', 'this', 'that', 'my', 'daughter', 'polar', "isn't", "wasn't", 'asleep', 'awake', "we'll", 'go', 'down', 'brought', 'got', 'into'])
     const describing = allSentences.filter((sentence) => extraWords(sentence).length > 0).flatMap(({ id, text, picture }) => {
       if (picture.kind !== 'scene') return []
       const little = new Set(['the', 'a', 'an', 'is', 'are', 'in', 'on', 'has', 'have'])
