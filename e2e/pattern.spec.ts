@@ -733,6 +733,8 @@ test('a wrong letter in a long word gets help with its own beat only', async ({ 
   const lit = page.locator('.tile[data-hinted]')
   await tile('l').click()
   await expect.poll(() => said(3)).toEqual(['Listen.', '/u-n/', 'the beat u n'])
+  // Sooner than this, a tap on the same letter is the second of a double tap.
+  await arrived(page)
   await tile('l').click()
   await expect(lit).toHaveText('u')
   await tile('u').click()
@@ -742,6 +744,7 @@ test('a wrong letter in a long word gets help with its own beat only', async ({ 
   await tile('l').click()
   await expect.poll(() => said(3)).toEqual(['Listen.', '/z-i-p/', 'zip'])
   await expect(lit).toHaveCount(0)
+  await arrived(page)
   await tile('l').click()
   await expect(lit).toHaveText('z')
   for (const letter of 'zip') await tile(letter).click()
