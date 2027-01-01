@@ -21,13 +21,10 @@ it('goes with the latest grade of its patterns, and every grade has one', () => 
   expect(new Set(grades.values())).toEqual(new Set(['K', '1', '2']))
 })
 
-/** The third set of lessons. Its sheet is made once the owner has read it, so take them out of here then. */
-const SHEET_COMES_LATER: readonly PatternId[] = ['age', 'u_uu', 'e_e', 'ear_er', 'f_to_v', 'ain', 'ci_ti', 'i_ee', 'y_i', 'gu_rh', 'ch_sh', 'same']
-
 it('has every pattern on just one sheet', () => {
   const on = mixedSheetFile.sheets.flatMap(({ patterns: ids }) => ids)
   // Its words are those of the four short vowels, which have patterns of their own.
-  expect([...on, ...SHEET_COMES_LATER, 'short-vowels'].sort()).toEqual(allPatterns.map(({ id }) => id).sort())
+  expect([...on, 'short-vowels'].sort()).toEqual(allPatterns.map(({ id }) => id).sort())
 })
 
 /** Patterns that add to another on their sheet, so that their words have its spelling too: *hopping* also has the -ing of *jumping*. */
@@ -43,8 +40,8 @@ const ADDS_TO: Partial<Record<PatternId, readonly PatternId[]>> = {
   le: ['rabbit', 'tiger'],
 }
 
-/** `patternsIn` never finds the first, and leaves the second out where *er* was taught before. */
-const NOT_FOUND: readonly PatternId[] = ['c_or_k', 'er_end']
+/** `patternsIn` never finds the first or the last, which is about pairs of words and not a spelling, and leaves the second out where *er* was taught before. */
+const NOT_FOUND: readonly PatternId[] = ['c_or_k', 'er_end', 'same']
 
 /** Patterns that no sentence on their sheet practises, because four sentences cannot reach all six. */
 const NO_SENTENCE: Record<string, readonly PatternId[]> = {
@@ -67,7 +64,8 @@ describe.each(mixedSheets.map((mixed) => [mixed.id, mixed] as const))('the mixed
     for (const word of words) {
       expect(patternsOf(word), word).toHaveLength(1)
       const own = patternsOf(word)[0]!
-      const found = spellingsIn(word)
+      // Each of its patterns is asked as in its own lesson: *chef* was read long before the lesson on its ch, and does not count as ch anywhere else.
+      const found = [...new Set([...spellingsIn(word), ...its.map(({ id }) => id).filter((id) => patternsIn(word, id).includes(id))])]
       if (!NOT_FOUND.includes(own)) expect(found, word).toContain(own)
       // *Water* has the end of *letter* too.
       if (own !== 'er_end' && its.some(({ id }) => id === 'er_end')) expect(word).not.toMatch(/(?<!e)(er|ar)$|or$/)
