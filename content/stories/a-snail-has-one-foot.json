@@ -1,0 +1,264 @@
+{
+  "id": "a-snail-has-one-foot",
+  "title": "A Snail Has One Foot",
+  "approval": "approved",
+  "source": "New for Storywood. A true book: every page lists the sources its facts came from, with the words each one uses.",
+  "trueLine": "All of this is true. Real land snails are like this!",
+  "patterns": [
+    "short-a",
+    "short-vowels",
+    "sh",
+    "a_e",
+    "ou",
+    "ck",
+    "th",
+    "i_e",
+    "ng",
+    "start-blends",
+    "end-blends",
+    "ff",
+    "wh",
+    "all",
+    "s_end",
+    "open",
+    "ee",
+    "ea",
+    "ai",
+    "oa",
+    "ow",
+    "y_eye",
+    "ar",
+    "or",
+    "joined",
+    "oo",
+    "oobook",
+    "al"
+  ],
+  "trickyWords": [
+    "is",
+    "a",
+    "has",
+    "one",
+    "the",
+    "and",
+    "you",
+    "where",
+    "of",
+    "two",
+    "they",
+    "are",
+    "to",
+    "from"
+  ],
+  "note": "The snail is a garden snail, a land snail, brown with a coiled shell, the same one on every page. On page 7 it is the big snail on the rock. Its eyes are at the tips of the two long stalks. It is never pictured with a smile, arms or clothes. Its shell coils to the right, as nearly every garden snail's does: seen from the side where the spiral shows, its head is on our right, and on page 3, upside down, on our left.",
+  "checked": "2027-01-01",
+  "sources": {
+    "indiana": {
+      "name": "Indiana Department of Natural Resources, Snails",
+      "url": "https://www.in.gov/dnr/kids/animals/fish/snails/"
+    },
+    "missouri": {
+      "name": "Missouri Department of Conservation, Land Snails and Slugs",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/land-snails-slugs"
+    },
+    "illinois": {
+      "name": "Illinois Department of Natural Resources, Wild About Illinois Snails",
+      "url": "https://dnr.illinois.gov/education/wildaboutpages/wildaboutinvertebrates/wildaboutillinoissnails.html"
+    },
+    "uwm": {
+      "name": "University of Wisconsin-Milwaukee Field Station, Bug of the Week: Land Snails",
+      "url": "https://uwm.edu/field-station/bug-of-the-week/land-snails/"
+    },
+    "bbc": {
+      "name": "BBC Wildlife, Are snails born with shells?",
+      "url": "https://www.discoverwildlife.com/wildlife/insects-invertebrates/are-snails-born-with-shells"
+    },
+    "popsci": {
+      "name": "Popular Science, Why snails and slugs are so slow",
+      "url": "https://www.popsci.com/environment/why-snail-slug-slow/"
+    },
+    "nhm": {
+      "name": "Natural History Museum of Los Angeles County, Microscopic Look at Snail Jaws",
+      "url": "https://nhm.org/stories/microscopic-look-snail-jaws"
+    },
+    "earthsky": {
+      "name": "EarthSky, Snails are full of surprises",
+      "url": "https://earthsky.org/earth/land-snails-lifeform-of-the-week/"
+    },
+    "mars": {
+      "name": "Field of Mars Environmental Education Centre, Snail fact sheet",
+      "url": "https://fieldofmar-e.schools.nsw.gov.au/fact-sheets/invertebrates/snail-fact-sheet"
+    }
+  },
+  "pages": [
+    {
+      "text": "This is a land snail. It has a shell on its back. It has just one foot!",
+      "picture": "A brown garden snail from the side on a flat gray rock. Its coiled shell is on its back, and its one long foot is flat on the rock. Two long stalks and two short ones on its head",
+      "facts": [
+        {
+          "source": "missouri",
+          "says": "snails have coiled shells composed of hard calcium carbonate"
+        },
+        {
+          "source": "earthsky",
+          "says": "Snails have a single foot they use to move."
+        }
+      ]
+    },
+    {
+      "text": "The foot makes slime. Slime is wet and slick. It helps the snail glide.",
+      "picture": "Low and close, the snail glides over the rock. Under the whole length of its foot is a thin, clear, wet layer",
+      "facts": [
+        {
+          "source": "indiana",
+          "says": "Slime is produced by a special gland in the front of the snail’s foot."
+        },
+        {
+          "source": "popsci",
+          "says": "into a slippery liquid, allowing the snail or slug to glide over the ground or climb plants"
+        }
+      ]
+    },
+    {
+      "text": "The slime helps a snail stick, too. The snail can go upside down on a leaf!",
+      "picture": "The snail hangs upside down from the underside of one big green leaf. Its whole foot is flat against the leaf, and its shell hangs below",
+      "facts": [
+        {
+          "source": "indiana",
+          "says": "This allows them to stay connected at all times with the surface, so they can easily crawl across a ceiling or, more likely, the underside of a leaf."
+        }
+      ]
+    },
+    {
+      "text": "A snail is slow. But you can see where it went. Look for a trail of slime that shines!",
+      "picture": "The snail glides across a dark stone path. Behind it, a thin, shiny, silver trail curves back the way it came, all the way from its foot",
+      "facts": [
+        {
+          "source": "indiana",
+          "says": "While this type of movement is slow (about 2 feet per hour)"
+        },
+        {
+          "source": "indiana",
+          "says": "Snails are known for the silvery trails of slime they leave on soil and plant leaves."
+        }
+      ]
+    },
+    {
+      "text": "A snail has two long stalks that stick up. It sees with the tips! It has two short stalks, too. They help it smell and feel.",
+      "picture": "Close up, the snail's head from the side. Two long thin stalks point up and apart, each with one small dark dot at its tip. Two short stalks point forward in the air, low on the front of the head. The shell shows too, and the stalks are thin and spread apart",
+      "facts": [
+        {
+          "source": "missouri",
+          "says": "The longer, upper pair bears the snail’s eyes; the shorter, lower pair is used for chemical sensing — taste and smell."
+        },
+        {
+          "source": "uwm",
+          "says": "Its shorter tentacles allow a snail to decipher the world via touch and via chemoreceptors for smell and taste."
+        }
+      ]
+    },
+    {
+      "text": "A snail has rows and rows of teeth. They are too small for you to see! They help it eat a leaf, bit by bit.",
+      "picture": "The snail eats a big green leaf with round bites along its edge. Its mouth is at the leaf, and no teeth show",
+      "facts": [
+        {
+          "source": "illinois",
+          "says": "The mouth contains a radula, a flexible, ribbonlike structure lined with rows of teeth, used to scrape food."
+        },
+        {
+          "source": "nhm",
+          "says": "Snails and slugs eat with a jaw and a flexible band of thousands of microscopic teeth, called a radula."
+        },
+        {
+          "source": "missouri",
+          "says": "grazing leaves, soft stems, fruits, vegetables, and flowers"
+        }
+      ]
+    },
+    {
+      "text": "A snail has a small shell from the start. The snail grows, and the shell grows with it!",
+      "picture": "A very small light brown snail glides on dark soil. Its thin shell has just one coil. Beside it, a little hollow in the soil holds a loose group of round white eggs, one of them open and empty. Behind it, on a rock, is a big snail whose shell has more coils",
+      "facts": [
+        {
+          "source": "bbc",
+          "says": "By the time a snail hatches, it will already have a tiny shell called a protoconch"
+        },
+        {
+          "source": "bbc",
+          "says": "The protoconch is a miniature version of the adult shell that grows with the snail"
+        }
+      ]
+    },
+    {
+      "text": "You can take a coat off. A snail shell stays on all the time. The shell is part of the snail!",
+      "picture": "The snail from the side on a mossy log, with its soft body going up into the opening of its shell",
+      "facts": [
+        {
+          "source": "bbc",
+          "says": "it’s part of the animal itself"
+        },
+        {
+          "source": "illinois",
+          "says": "A snail cannot leave its shell."
+        }
+      ]
+    },
+    {
+      "text": "On a hot, dry day, a snail can go all the way inside its shell. It can shut the shell with slime. Then it rests.",
+      "picture": "The snail's shell rests upright in the shade of a big leaf, with sun beyond. Nothing of the snail shows, and a thin, pale, dry layer covers the opening of the shell",
+      "facts": [
+        {
+          "source": "indiana",
+          "says": "They can pull their body inside their hard shell and then seal the entrance with slime to keep moist."
+        },
+        {
+          "source": "illinois",
+          "says": "During very hot, dry weather and during very cold periods, snails and slugs may become inactive."
+        }
+      ]
+    },
+    {
+      "text": "When the rain is back, the snail is back, too. Out slides its foot, and off it goes!",
+      "picture": "Soft rain falls on green leaves. The snail is all the way out, with its stalks up, and glides along a wet leaf",
+      "facts": [
+        {
+          "source": "mars",
+          "says": "Many land snails are most active at night, after rain or on cool overcast days when conditions are damper."
+        },
+        {
+          "source": "bbc",
+          "says": "until external conditions become more favourable for them"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "ask": "What can a snail eat?",
+      "answer": "leaf",
+      "wrong": [
+        "sock",
+        "bell",
+        "drum"
+      ]
+    },
+    {
+      "ask": "What is part of a snail?",
+      "answer": "snail-shell",
+      "wrong": [
+        "coat",
+        "hat",
+        "scarf"
+      ]
+    },
+    {
+      "ask": "What is back when the snail slides out?",
+      "answer": "rain",
+      "wrong": [
+        "sun",
+        "kite",
+        "log"
+      ]
+    }
+  ]
+}

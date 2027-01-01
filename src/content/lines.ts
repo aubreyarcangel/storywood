@@ -8,6 +8,7 @@ import cheerFile from '../../content/cheers.json'
 import wordBookFile from '../../content/word-book-lines.json'
 import mixFile from '../../content/mix-lines.json'
 import sheetFile from '../../content/reading-sheets.json'
+import skipFile from '../../content/skip-lines.json'
 import mixedFile from '../../content/mixed-sheets.json'
 import newClearings from '../../content/new-clearing-names.json'
 import { isShown } from './optional'
@@ -47,6 +48,9 @@ export const wordsMadeLine = (made: number): string => (made === 1 ? wordBookFil
 /** What a mix says and shows. The live site has no mix until the owner has approved them. */
 export const mixLines: { name: string; tiles: string; begin: string } | undefined =
   isShown('mix-lines.json') ? { name: mixFile.name, tiles: mixFile.tiles, begin: mixFile.begin } : undefined
+
+/** The buttons that pass over the starting check and the cards before a story. The live site has neither until the owner has approved them. */
+export const skipLines: { toWood: string; toStory: string } | undefined = isShown('skip-lines.json') ? { toWood: skipFile.toWood, toStory: skipFile.toStory } : undefined
 
 /** What the starting check and the later checks say. A child hears each, and reads it too, except `startingBegin`, which is only said. */
 export const checkLines = written.checks
