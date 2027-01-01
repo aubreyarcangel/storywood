@@ -1,9 +1,7 @@
 # The pictures for the second true book
 
 *A Snail Has One Foot* is a true book about a land snail. The owner has approved its words, which are in
-`content/stories/a-snail-has-one-foot.json`. None of its pictures are made yet.
-
-**Make only page 1 now.** The owner looks at it before anyone makes the rest. Pages 2 to 10 are not described here yet on purpose.
+`content/stories/a-snail-has-one-foot.json`. Page 1 is finished. **Make pages 2 to 10 and the two question pictures, 11 pictures in all.**
 
 This page is all you need. It is for an agent that can make pictures and open a pull request.
 
@@ -16,23 +14,24 @@ Do not draw the picture with code, SVG or placeholders, and do not make it by re
 
 - Before the first commit: `git config user.email aubreyarcangel@users.noreply.github.com`. If `git var GIT_AUTHOR_IDENT` or `git var GIT_COMMITTER_IDENT` then shows another
   address, unset `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_EMAIL`. Never commit with any other address.
-- Work on a new branch, `art/true-book-snail`, that starts from the branch you read this page on. Never force-push.
-- Push once, when the picture is made and checked. Every push costs the owner a build.
-- Open a draft pull request called "Snail book pictures: 1 of 1 made" into the repository's default branch, and do not merge it.
+- Work on a new branch, `art/true-book-snail-2`, that starts from the branch you read this page on. Never force-push.
+- Commit after every picture. Push once, when all are made and checked or you near your image limit. Every push costs the owner a build.
+- Open a draft pull request called "Snail book pictures: x of 11 made", with the real number, into the repository's default branch, and do not merge it.
 - The repository is public: no person's name, school or anything about a real child in files, commits or the pull request.
-- Add only the picture. Change nothing else.
+- Add only the pictures. Change nothing else, page 1 included.
 
 ## The look
 
-A photograph of a handmade miniature set, like every picture in the app. The snail, rocks, leaves, moss and soil are thick wool felt. Soft daylight from the left.
+A photograph of a handmade miniature set, like every picture in the app. The snail, rocks, leaves, moss and soil are thick wool felt. Soft daylight, as in page 1.
 
-Attach `docs/art/stories/what-can-a-trunk-do-1.png`, a page of the first true book, for its felt, its light and how true to life its animal is. Do not copy its elephant, its grassland or its trees.
+Attach page 1, `docs/art/stories/a-snail-has-one-foot-1.png`, to every picture: match its snail, felt, light, leaves, moss and rock. It is the same snail on every page.
 **Do not use any other snail in the repository as a reference.** Those are story characters with smiles, and this one is a real animal, made of felt.
 
 **The snail** is a grown brown garden snail with the true shape and proportions of one:
 
 - one round, coiled shell on its back, as tall as it is wide, that winds in one clear spiral of about four turns, smaller toward the middle. It is warm brown with soft, darker brown bands that
-  follow the spiral;
+  follow the spiral. **It coils to the right, like nearly every real garden snail's.** Put a finger on the middle of the spiral and follow it outward: it goes clockwise, the way a clock's hands turn. So where we see the spiral
+  from the side, the snail's head is on our right, as in page 1. Never show the spiral with the head on our left, except on page 3, where the whole snail is turned upside down;
 - a soft gray-brown body with a gentle, pebbly texture, that comes out from under the shell at the front and ends in a low, tapered tail behind it. The shell sits on the body, and the body goes up into its opening;
 - **one long, flat foot**, the whole underside of the body from head to tail, lying flat on the ground all the way along. It has no legs, no feet like ours, no toes, no arms and no shoes;
 - exactly four stalks on its head. Two are long and thin, point up and apart, and have one small, round, dark dot at each tip, which are its eyes. Two are very short, low on the front of the
@@ -44,22 +43,43 @@ It wears nothing and carries nothing, and there is no colored stitching or patte
 **The place** is a quiet, damp, green garden corner seen from a snail's height: a broad, flat, gray rock with a little moss, big, soft, green leaves behind, and a light blue sky. No people, no
 buildings, no fence, no tools, no pots, no food and no other animal. No red things.
 
-## The picture
+## The pictures
 
-It is 1536 x 1024 and fills the whole picture, with no white background. Keep the snail whole and in the middle, because the edges may be cropped. The file is
-`docs/art/stories/a-snail-has-one-foot-1.png`. These are the words the child reads, and the picture has to show them:
+Pages 2 to 10 are each 1536 x 1024 and fill the whole picture, with no white background. Keep the snail whole and in the middle unless a line says otherwise, because the edges may be cropped. The files are
+`docs/art/stories/a-snail-has-one-foot-2.png` to `docs/art/stories/a-snail-has-one-foot-10.png`. After each number come the words the child reads, and the picture has to show them.
 
-1. "This is a land snail. It has a shell on its back. It has just one foot!" The snail from the side, facing left, large, on the flat gray rock. Its shell is on its back, and we can see the
-   whole length of its one foot flat on the rock. All four stalks show against the plain sky or a plain leaf, so that each can be counted.
+1. "This is a land snail. It has a shell on its back. It has just one foot!" Finished.
+2. "The foot makes slime. Slime is wet and slick. It helps the snail glide." Low and close: the snail glides to our right over the flat rock. Under the whole length of its foot, and a little way behind it, is a thin, clear, shiny, wet
+   layer. It is clear like water, and not green, white or thick, and nothing drips.
+3. "The slime helps a snail stick, too. The snail can go upside down on a leaf!" The snail hangs upside down from the underside of one big, green, level leaf, seen from the side. Its whole foot is flat against the leaf above it, and its shell hangs below.
+   It is page 1's snail turned all the way over, so its head is on our left. Its stalks are out. It looks at ease, and is not falling.
+4. "A snail is slow. But you can see where it went. Look for a trail of slime that shines!" The snail, on the right side of the picture, glides to our right over dark, flat stone. Behind it, one thin, flat, silver, shiny trail, as wide as its foot, curves back
+   across the stone to the left edge. The trail is easy to see, and it begins at the back of the foot.
+5. "A snail has two long stalks that stick up. It sees with the tips! It has two short stalks, too. They help it smell and feel." Close: the snail's head and the front of its shell, from the side, facing right. Two long, thin stalks, up and well apart, each
+   with one small, round, dark dot at its tip, and two short ones, low and forward, with no dots. All four are against the plain blue sky.
+6. "A snail has rows and rows of teeth. They are too small for you to see! They help it eat a leaf, bit by bit." The snail, facing right, eats the edge of one big green leaf that lies on the rock. There are a few small, round bites in that edge. Its mouth is down on
+   the leaf. **No teeth, tongue or open mouth show.**
+7. "A snail has a small shell from the start. The snail grows, and the shell grows with it!" Near us, one very small, light brown snail glides to the right on dark soil. Its thin shell has just one coil. Beside it, a little hollow in the soil holds a loose group
+   of about eight small, round, white eggs, one of them open and empty. Farther back is page 1's big snail, also facing right, with its many coils. Both are easy to see.
+8. "You can take a coat off. A snail shell stays on all the time. The shell is part of the snail!" The snail, facing right, on a mossy log, close enough to see its soft body go up into the opening of its shell. There is no coat in the picture.
+9. "On a hot, dry day, a snail can go all the way inside its shell. It can shut the shell with slime. Then it rests." The shell alone, upright on dry tan soil in the shade of one big leaf, with bright sun on the ground beyond. No part of the snail shows. We see the spiral, and
+   at its lower right the round opening, which is closed all over by one thin, pale, dry, smooth layer. It looks cozy, and not broken or empty.
+10. "When the rain is back, the snail is back, too. Out slides its foot, and off it goes!" Soft rain falls, and round drops sit on big green leaves. The snail is all the way out of its shell, all four stalks up, and glides to the right along one wet leaf. The sky is a soft, light gray, and not dark
+   or stormy.
 
-## Check it, enlarged, before you push
+**The two question pictures** are each 1024 x 1024: one thing in the middle, whole, on a plain white background with no shadow.
+
+- `docs/art/stories/snail-question-rain.png`: one soft, light gray felt cloud with about nine round-bottomed, blue felt raindrops falling below it, well apart. The cloud has no face.
+- `docs/art/stories/snail-question-shell.png`: page 1's brown shell alone, with no snail, from the same side and with the same spiral, its opening at the lower right.
+
+## Check each one, enlarged, before you make the next
 
 Make it again if any answer is no:
 
-1. Count: one shell, one foot, two long stalks with a dark dot at each tip, and two short stalks with none. Does each one join the head, and is nothing else on it?
-2. Is the spiral one clean line from the opening to the middle, and does the body go into the shell's opening?
+1. Count what shows: one shell, one foot, two long stalks with a dark dot at each tip, and two short stalks with none. Does each one join the head, and is nothing else on it?
+2. Is the spiral one clean line, does it go clockwise from the middle outward, and does the body go into the shell's opening?
 3. Filled in with one color, does the outline of the head, the stalks and the tail still look like a snail? Nothing about it may look rude.
-4. Would a child who has found a real snail say that this is a real one, and does it still look handmade from felt?
-5. Is it free of people, letters, numbers, logos, borders, red beside green, and loose bits?
+4. Is it the same snail as page 1, still like a real one and still made of felt, with no smile?
+5. Does it show just what its words say, and is it free of people, letters, numbers, logos, borders, red beside green, and loose bits?
 
 At the end, say in a few lines what you made and anything you are unsure about.
