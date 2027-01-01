@@ -7,6 +7,22 @@ const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query
 export const pictureOf = (name: string): string | undefined =>
   files[`./pictures/${name}.webp`] ?? pieceFor(name, 'story')?.file
 
+/** The small copy of a picture, for a screen that shows several. */
+export const smallPictureOf = (name: string): string | undefined => files[`./pictures/${name}-small.webp`] ?? pictureOf(name)
+
+/** What a question of a story calls by this name. A book in chapters has its own bag and lamp, as its pictures show them. */
+export const answerPictureOf = (name: string, { book }: Pick<Story, 'book'>): string | undefined =>
+  (book && files[`./pictures/${book}-${name}.webp`]) ?? pictureOf((book && IN_BOOK[book]?.[name]) ?? name)
+
+/** The shared cut-outs that look as a book's own pictures do, where the name alone leads to another. */
+const IN_BOOK: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  'the-last-bed-on-the-train': { badger: 'mechanic' },
+}
+
+/** How many is answered with a number, and no picture. */
+const NUMBERS: Readonly<Record<string, string>> = { one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10' }
+export const isNumber = (name: string): boolean => Object.hasOwn(NUMBERS, name)
+
 /** The picture of a story's page, counting pages from 0. */
 export const pictureOfPage = (story: Story, page: number): string | undefined => pictureOf(`${story.id}-${page + 1}`)
 
@@ -18,6 +34,7 @@ const STAND_INS: Record<string, string> = {
   anchor: '⚓',
   apple: '🍎',
   badge: '📛',
+  badger: '🦡',
   bag: '👜',
   baker: '🐷',
   ball: '🔴',
@@ -33,10 +50,13 @@ const STAND_INS: Record<string, string> = {
   bench: '🪑',
   bird: '🐦',
   'blue-drum': '🥁',
+  blanket: '🟦',
   boat: '⛵',
   bone: '🦴',
   book: '📗',
+  books: '📚',
   boot: '🥾',
+  boots: '👢',
   bottle: '🧴',
   box: '📦',
   bread: '🍞',
@@ -49,6 +69,7 @@ const STAND_INS: Record<string, string> = {
   camel: '🐫',
   candle: '🕯️',
   candy: '🍬',
+  cap: '🧢',
   cat: '🐱',
   chair: '🪑',
   chameleon: '🦎',
@@ -107,6 +128,7 @@ const STAND_INS: Record<string, string> = {
   kitten: '🐈',
   knee: '🦵',
   lake: '🏞️',
+  lamp: '🏮',
   leaf: '🍃',
   lights: '💡',
   lion: '🦁',
@@ -134,7 +156,9 @@ const STAND_INS: Record<string, string> = {
   pickle: '🥒',
   pie: '🥧',
   pig: '🐷',
+  pillow: '🟨',
   plum: '🟣',
+  pompom: '⚪',
   pond: '💧',
   ponies: '🐎',
   pool: '💦',
@@ -175,6 +199,7 @@ const STAND_INS: Record<string, string> = {
   table: '🪵',
   tail: '🐒',
   tape: '🌀',
+  tea: '🍵',
   tent: '⛺',
   thumb: '👍',
   tiger: '🐯',
@@ -189,13 +214,14 @@ const STAND_INS: Record<string, string> = {
   van: '🚐',
   violin: '🎻',
   wagon: '🛒',
+  wheels: '🛞',
   wreath: '🌿',
   wrench: '🔧',
 }
 
 export const pictureNames = Object.keys(STAND_INS)
 
-export const standIn = (name: string): string => STAND_INS[name] ?? ''
+export const standIn = (name: string): string => STAND_INS[name] ?? NUMBERS[name] ?? ''
 
 /** The things a page names, in the order it names them, for a stand-in scene. */
 export function thingsOn(page: StoryPage): string[] {

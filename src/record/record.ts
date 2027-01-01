@@ -243,7 +243,7 @@ export type RecordEvent =
   | { type: 'letter answered'; letter: string; answer: Answer }
   /** The first answer to a word that a child reads alone in a letter lesson. */
   | { type: 'letter word answered'; answer: Answer }
-  /** Keeps a reading's place. Finishing the story clears it. */
+  /** Keeps a reading's place. Finishing the story clears it, and so does a bookmark that is undefined. */
   | { type: 'story paused'; story: StoryId; bookmark: unknown }
 
 type StoryFinished = Extract<RecordEvent, { type: 'story finished' }>
@@ -536,6 +536,8 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       const source = `story:${story.id}`
       const settled = settleBroughtBack(record, story.id, event.mark, today)
       if (event.mark !== 'smooth') return withoutReading(settled, source)
+      // A chapter left at its pictures can be marked on a later day. That day's checks were not read for.
+      if (own(record.stories, story.id)?.lastReadOn !== today) return settled
       return withReading(settled, without(story.patterns, event.helped), source, READINGS_FOR_A_CHECK, today)
     }
 
@@ -565,8 +567,10 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
     case 'letter word answered':
       return event.answer === 'unheard' ? record : withLetters(record, { reading: afterAsking(record.letters?.reading, event.answer, today) })
 
-    case 'story paused':
-      return { ...record, bookmarks: { ...record.bookmarks, [event.story]: event.bookmark } }
+    case 'story paused': {
+      const { [event.story]: _before, ...others } = record.bookmarks
+      return { ...record, bookmarks: event.bookmark === undefined ? others : { ...others, [event.story]: event.bookmark } }
+    }
   }
 }
 

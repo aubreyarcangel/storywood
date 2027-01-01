@@ -97,6 +97,9 @@ There were too many books in one long list to pick from (the owner, 2026-12-26).
   counting it would put nearly every story in second grade (`gradeOf`).
 - **A true book** has a blue cover with the label "True book", read or not, and says that it is all true before it is read. The owner chose this from a mock-up on
   2026-12-31. It takes its place among the others by its patterns. Spell Book, Story Time and Word Magic have only stories.
+- **A book in chapters** is thick and says how many chapters it has, and later which one is next. The owner chose how it works from a mock-up (2027-01-01). One that is ready takes the third place under
+  "Ready for you", because it needs more lessons than any story and would otherwise wait until every story is read. A begun one comes first. It opens on its list of chapters, where nothing is locked
+  and a picture shows only once its chapter is read. It goes on the shelf when all are read. None of the older games has a book in chapters. The longest story in Storywood before it had 232 words, and this one has about 1,300.
 - Story Time picks the story for the child, at a level a grown-up can set. Spell Book has its stories on one shelf, and each opens when its egg hatches. Here nothing is locked.
 
 That it is three, and all the rest here, is design judgement, not evidence.
