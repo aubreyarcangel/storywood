@@ -50,7 +50,7 @@
     "to",
     "from"
   ],
-  "note": "The snail is a garden snail, a land snail, brown with a coiled shell, the same one on every page. On page 7 it is the big snail far off. Its eyes are at the tips of the two long stalks. It is never pictured with a smile, arms or clothes. Its shell coils to the right, as nearly every garden snail's does: seen from the side where the spiral shows, its head is on our right.",
+  "note": "The snail is a garden snail, a land snail, brown with a coiled shell, the same one on every page. On page 7 it is the big snail on the rock. Its eyes are at the tips of the two long stalks. It is never pictured with a smile, arms or clothes. Its shell coils to the right, as nearly every garden snail's does: seen from the side where the spiral shows, its head is on our right, and on page 3, upside down, on our left.",
   "checked": "2027-01-01",
   "sources": {
     "indiana": {
@@ -67,7 +67,7 @@
     },
     "uwm": {
       "name": "University of Wisconsin-Milwaukee Field Station, Bug of the Week: Land Snails",
-      "url": "https://uwm.edu/field-station/wp-json/wp/v2/posts/4394"
+      "url": "https://uwm.edu/field-station/bug-of-the-week/land-snails/"
     },
     "bbc": {
       "name": "BBC Wildlife, Are snails born with shells?",
@@ -145,7 +145,7 @@
     },
     {
       "text": "A snail has two long stalks that stick up. It sees with the tips! It has two short stalks, too. They help it smell and feel.",
-      "picture": "Close up, the snail's head from the side. Two long thin stalks point up and apart, each with one small dark dot at its tip. Two short stalks point down near the mouth. The shell shows too, and the stalks are thin and spread apart",
+      "picture": "Close up, the snail's head from the side. Two long thin stalks point up and apart, each with one small dark dot at its tip. Two short stalks point forward in the air, low on the front of the head. The shell shows too, and the stalks are thin and spread apart",
       "facts": [
         {
           "source": "missouri",
@@ -159,7 +159,7 @@
     },
     {
       "text": "A snail has rows and rows of teeth. They are too small for you to see! They help it eat a leaf, bit by bit.",
-      "picture": "The snail eats the edge of a green leaf with a few round holes in it. Its mouth is closed on the leaf, and no teeth show",
+      "picture": "The snail eats a big green leaf with round bites along its edge. Its mouth is at the leaf, and no teeth show",
       "facts": [
         {
           "source": "illinois",
@@ -177,7 +177,7 @@
     },
     {
       "text": "A snail has a small shell from the start. The snail grows, and the shell grows with it!",
-      "picture": "A very small light brown snail glides on dark soil. Its thin shell has just one coil. Beside it, a little hollow in the soil holds a loose group of round white eggs, one of them open and empty. Far off is a big snail whose shell has more coils",
+      "picture": "A very small light brown snail glides on dark soil. Its thin shell has just one coil. Beside it, a little hollow in the soil holds a loose group of round white eggs, one of them open and empty. Behind it, on a rock, is a big snail whose shell has more coils",
       "facts": [
         {
           "source": "bbc",
@@ -239,7 +239,7 @@
       "wrong": [
         "sock",
         "bell",
-        "cup"
+        "drum"
       ]
     },
     {

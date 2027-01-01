@@ -240,10 +240,10 @@ export const sets: readonly PictureSet[] = [
       ...pages('push-or-pull', 10),
       ...pages('pizza-at-eight', 10),
       ...pages('what-can-a-trunk-do', 10),
+      ...pages('a-snail-has-one-foot', 10),
       ...chapterPictures('the-last-bed-on-the-train', 5),
       // What its questions show, already cut out of its pictures.
       ...['bag', 'bat', 'blanket', 'books', 'boot', 'boots', 'cap', 'lamp', 'mitten', 'pillow', 'pompom', 'sock', 'tea', 'wheels'].map((thing) => `stories/the-last-bed-on-the-train-${thing}`),
-      ...pages('a-snail-has-one-foot', 10),
     ],
     sceneWidth: 1280,
     // The cover on the shelf, at the sharpest a phone shows it, and the last picture of a chapter, on its card.

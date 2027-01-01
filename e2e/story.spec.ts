@@ -696,7 +696,7 @@ for (const { title, trueLine, answers } of trueBooks) {
     await expectReadable(page)
     await cover.click()
 
-    await expect(page.getByText('True book')).toBeVisible()
+    await expect(page.locator('.story-invitation').getByText('True book')).toBeVisible()
     await expect(page.getByText(trueLine)).toBeVisible()
     await expect.poll(voice.spoken).toContain(trueLine)
     await expect.poll(voice.spoken).toContain('This book has some new sounds. Find a grown-up to read it with! Or read by yourself.')
@@ -740,7 +740,7 @@ for (const { title, trueLine, answers } of trueBooks) {
     expect(note!.y + note!.height).toBeLessThanOrEqual(book!.y + book!.height)
     expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
     await cover.click()
-    await expect(page.getByText('True book')).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('.story-invitation').getByText('True book')).toBeInViewport({ ratio: 1 })
     expect(await page.evaluate(() => scrollY)).toBe(0)
   })
 }

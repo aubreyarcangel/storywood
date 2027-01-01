@@ -1,7 +1,7 @@
 # The pictures for the second true book
 
 *A Snail Has One Foot* is a true book about a land snail. The owner has approved its words, which are in
-`content/stories/a-snail-has-one-foot.json`. **All the pictures are made, so there is nothing left to do here.** What was changed afterward is in `true-book-snail-made.md`.
+`content/stories/a-snail-has-one-foot.json`. **All the pictures are made, so there is nothing left to do here.** This page is kept for whoever has to make one of them again. What was changed afterward is in `true-book-snail-made.md`.
 
 This page is all you need. It is for an agent that can make pictures and open a pull request.
 
@@ -14,9 +14,9 @@ Do not draw the picture with code, SVG or placeholders, and do not make it by re
 
 - Before the first commit: `git config user.email aubreyarcangel@users.noreply.github.com`. If `git var GIT_AUTHOR_IDENT` or `git var GIT_COMMITTER_IDENT` then shows another
   address, unset `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_EMAIL`. Never commit with any other address.
-- Work on a new branch, `art/true-book-snail-3`, that starts from the branch you read this page on. Never force-push.
+- Work on a new branch, `art/true-book-snail-again`, that starts from the branch you read this page on. Never force-push.
 - Commit after every picture. Push once, when all are made and checked or you near your image limit. Every push costs the owner a build.
-- Open a draft pull request called "Snail book pictures again: x of 2 made", with the real number, into the repository's default branch, and do not merge it.
+- Open a draft pull request called "Snail book pictures again: x of y made", with the real numbers, into the repository's default branch, and do not merge it.
 - The repository is public: no person's name, school or anything about a real child in files, commits or the pull request.
 - Add only the pictures. Change nothing else, the other pages included.
 
