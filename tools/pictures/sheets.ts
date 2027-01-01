@@ -258,9 +258,14 @@ export const sets: readonly PictureSet[] = [
       // A real elephant, for the questions of a true book. The photos of lesson 67 show the one from the stories.
       'stories/true-elephant': [['elephant-trunk', 'elephant-ear', 'sun'], ['elephant-leg', 'elephant-tail']],
       'stories/things-90': ['gold-horn', 'blue-drum', 'orange-violin', 'tunnel'],
+      'references/bulldog': ['bulldog'],
+      'references/bullfrog': ['bullfrog'],
+      'references/centipede': ['centipede'],
+      'references/curtain': ['curtain'],
       'references/octopus': ['octopus'],
       'references/panda': ['panda'],
       'references/polar-bear': ['polar-bear'],
+      'references/rhino': ['rhino'],
       'references/sloth': ['sloth'],
       // The grown ones of the wood's creatures.
       'wood/creature-owl': ['~', '~', 'owl'],
@@ -279,6 +284,7 @@ export const sets: readonly PictureSet[] = [
       'creatures/creature-otter': ['~', '~', 'otter'],
       'creatures/creature-beaver': ['~', '~', 'beaver'],
       'creatures/creature-crow': ['~', '~', 'crow'],
+      'creatures/creature-yak': ['~', '~', 'yak'],
       'pieces/animals-3': ['rat', 'bat', 'fish', 'chimp'],
       'pieces/food': ['~', 'jam', 'yam', 'grape', 'chip'],
       'pieces/food-2': ['lime', 'can', 'note', 'map'],

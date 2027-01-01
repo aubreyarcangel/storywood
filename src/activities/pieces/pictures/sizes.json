@@ -191,6 +191,22 @@
     "width": 469,
     "height": 290
   },
+  "bulldog": {
+    "width": 329,
+    "height": 441
+  },
+  "bullfrog": {
+    "width": 411,
+    "height": 422
+  },
+  "centipede": {
+    "width": 486,
+    "height": 321
+  },
+  "curtain": {
+    "width": 396,
+    "height": 391
+  },
   "octopus": {
     "width": 522,
     "height": 499
@@ -270,6 +286,14 @@
   "crow": {
     "width": 511,
     "height": 613
+  },
+  "rhino": {
+    "width": 388,
+    "height": 619
+  },
+  "yak": {
+    "width": 486,
+    "height": 619
   },
   "rat": {
     "width": 293,
