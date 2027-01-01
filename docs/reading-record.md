@@ -19,6 +19,8 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
   that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
   is worth nothing. A step the story had already completed stays, because nothing earned is taken away.
 - **Two or three questions with pictures missed after a story** bring its patterns back for practice, as two missed sentences do. See "Questions missed after a story" below.
+- **Each chapter of a longer book is a story to the record**, with its own bookmark, readings and misses. Its last question is answered in words and counts for nothing, as *why* does not. The pointer and the
+  treehouse offer one chapter at a time, and a begun book before any other story. The page for grown-ups counts the book once, when every chapter is read.
 - Looking at a book from the shelf is not a reading, so nothing is saved and the pointer does not move on. When the pointer asks for a story to be read again, and none has been
   read that day, a book from the shelf opens to be read first, with its pictures at the end. Without that the pointer would wait there all day. **Read without pictures** starts one, or goes on
   with one left partway. One that has come to its pictures goes on there when the book is opened.

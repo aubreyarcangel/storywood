@@ -648,6 +648,9 @@
   gap: clamp(1.25rem, 4vh, 2.5rem);
   text-align: center;
 }
+.story-done .story-title {
+  text-wrap: balance;
+}
 .chapters .story-title,
 .chapter-title {
   font-size: clamp(2rem, 5.5vw, 3.75rem);
@@ -791,7 +794,9 @@
     padding-top: 0;
   }
   .chapter-text .story-leaf.is-title {
-    padding-bottom: 3.5rem;
+    justify-items: start;
+    padding: clamp(1.5rem, 8vh, 5rem) 1.5rem 1.5rem;
+    text-align: left;
   }
   .chapter-text .story-text {
     font-size: clamp(1.3rem, 3.9vw, 2.1rem);
@@ -804,6 +809,7 @@
   }
   .chapter-text .story-leaf:first-child {
     border-radius: 0.5rem;
+    padding-top: clamp(1rem, 5vh, 5rem);
     box-shadow: none;
   }
   .story .shelf-book.is-thick {
@@ -812,6 +818,52 @@
   }
   .story .shelf-book.is-begun {
     padding-right: 3rem;
+  }
+}
+/* Next stays in sight on a small phone, and on a phone on its side the line goes beside the picture. */
+@media (max-width: 46rem) {
+  .chapter-pictures .story-leaf.is-words {
+    gap: 0.75rem;
+    padding-block: 0.75rem 1rem;
+  }
+  .chapter-pictures .story-text {
+    font-size: clamp(1.3rem, 6vw, 1.75rem);
+    line-height: 1.4;
+  }
+}
+@media (max-height: 30rem) and (orientation: landscape) {
+  .story:has(> .chapter-text, > .chapter-pictures) {
+    padding-top: 1rem;
+  }
+  .story-book.chapter-text,
+  .story-book.chapter-pictures {
+    padding-inline: var(--below-back) 0;
+  }
+  .story-book.chapter-pictures {
+    grid-template: minmax(0, 1fr) auto / minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .chapter-pictures .story-turn {
+    grid-column: 1 / -1;
+  }
+  .chapter-pictures .story-scene {
+    max-height: calc(100vh - 7.5rem);
+    object-fit: contain;
+  }
+  .chapter-pictures .story-leaf {
+    padding: 0.75rem;
+  }
+  .chapter-pictures .story-text {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+  .story .chapter-pictures .story-button.is-small,
+  .story .chapter-text .story-turn .story-button,
+  .story .chapter-pictures .story-turn .story-button {
+    min-height: 3.25rem;
+  }
+  .chapter-text .story-leaf {
+    gap: 0.75rem;
+    padding-block: 0.75rem;
   }
 }
 

@@ -42,6 +42,10 @@ _Avoid_: Correct answer, variant
 One of the three kinds of practice: working with a pattern, reading and building a sentence, or reading a story.
 _Avoid_: Game, mode
 
+**Book in chapters**:
+A longer story, read one **chapter** at a time. Each chapter has questions and then its pictures, and the book stands on the shelf once all are read.
+_Avoid_: Novel, series, long story
+
 **Set**:
 Five sentences, one after another, at one pond. It ends with a silly sentence and "You did it!".
 _Avoid_: Round, session, level

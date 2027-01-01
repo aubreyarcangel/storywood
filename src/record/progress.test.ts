@@ -37,3 +37,13 @@ it('counts each story and sentence once, and only sentences read right', () => {
 it('starts with everything still to come', () => {
   expect(progressOf(emptyRecord(), catalog)).toMatchObject({ practice: [], known: [], learning: [], notMet: catalog.patterns.map(({ id }) => id) })
 })
+
+it('counts a book in chapters once, when every chapter is read', () => {
+  const chapters = [1, 2].map((n) => ({ id: `long-${n}`, book: 'long', patterns: ['sh'], trickyWords: [] }))
+  const withBook = { ...catalog, stories: [...catalog.stories, ...chapters] }
+  const read = { finishedOn: jan(1), lastReadOn: jan(1) }
+  const count = (stories: Record<string, typeof read>) => progressOf({ ...emptyRecord(), stories }, withBook).storiesFinished
+  expect(count({ 'long-1': read })).toBe(0)
+  expect(count({ 'long-1': read, 'long-2': read })).toBe(1)
+  expect(count({ 'long-1': read, early: read })).toBe(1)
+})
