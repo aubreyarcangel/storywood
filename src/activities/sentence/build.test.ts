@@ -50,14 +50,14 @@ describe('which sentences can be built', () => {
   // "The dog can dig in the sun" and "The dog in the sun can dig" are both right.
   it('has no place that could move next to who or what is there', () => {
     const couldMove = allSentences.filter((sentence) => extraWords(sentence).length > 0 && / (in|on|under) the \w+\.$/.test(sentence.text))
-      .filter(({ text }) => !/^((The|This|That|My|Four|Eight|Twelve)( \w+){1,2} (is|are)|(He|She|I|We|They)|\w+'(s|re)|I am) (is |are )?(in|on|under) the \w+\.$/.test(text))
+      .filter(({ text }) => !/^((The|This|That|These|My|Four|Eight|Twelve)( \w+){1,2} (is|are)|(He|She|I|We|They)|\w+'(s|re)|I am) (is |are )?(in|on|under) the \w+\.$/.test(text))
     expect(couldMove.map(({ text }) => text)).toEqual([])
   })
 
   // "The spotless plate is on the desk" and "The plate is on the spotless desk" can both be true of one picture. The words listed
   // here were looked at in each sentence that has them. The next test asks for the same in every new sentence, whatever its words.
   it('has no describing word that would fit somewhere else', () => {
-    const staysPut = new Set(['blue', 'gold', 'purple', 'silver', 'unzipped', 'unlocked', 'unwrapped', 'unfolded', 'unplugged', 'unrolled', 'sleeveless', 'colorful', 'fitness', 'two', 'three', 'eight', 'this', 'that', 'my', 'daughter', 'polar', "isn't", "wasn't", 'asleep', 'awake', "we'll", 'go', 'down', 'brought', 'got', 'into'])
+    const staysPut = new Set(['blue', 'yellow', 'gold', 'purple', 'silver', 'unzipped', 'unlocked', 'unwrapped', 'unfolded', 'unplugged', 'unrolled', 'sleeveless', 'colorful', 'fitness', 'two', 'three', 'eight', 'this', 'that', 'my', 'daughter', 'polar', "isn't", "wasn't", 'asleep', 'awake', "we'll", 'go', 'down', 'brought', 'got', 'into'])
     const describing = allSentences.filter((sentence) => extraWords(sentence).length > 0).flatMap(({ id, text, picture }) => {
       if (picture.kind !== 'scene') return []
       const little = new Set(['the', 'a', 'an', 'is', 'are', 'in', 'on', 'has', 'have'])
@@ -93,6 +93,13 @@ describe('which sentences can be built', () => {
     expect(['The cat is on the mat.', 'The cook is making a cake.', 'Eight ducks are in the pond.', 'The dog has two bones.', 'The jelly is on the plate.'].filter(couldMove)).toEqual([])
     const notLookedAt = allSentences.filter((sentence) => extraWords(sentence).length > 0 && couldMove(sentence.text) && !ordersLookedFor(sentence))
     expect(notLookedAt.map(({ id, text }) => `${id}: ${text}`)).toEqual([])
+  })
+
+  // The voice would read *The bees are on the flour* just like the right sentence.
+  it('never offers an extra word that sounds like the one it stands for', () => {
+    const bees = allSentences.find(({ id }) => id === 'same-8')!
+    expect(bees.wrong.map(({ to }) => to)).toContain('flour')
+    expect(extraWords(bees).map(({ to }) => to)).toEqual(['leaf'])
   })
 
   // A capital in the middle of a sentence is wrong, so another order starts with the same word.

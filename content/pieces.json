@@ -1932,6 +1932,41 @@
       "kind": "thing",
       "pattern": "tion",
       "silly": false
+    },
+    {
+      "id": "package",
+      "word": "package",
+      "kind": "thing",
+      "pattern": "age",
+      "silly": false
+    },
+    {
+      "id": "cabbage",
+      "word": "cabbage",
+      "kind": "thing",
+      "pattern": "age",
+      "silly": false
+    },
+    {
+      "id": "luggage",
+      "word": "luggage",
+      "kind": "thing",
+      "pattern": "age",
+      "silly": false
+    },
+    {
+      "id": "mittens",
+      "word": "mittens",
+      "kind": "thing",
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "hippo",
+      "word": "hippo",
+      "kind": "animal",
+      "pattern": "rabbit",
+      "silly": false
     }
   ],
   "places": [
@@ -3363,6 +3398,19 @@
       ],
       "on": [],
       "pattern": "eigh",
+      "silly": false
+    },
+    {
+      "id": "cottage",
+      "word": "cottage",
+      "in": [
+        "animal",
+        "thing"
+      ],
+      "on": [
+        "animal"
+      ],
+      "pattern": "age",
       "silly": false
     }
   ]

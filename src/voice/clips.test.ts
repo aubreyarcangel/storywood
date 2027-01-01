@@ -72,3 +72,9 @@ test('every word sounded out is still being said when its last sound starts', ()
 test('the sound being said is the last one that has started', () => {
   expect([0, 119, 120, 600, 9000].map((time) => soundAt([20, 120, 600], time))).toEqual([0, 0, 1, 2, 2])
 })
+
+// Software that reads letters cannot tell that the *bage* of *cabbage* sounds like something else. Written as sounds, with a j as near to a ch as a z is to an s.
+const RUDE = /^(b-(ij|i-j|i-ch)|[bp]-i-[sz]|f-(u|oo|er)-k|sh-(i|ee)-t|d-i-k|k-o-k|a-s|sl-u-t|k-u-n-t|n-i-g|k-r-a-p|d-a-m|h-e-l|w-oa-p|f-a-g|p-oo-?p?)$/
+test('no part of a word sounds rude by itself', () => {
+  expect(Object.keys(clips).filter((key) => /^(beat|smooth)\//.test(key) && RUDE.test(key.slice(key.indexOf('/') + 1)))).toEqual([])
+})

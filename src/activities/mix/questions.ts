@@ -1,7 +1,8 @@
-import type { Pattern, Word } from '../../content/types'
+import type { Pattern, SoundAlike, SoundAlikes, Word } from '../../content/types'
 import { askPairs } from '../questions/pairs'
 import type { Shuffle } from '../shuffle'
 import type { PatternQuestion } from '../questions/QuestionRun'
+import type { Question } from '../questions/types'
 
 /**
  * Two questions about each pattern: a word to find and a word to spell. The next question is always about another pattern.
@@ -16,12 +17,17 @@ export function mixQuestions(patterns: readonly Pattern[], shuffle: Shuffle): Pa
     return one
   }
 
+  const askGap = ({ pairs, hint }: SoundAlikes): Question => {
+    const pair = fresh(shuffle(pairs), (each) => each.map(({ word }) => word))
+    return { kind: 'gap', pair: shuffle(pair) as [SoundAlike, SoundAlike], asked: shuffle(pair)[0]!, hint }
+  }
+
   // Once around for each kind. With an odd number of patterns the turns fall the other way the second time, so each gets one of both.
   return [...patterns, ...patterns].map((pattern, i) => ({
     pattern,
     question:
       i % 2 === 0
-        ? { kind: 'pair', ...fresh(askPairs(pattern, shuffle), ({ shown }) => shown) }
+        ? pattern.soundAlikes ? askGap(pattern.soundAlikes) : { kind: 'pair', ...fresh(askPairs(pattern, shuffle), ({ shown }) => shown) }
         : { kind: 'spelling', spelling: fresh(shuffle(pattern.spelling), ({ word }) => [word]) },
   }))
 }

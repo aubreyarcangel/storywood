@@ -522,6 +522,10 @@
   max-width: 17em;
 }
 
+.word-tray:has(> :nth-child(8)) {
+  max-width: 21em;
+}
+
 .word-tray .tile {
   min-width: 2.6em;
   height: max(1.9em, 3rem);

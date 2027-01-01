@@ -1,0 +1,727 @@
+{
+  "id": "ear_er",
+  "approval": "approved",
+  "order": 93,
+  "grade": "2",
+  "label": "pearl",
+  "spokenName": "e, a, r, as in pearl.",
+  "clearing": "vowels-with-r",
+  "example": "pearl",
+  "signPicture": "pearl",
+  "graphemes": [
+    "ear"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "You know e, a, r together from hear and near.",
+      "When another letter comes after, e, a, r can say er: learn, pearl, early.",
+      "Try both, and see which one makes a word: heard, earth."
+    ],
+    "words": [
+      "learn",
+      "pearl",
+      "early"
+    ]
+  },
+  "ruleBreakers": [
+    "heart"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "learn",
+        "letters": "ear",
+        "put": "Drag e, a, r into the gap."
+      },
+      {
+        "word": "pearl",
+        "letters": "ear",
+        "put": "Drag e, a, r into the gap."
+      }
+    ],
+    "hint": "In some words, e, a, r says er.",
+    "why": {
+      "heard": "Its e, a, r says er.",
+      "hard": "It has a and r with no e. They say ar.",
+      "learn": "Its e, a, r says er.",
+      "lean": "It has e and a with no r. They say ee.",
+      "pearl": "Its e, a, r says er.",
+      "peel": "It has two e together, and they say ee.",
+      "search": "Its e, a, r says er.",
+      "such": "It has a u, and the u says uh."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In heart, e, a, r do not say er. They say ar. Tap it to hear it.",
+      "words": {
+        "heart": [
+          "ear"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "er"
+  ],
+  "words": [
+    "learn",
+    "learned",
+    "learning",
+    "earn",
+    "early",
+    "pearl",
+    "pearls",
+    "search",
+    "searched",
+    "searching",
+    "heard",
+    "earth",
+    "earthworm"
+  ],
+  "pairs": [
+    {
+      "word": "heard",
+      "other": "hard"
+    },
+    {
+      "word": "learn",
+      "other": "lean"
+    },
+    {
+      "word": "pearl",
+      "other": "peel"
+    },
+    {
+      "word": "search",
+      "other": "such"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "heard",
+        "others": [
+          "beard",
+          "hard"
+        ]
+      },
+      {
+        "word": "learn",
+        "others": [
+          "lean",
+          "lawn"
+        ]
+      },
+      {
+        "word": "pearl",
+        "others": [
+          "peel",
+          "pail"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "lean",
+      "steps": [
+        {
+          "word": "learn",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "earn",
+      "steps": [
+        {
+          "word": "learn",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "hear",
+      "steps": [
+        {
+          "word": "heard",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "pearl",
+      "steps": [
+        {
+          "word": "pearls",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "learn",
+      "steps": [
+        {
+          "word": "learned",
+          "decoy": "ay"
+        }
+      ]
+    },
+    {
+      "start": "search",
+      "steps": [
+        {
+          "word": "searching",
+          "decoy": "ay"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "learn",
+      "tiles": [
+        "a",
+        "n",
+        "e",
+        "b",
+        "l",
+        "r"
+      ]
+    },
+    {
+      "word": "earth",
+      "tiles": [
+        "n",
+        "h",
+        "a",
+        "e",
+        "r",
+        "t"
+      ]
+    },
+    {
+      "word": "early",
+      "tiles": [
+        "a",
+        "n",
+        "r",
+        "l",
+        "y",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ear_er-1",
+      "approval": "approved",
+      "text": "The pearl is in the shell.",
+      "pattern": "ear_er",
+      "patternWords": [
+        "pearl"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ff",
+        "ear_er"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pearl-in-shell"
+      },
+      "wrong": [
+        {
+          "from": "pearl",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "bell-in-shell"
+          }
+        },
+        {
+          "from": "shell",
+          "to": "cup",
+          "picture": {
+            "kind": "drawn",
+            "id": "pearl-in-cup"
+          }
+        },
+        {
+          "from": "in",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "pearl-under-shell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear_er-2",
+      "approval": "approved",
+      "text": "The earthworm is under the leaf.",
+      "pattern": "ear_er",
+      "patternWords": [
+        "earthworm"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "ea",
+        "er",
+        "joined",
+        "rabbit",
+        "wa",
+        "ear_er"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "earthworm-under-leaf"
+      },
+      "wrong": [
+        {
+          "from": "earthworm",
+          "to": "ladybug",
+          "picture": {
+            "kind": "drawn",
+            "id": "ladybug-under-leaf"
+          }
+        },
+        {
+          "from": "under",
+          "to": "on",
+          "picture": {
+            "kind": "drawn",
+            "id": "earthworm-on-leaf"
+          }
+        },
+        {
+          "from": "leaf",
+          "to": "log",
+          "picture": {
+            "kind": "drawn",
+            "id": "earthworm-under-log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear_er-3",
+      "approval": "approved",
+      "text": "The seeds are in the earth.",
+      "pattern": "ear_er",
+      "patternWords": [
+        "earth"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "s_end",
+        "ee",
+        "ear_er"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "seeds-in-earth"
+      },
+      "wrong": [
+        {
+          "from": "seeds",
+          "to": "shells",
+          "picture": {
+            "kind": "drawn",
+            "id": "shells-in-earth"
+          }
+        },
+        {
+          "from": "earth",
+          "to": "bag",
+          "picture": {
+            "kind": "drawn",
+            "id": "seeds-in-bag"
+          }
+        },
+        {
+          "from": "earth",
+          "to": "cup",
+          "picture": {
+            "kind": "drawn",
+            "id": "seeds-in-cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear_er-4",
+      "approval": "approved",
+      "text": "The mouse searched for the pearl.",
+      "pattern": "ear_er",
+      "patternWords": [
+        "searched",
+        "pearl"
+      ],
+      "needs": [
+        "ou",
+        "ch",
+        "ed_end",
+        "or",
+        "ear_er"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-searched-for-pearl"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-searched-for-pearl"
+          }
+        },
+        {
+          "from": "pearl",
+          "to": "map",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-searched-for-map"
+          }
+        },
+        {
+          "from": "pearl",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-searched-for-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear_er-5",
+      "approval": "approved",
+      "text": "The crab has three pearls.",
+      "pattern": "ear_er",
+      "patternWords": [
+        "pearls"
+      ],
+      "needs": [
+        "short-a",
+        "th",
+        "start-blends",
+        "s_end",
+        "ee",
+        "ear_er"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "crab-has-three-pearls"
+      },
+      "wrong": [
+        {
+          "from": "crab",
+          "to": "snail",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-has-three-pearls"
+          }
+        },
+        {
+          "from": "three",
+          "to": "six",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-has-six-pearls"
+          }
+        },
+        {
+          "from": "pearls",
+          "to": "keys",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-has-three-keys"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear_er-6",
+      "approval": "approved",
+      "text": "The earthworm has a small hat.",
+      "pattern": "ear_er",
+      "patternWords": [
+        "earthworm"
+      ],
+      "needs": [
+        "short-a",
+        "th",
+        "start-blends",
+        "ff",
+        "all",
+        "joined",
+        "wa",
+        "ear_er"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "earthworm-has-small-hat"
+      },
+      "wrong": [
+        {
+          "from": "earthworm",
+          "to": "snail",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-has-small-hat"
+          }
+        },
+        {
+          "from": "small",
+          "to": "big",
+          "picture": {
+            "kind": "drawn",
+            "id": "earthworm-has-big-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "scarf",
+          "picture": {
+            "kind": "drawn",
+            "id": "earthworm-has-small-scarf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear_er-7",
+      "approval": "approved",
+      "text": "The cat heard the bell.",
+      "pattern": "ear_er",
+      "patternWords": [
+        "heard"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "ear_er"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-heard-bell"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-heard-bell"
+          }
+        },
+        {
+          "from": "heard",
+          "to": "painted",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-painted-bell"
+          }
+        },
+        {
+          "from": "bell",
+          "to": "drum",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-heard-drum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear_er-8",
+      "approval": "approved",
+      "text": "The frogs learn at school.",
+      "pattern": "ear_er",
+      "patternWords": [
+        "learn"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "oo",
+        "ch_k",
+        "ear_er"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frogs-learn-at-school"
+      },
+      "wrong": [
+        {
+          "from": "frogs",
+          "to": "ducks",
+          "picture": {
+            "kind": "drawn",
+            "id": "ducks-learn-at-school"
+          }
+        },
+        {
+          "from": "learn",
+          "to": "play",
+          "picture": {
+            "kind": "drawn",
+            "id": "frogs-play-at-school"
+          }
+        },
+        {
+          "from": "school",
+          "to": "camp",
+          "picture": {
+            "kind": "drawn",
+            "id": "frogs-learn-at-camp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear_er-9",
+      "approval": "approved",
+      "text": "The seal can search in the sand.",
+      "pattern": "ear_er",
+      "patternWords": [
+        "search"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "end-blends",
+        "ea",
+        "ear_er"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "seal-can-search-in-sand"
+      },
+      "wrong": [
+        {
+          "from": "seal",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-can-search-in-sand"
+          }
+        },
+        {
+          "from": "search",
+          "to": "sleep",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-can-sleep-in-sand"
+          }
+        },
+        {
+          "from": "sand",
+          "to": "grass",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-can-search-in-grass"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear_er-10",
+      "approval": "approved",
+      "text": "The pearls are on the string.",
+      "pattern": "ear_er",
+      "patternWords": [
+        "pearls"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "s_end",
+        "start3",
+        "ear_er"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pearls-on-string"
+      },
+      "wrong": [
+        {
+          "from": "pearls",
+          "to": "bells",
+          "picture": {
+            "kind": "drawn",
+            "id": "bells-on-string"
+          }
+        },
+        {
+          "from": "string",
+          "to": "plate",
+          "picture": {
+            "kind": "drawn",
+            "id": "pearls-on-plate"
+          }
+        },
+        {
+          "from": "pearls",
+          "to": "keys",
+          "picture": {
+            "kind": "drawn",
+            "id": "keys-on-string"
+          }
+        }
+      ]
+    }
+  ]
+}

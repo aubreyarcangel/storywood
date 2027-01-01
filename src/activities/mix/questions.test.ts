@@ -10,11 +10,13 @@ test('six questions, one to find and one to spell from each pattern, never the s
   for (const [i] of patterns.entries()) {
     const three = Array.from({ length: PATTERNS_IN_A_MIX }, (_, n) => patterns[(i + n) % patterns.length]!)
     const asked = mixQuestions(three, same)
-    expect(asked.map(({ question }) => question.kind)).toEqual(['pair', 'spelling', 'pair', 'spelling', 'pair', 'spelling'])
-    for (const pattern of three) expect(asked.filter((one) => one.pattern === pattern).map(({ question }) => question.kind).sort()).toEqual(['pair', 'spelling'])
+    // Only words that sound the same have a sentence with a gap, in place of two words to choose from.
+    for (const { pattern, question } of asked) if (question.kind === 'pair' || question.kind === 'gap') expect(question.kind, pattern.id).toBe(pattern.soundAlikes ? 'gap' : 'pair')
+    expect(asked.map(({ question }) => question.kind.replace('gap', 'pair'))).toEqual(['pair', 'spelling', 'pair', 'spelling', 'pair', 'spelling'])
+    for (const pattern of three) expect(asked.filter((one) => one.pattern === pattern).map(({ question }) => question.kind.replace('gap', 'pair')).sort()).toEqual(['pair', 'spelling'])
     asked.slice(1).forEach((one, n) => expect(one.pattern).not.toBe(asked[n]!.pattern))
 
-    const words = asked.flatMap(({ question }) => (question.kind === 'pair' ? question.shown : question.kind === 'spelling' ? [question.spelling.word] : [])).map(({ text }) => text)
+    const words = asked.flatMap(({ question }) => (question.kind === 'pair' ? question.shown : question.kind === 'gap' ? question.pair.map(({ word }) => word) : question.kind === 'spelling' ? [question.spelling.word] : [])).map(({ text }) => text)
     expect(new Set(words).size, words.join(' ')).toBe(words.length)
   }
 })

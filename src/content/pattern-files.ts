@@ -92,6 +92,18 @@ import twoVowels from '../../content/patterns/vowels2.json'
 import elAl from '../../content/patterns/el_al.json'
 import ture from '../../content/patterns/ture.json'
 import sionSure from '../../content/patterns/sion.json'
+import age from '../../content/patterns/age.json'
+import uInBush from '../../content/patterns/u_uu.json'
+import magicE from '../../content/patterns/e_e.json'
+import earInEarth from '../../content/patterns/ear_er.json'
+import fToV from '../../content/patterns/f_to_v.json'
+import ainAtEnd from '../../content/patterns/ain.json'
+import ciTi from '../../content/patterns/ci_ti.json'
+import iInPizza from '../../content/patterns/i_ee.json'
+import yInGym from '../../content/patterns/y_i.json'
+import guRh from '../../content/patterns/gu_rh.json'
+import chInChef from '../../content/patterns/ch_sh.json'
+import soundsTheSame from '../../content/patterns/same.json'
 import yToI from '../../content/patterns/y_to_i.json'
 
 export const patternFiles = [
@@ -103,5 +115,6 @@ export const patternFiles = [
   lAndE, doubling, droppingE, erEst, yToI, erAtEnd,
   erWho, airAre, earEer, waWor, knGn, wr,
   quietBT, phGh, chInSchool, eigh, aughOugh, unDis, re, fulLess, ly, ness, notShort, littleMark,
-  whose, eaInBread, oInMonkey, veAtEnd, ourInFour, ostInMost, threeBeats, twoVowels, elAl, tion, ture, sionSure,
+  whose, eaInBread, oInMonkey, veAtEnd, ourInFour, ostInMost, threeBeats, twoVowels, elAl, tion, ture, sionSure, age,
+  uInBush, magicE, earInEarth, fToV, ainAtEnd, ciTi, iInPizza, yInGym, guRh, chInChef, soundsTheSame,
 ].sort((a, b) => a.order - b.order)

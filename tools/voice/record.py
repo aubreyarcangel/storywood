@@ -12,7 +12,7 @@ import onnxruntime
 from kokoro_onnx import Kokoro
 from misaki import en, espeak
 
-from smooth import AHEAD, LEAD, PAUSE, SETTINGS, TimedKokoro, sound_out
+from smooth import AHEAD, LEAD, PAUSE, SETTINGS, STEP, TimedKokoro, sound_out
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
@@ -51,11 +51,13 @@ TAKEN = {
     'h': ('jˈɛs. hˈʌɡ.', 1235, 1312, 220),
     # The end of *apple*. Alone, "ul" comes out as "oh".
     'ul': ('ˈæpᵊl.', 930, 1180, 0),
+    # The z, z of *pizza*, for a line: the end of *cats*.
+    'ts': ('kˈæts.', 1010, 1240, 0),
     # Two or three sounds said fast, for the lines of the blend lessons only.
     'fr': ('fɹˈɑɡ.', 562, 795, 0), 'st': ('nˈɛst.', 915, 1180, 0), 'str': ('stɹˈɪŋ.', 575, 862, 0),
 }
 # A whole beat that has one name, so it is said as a word. Cut from the end of *action*, `shun` was heard as "gin".
-SAID_WHOLE = {'shun': 'ʃˈʌn.', 'cher': 'ʧˈɜɹ.', 'zhun': 'ʒˈən.', 'zher': 'ʒˈɜɹ.'}
+SAID_WHOLE = {'shun': 'ʃˈʌn.', 'cher': 'ʧˈɜɹ.', 'zhun': 'ʒˈən.', 'zher': 'ʒˈɜɹ.', 'ij': 'ˈɪʤ.'}
 # Written several times, the sound is held by the voice itself. The owner chose these by ear, because r, l and z made longer the way
 # above sounded like a robot. After "Yes.": what is said, how many times the sound is written, and the speed.
 HELD_BY_VOICE = {'r': ('ɹɹɹɹˈʌn.', 4, 0.8), 'l': ('lllˈif.', 3, 0.6), 'z': ('zzzˈɪp.', 3, 0.6)}
@@ -79,7 +81,7 @@ OPENED = {
 WRITTEN = {
     'a': 'æ', 'e': 'ɛ', 'i': 'ɪ', 'o': 'ɑ', 'u': 'ʌ', 'uh': 'ʌ', 'ay': 'A', 'ee': 'i', 'igh': 'I', 'oh': 'O', 'you': 'ju', 'oo': 'u', 'uu': 'ʊ',
     'ow': 'W', 'oy': 'Y', 'aw': 'ɔ', 'ar': 'ɑɹ', 'or': 'ɔɹ', 'er': 'ɜɹ',
-    'air': 'ɛɹ', 'eer': 'ɪɹ', 'ul': 'ˈᵊl', 'shun': 'ʃˈʌn', 'cher': 'ʧˈɜɹ', 'zhun': 'ʒˈʌn', 'zher': 'ʒˈɜɹ',
+    'air': 'ɛɹ', 'eer': 'ɪɹ', 'ul': 'ˈᵊl', 'shun': 'ʃˈʌn', 'cher': 'ʧˈɜɹ', 'zhun': 'ʒˈʌn', 'zher': 'ʒˈɜɹ', 'ij': 'ˈɪʤ',
     'g': 'ɡ', 'j': 'ʤ', 'ng': 'ŋ', 'r': 'ɹ', 'y': 'j', 'sh': 'ʃ', 'ch': 'ʧ', 'th': 'θ', 'dh': 'ð', 'zh': 'ʒ',
 }
 
@@ -229,6 +231,45 @@ def mp3(audio):
     return bytes(encoder.encode((audio.clip(-1, 1) * 32767).astype('<i2').tobytes()) + encoder.flush())
 
 
+class WithVowelOf:
+    """Says *gym* with the vowel of *hib*. Before an m, this voice's short i drifts to a short e, and the owner heard *gyms* as "gems".
+    So the phrase is said twice, the second time with `other` in place of `word`, and the vowel of the second goes into the first."""
+
+    def __init__(self, timed, other, word='ʤˈɪm'):
+        self.timed, self.word, self.other = timed, word, other
+
+    def voice_starts(self, audio, near):
+        at, end = near - RATE // 25, near + RATE // 10
+        while at < end and not (pitched(audio[at:at + RATE // 50]) and np.sqrt((audio[at:at + RATE // 50] ** 2).mean()) > 0.05):
+            at += STEP
+        return at + 2 * STEP
+
+    def say(self, phonemes, speed):
+        """As `TimedKokoro.say` does."""
+        if phonemes.count(self.word) != 1:
+            raise ValueError(f'{phonemes} has to have {self.word} once')
+        audio, places = self.timed.say(phonemes, speed)
+        donor, donor_places = self.timed.say(phonemes.replace(self.word, self.other), speed)
+        first = phonemes.index(self.word)
+        vowel, after = first + 2, first + 3
+        begin, end = self.voice_starts(audio, int(places[first + 1]) - AHEAD), int(places[after]) - AHEAD
+        # It stops a little early, before the lips close for the b.
+        from_, to = self.voice_starts(donor, int(donor_places[vowel]) - AHEAD), int(donor_places[after]) - AHEAD - RATE * 15 // 1000
+        if begin >= end or from_ >= to:
+            raise ValueError(f'no vowel found in {phonemes}')
+        borrowed = donor[from_ - STEP:to + STEP] * np.sqrt((audio[begin:end] ** 2).mean() / (donor[from_:to] ** 2).mean())
+        joined = self.join(self.join(audio[:begin + STEP], borrowed), audio[end - STEP:])
+        places = places.copy()
+        places[after:] += len(joined) - len(audio)
+        return joined, places
+
+    @staticmethod
+    def join(one, two):
+        lap = 2 * STEP
+        rise = np.linspace(0, 1, lap)
+        return np.concatenate([one[:-lap], one[-lap:] * (1 - rise) + two[:lap] * rise, two[lap:]])
+
+
 class Speaker:
     def __init__(self, models):
         models.mkdir(parents=True, exist_ok=True)
@@ -244,7 +285,9 @@ class Speaker:
 
     def smooth(self, text):
         """A word sounded out in one stretch, and when each of its sounds starts, in milliseconds."""
-        said, starts = sound_out(self.timed, text.split('-'), **self.pronounce['smooth'].get(text, {}))
+        take = dict(self.pronounce['smooth'].get(text, {}))
+        voice = WithVowelOf(self.timed, take.pop('vowel_of')) if 'vowel_of' in take else self.timed
+        said, starts = sound_out(voice, text.split('-'), **take)
         said = np.concatenate([tidy(said), np.zeros(int(PAUSE * RATE), dtype=np.float32)])
         return said, [round(start * 1000 / RATE) + MP3_LATE for start in starts]
 
@@ -313,6 +356,8 @@ class Speaker:
         if isinstance(take, str):
             # "after yes 0.8": at that speed. The longest silence can be inside a word, before the k of "hook".
             return self.after_yes(phonemes, float(take.removeprefix('after yes ')), after_first_pause)
+        if isinstance(take, dict) and 'vowel_of' in take:
+            return self.with_vowel_of(phonemes, **take)
         if isinstance(take, dict):
             return self.out_of_sentence(phonemes, **take)
         for speed in [take] if take else WORD_SPEEDS:
@@ -321,6 +366,10 @@ class Speaker:
                 return audio
         print('No clean start:', phonemes)
         return audio
+
+    def with_vowel_of(self, phonemes, vowel_of, speed):
+        audio, places = WithVowelOf(self.timed, vowel_of).say(LEAD + phonemes, speed)
+        return audio[int(places[len(LEAD)]) - AHEAD - 2 * STEP:].astype(np.float32)
 
     def out_of_sentence(self, phonemes, ends, speed, early=0):
         """A word cut from the end of the sentence `ends`, for one that sounds like a robot on its own, as *age* did. `early` is how many
@@ -332,7 +381,8 @@ class Speaker:
         return audio[max(0, int(places[len(whole) - len(phonemes)] - early * RATE)):].astype(np.float32)
 
     def line(self, phonemes):
-        """A line with a consonant in it, such as "The s says {z}.", is said in parts, with the recorded sound between."""
+        """A line with a consonant in it, such as "The s says {z}.", is said in parts, with the recorded sound between. A colon right after
+        a sound goes too: a part that started with one began with a hum, and "shh: chef" was heard as "a chef"."""
         parts = SOUND_IN_LINE.split(phonemes)
         gap = np.zeros(RATE // 12, dtype=np.float32)
         said = []
@@ -340,7 +390,7 @@ class Speaker:
             if i % 2:
                 said += [gap, self.record('sound', part, self.phonemes('sound', part)), gap]
             elif re.search(r'\w', part):
-                said.append(self.record('line', part, part.strip(' .,')))
+                said.append(self.record('line', part, part.strip(' .,:')))
         return np.concatenate(said)
 
     def record(self, kind, text, phonemes):

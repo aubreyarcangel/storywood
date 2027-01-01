@@ -6,7 +6,7 @@ import { firstAsking, moveOn } from './waiting'
 interface EachProps<T, Given> {
   items: readonly T[]
   onDone: () => void
-  children: (item: T, given: Given) => ReactNode
+  children: (item: T, given: Given, isFirst: boolean) => ReactNode
 }
 
 /** Shows things one at a time. */
@@ -14,7 +14,7 @@ export function EachInTurn<T>({ items, onDone, children }: EachProps<T, () => vo
   const [at, setAt] = useState(0)
   const item = items[at]
   if (item === undefined) return null
-  return <Fragment key={at}>{children(item, () => (at + 1 < items.length ? setAt(at + 1) : onDone()))}</Fragment>
+  return <Fragment key={at}>{children(item, () => (at + 1 < items.length ? setAt(at + 1) : onDone()), at === 0)}</Fragment>
 }
 
 export interface OnMiss<Q> {
@@ -46,7 +46,7 @@ export function EachQuestion<Q>({ items, onMiss, onDone, children }: EachProps<Q
 
   return (
     <Fragment key={asked}>
-      {children(question, { onAnswer, onDone: next })}
+      {children(question, { onAnswer, onDone: next }, asked === 0)}
     </Fragment>
   )
 }

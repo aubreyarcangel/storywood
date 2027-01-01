@@ -24,11 +24,13 @@ export const COLUMNS = 4
 /** For patterns whose words are nearly all long, such as words made of two. In four columns *snowball* and *lunchbox* look like one word. */
 const COLUMNS_FOR_LONG = 3
 /** The others whose words are nearly all long, such as *swimming*, *kindness* and *kangaroo*. */
-const LONG_WORDS: readonly PatternId[] = ['dbl', 'ness', 'beats', 'sion']
+const LONG_WORDS: readonly PatternId[] = ['dbl', 'ness', 'beats', 'sion', 'f_to_v', 'ch_sh', 'e_e', 'ear_er']
 /** Patterns that teach the *er* of *taller* and *happier*, which is spelled like the one of *teacher*, taught later. */
 const TEACH_ER: readonly PatternId[] = ['er_est', 'y_to_i']
 /** A word with more letters, such as *stagecoach*, crowds the words beside it. A sentence can still have it. */
 const MOST_LETTERS = 8
+/** Unless the pattern has too few shorter ones, and there are three columns: *bookshelves*. */
+const MOST_LETTERS_FOR_LONG = 11
 const MOST_ROWS = 4
 /** With fewer words than this that a child can read by now, the harder ones come too. */
 const FEWEST_WORDS = 7
@@ -39,9 +41,11 @@ export function sheetFor(pattern: Pattern): ReadingSheet {
   const taught = new Set(allPatterns.slice(0, allPatterns.findIndex(({ id }) => id === pattern.id) + 1).map(({ id }) => id))
   if (TEACH_ER.includes(pattern.id)) taught.add('er_who')
   const readable = (text: string) => patternsIn(text, pattern.id).every((id) => taught.has(id))
-  const all = pattern.words.map(({ text }) => text).filter((text) => text.length <= MOST_LETTERS)
-  const easy = all.filter(readable)
   const columns = pattern.spellings.joinsWords || LONG_WORDS.includes(pattern.id) ? COLUMNS_FOR_LONG : COLUMNS
+  const upTo = (letters: number) => pattern.words.map(({ text }) => text).filter((text) => text.length <= letters)
+  const short = upTo(MOST_LETTERS)
+  const all = columns === COLUMNS_FOR_LONG && short.length < FEWEST_WORDS ? upTo(MOST_LETTERS_FOR_LONG) : short
+  const easy = all.filter(readable)
   const some = evenlyFrom(easy.length < FEWEST_WORDS ? all : easy, columns)
   const words = inWrittenOrder(some, pattern.id) ?? scattered(some, columns)
   const rows = inRows(words, columns)

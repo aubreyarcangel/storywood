@@ -63,7 +63,7 @@ test('no word with the oo of book is sounded out with the oo of moon', () => {
 
 // "And they say zher" was heard as "and they seizure", and "at the end says cher" as "at the ancestor".
 test('a sound that is no word has a pause before it', () => {
-  const runsOn = Object.entries(pronounce.lines).filter(([, says]) => /\b(say|says|no) \[(ul|cher|zher|zhun|iv)\]/.test(says))
+  const runsOn = Object.entries(pronounce.lines).filter(([, says]) => /\b(say|says|no) \[(ul|cher|zher|zhun|iv|ij)\]/.test(says))
   expect(runsOn).toEqual([])
 })
 
@@ -71,4 +71,15 @@ test('a sound that is no word has a pause before it', () => {
 test('the letter s right after "is" is said with a long s', () => {
   const short = Object.entries(pronounce.lines).filter(([, says]) => /\bis,? \[s\]\(\/ˈɛs\/\)/i.test(says))
   expect(short).toEqual([])
+})
+
+// The short i of this voice drifts to a short e before an m, and the owner heard "gyms" as "gems".
+test('gym is said with the vowel borrowed from another word, where its own was too near to gem', () => {
+  const said = Object.keys(clips).filter((key) => /^(word\/|line\/(make|yes)-)gyms?$|^smooth\/j-i-m(-|$)|^word\/gymnasts?$/.test(key))
+  expect(said.length).toBeGreaterThan(0)
+  const takes = new Map<string, unknown>([
+    ...Object.entries(pronounce.takes).map(([text, take]) => [text.includes(' ') ? clipKey(sayLine(text)) : `word/${text}`, take] as const),
+    ...Object.entries(pronounce.smooth).map(([sounds, take]) => [`smooth/${sounds}`, take] as const),
+  ])
+  expect(said.filter((key) => !JSON.stringify(takes.get(key) ?? '').includes('vowel_of'))).toEqual([])
 })

@@ -3,7 +3,7 @@ import byBeats from '../../content/spelling-by-beats.json'
 import { patternFiles } from './pattern-files'
 import { SOUNDS, VOWEL_SOUNDS, type SoundId } from './sounds'
 import { beatsOf, halvesOf } from './split'
-import { CLEARINGS, GRADES, type Approval, type Pattern, type Picture, type Make, type Sentence, type SqueezedWord, type Squeezing, type Teaching, type TwoTries, type Word } from './types'
+import { CLEARINGS, GRADES, type Approval, type Pattern, type Picture, type Make, type Sentence, type SoundAlike, type SoundAlikes, type SqueezedWord, type Squeezing, type Teaching, type TwoTries, type Word } from './types'
 import { oddPlaces, spelled, spelledInSentence, trickyWord } from './spellings'
 import { SPLIT_KINDS } from './uses'
 
@@ -38,6 +38,8 @@ interface WrittenPattern {
   twoMoves?: { approval: string; first: string; stays?: string; takes?: boolean; whyEnding?: Record<string, string>; makes?: { from: string; word: string; put: string }[]; shown?: { from: string; word: string; put: string }; endings: string[]; words: Record<string, { from: string; between?: string; spare?: string; first?: string; endings?: string[] }> }
   /** `words` has each word with the two it is squeezed from, and `asks` what to drag out of each second word. */
   squeezing?: { approval: string; asks: Record<string, string>; hint: string; lesson: string[]; words: Record<string, string> }
+  /** Each pair is two words that sound the same, each with what the voice says of it and a sentence that only it fits. */
+  soundAlikes?: { begin: string; hint: string; pairs: { word: string; means: string; sentence: string }[][] }
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
   spelling: { word: string; tiles: string[] }[]
   sentences: { id: string; approval?: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
@@ -130,6 +132,28 @@ function squeezingOf({ approval: own, asks, hint, lesson, words }: NonNullable<W
   return { approval: approval(own), hint, lesson: inLesson, words: all }
 }
 
+function soundAlike({ word, means, sentence }: { word: string; means: string; sentence: string }): SoundAlike {
+  const [before, after, ...more] = sentence.split(new RegExp(`\\b${word}\\b`))
+  if (before === undefined || after === undefined || more.length > 0) throw new Error(`"${sentence}" needs "${word}" once`)
+  return { word: spelled(word), means, sentence, before, after }
+}
+
+/** Words that sound the same and are spelled differently, such as *flower* and *flour*. */
+export const soundsTheSame = (a: string, b: string): boolean =>
+  allPatterns.some(({ soundAlikes }) => soundAlikes?.pairs.some((pair) => pair.every(({ word }) => word.text === a || word.text === b)))
+
+function soundAlikesOf({ begin, hint, pairs }: NonNullable<WrittenPattern['soundAlikes']>): SoundAlikes {
+  return {
+    begin,
+    hint,
+    pairs: pairs.map((pair) => {
+      const [one, other, ...more] = pair.map(soundAlike)
+      if (!one || !other || more.length > 0) throw new Error(`${pair.map(({ word }) => word).join(', ')}: two words that sound the same make a pair`)
+      return [one, other]
+    }),
+  }
+}
+
 const approval = (value: string) => oneOf<Approval>(['draft', 'approved'], value)
 
 export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
@@ -174,11 +198,15 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
     },
   }),
   ...(pattern.squeezing && { squeezing: squeezingOf(pattern.squeezing) }),
+  ...(pattern.soundAlikes && { soundAlikes: soundAlikesOf(pattern.soundAlikes) }),
   chains: pattern.chains.map(({ start, steps }) => ({
     start: spelled(start),
     steps: steps.map(({ word, decoy }) => ({ word: spelled(word), decoy })),
   })),
-  spelling: pattern.spelling.map(({ word, tiles }) => ({ word: spelled(word), tiles })),
+  spelling: pattern.spelling.map(({ word, tiles }) => {
+    const sentence = pattern.soundAlikes?.pairs.flat().find((one) => one.word === word)?.sentence
+    return { word: spelled(word), tiles, ...(sentence && { sentence }) }
+  }),
   sentence: pattern.sentences[0]!.id,
 }))
 

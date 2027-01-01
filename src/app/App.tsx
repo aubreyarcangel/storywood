@@ -4,6 +4,7 @@ import { LetterCheck } from '../activities/letter-check/LetterCheck'
 import { LetterActivity } from '../activities/letters/LetterActivity'
 import { MixActivity } from '../activities/mix/MixActivity'
 import { PatternActivity } from '../activities/pattern/PatternActivity'
+import { asMet } from '../activities/questions/asMet'
 import { SentenceActivity } from '../activities/sentence/SentenceActivity'
 import { StartingCheck } from '../activities/starting-check/StartingCheck'
 import { Stories } from '../activities/story/Stories'
@@ -124,7 +125,7 @@ export function App() {
         return (
           <CheckActivity
             key={pattern.id}
-            pattern={pattern}
+            pattern={asMet(pattern, record)}
             round={checkRound(record, pattern.id)}
             report={saving.record}
             onLeave={backToClearing}
@@ -137,7 +138,7 @@ export function App() {
     }
   }
   if (route.place === 'mix' && toMix && mixLines) {
-    return <MixActivity key={child?.id} patterns={toMix.flatMap((id) => findPattern(id) ?? [])} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
+    return <MixActivity key={child?.id} patterns={toMix.flatMap((id) => findPattern(id) ?? []).map((one) => asMet(one, record))} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
   }
   const letters = route.place === 'letters' ? findLetterLesson(route.id) : undefined
   if (letters) {

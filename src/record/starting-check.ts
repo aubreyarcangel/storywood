@@ -52,7 +52,7 @@ export type StartingCheckStep = Finds &
  * after. Every answer makes some places likelier, and the next question is about the pattern in the middle of those left.
  */
 export function nextInStartingCheck(catalog: Catalog, answers: readonly StartingCheckAnswer[]): StartingCheckStep {
-  const ids = catalog.patterns.map(({ id }) => id)
+  const ids = catalog.patterns.filter(({ soundAlikes }) => !soundAlikes).map(({ id }) => id)
   const heard = answers.filter(({ answer }) => answer !== 'unheard')
 
   // Counted again after each answer, so that none is ever taken back.

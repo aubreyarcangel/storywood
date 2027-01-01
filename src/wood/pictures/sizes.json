@@ -443,6 +443,54 @@
     "width": 180,
     "height": 237
   },
+  "chipmunk-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "bush-baby-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "emu-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "oyster-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "wolf-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "yak-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "polar-bear-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "okapi-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "lynx-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "guinea-pig-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "chamois-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "catbird-egg": {
+    "width": 180,
+    "height": 237
+  },
   "seahorse-egg": {
     "width": 180,
     "height": 237
@@ -1450,6 +1498,150 @@
   "bowerbird-grown": {
     "width": 600,
     "height": 595
+  },
+  "chipmunk-hatching": {
+    "width": 338,
+    "height": 405
+  },
+  "chipmunk-baby": {
+    "width": 397,
+    "height": 460
+  },
+  "chipmunk-grown": {
+    "width": 521,
+    "height": 620
+  },
+  "bush-baby-hatching": {
+    "width": 338,
+    "height": 384
+  },
+  "bush-baby-baby": {
+    "width": 430,
+    "height": 437
+  },
+  "bush-baby-grown": {
+    "width": 579,
+    "height": 620
+  },
+  "emu-hatching": {
+    "width": 338,
+    "height": 334
+  },
+  "emu-baby": {
+    "width": 430,
+    "height": 459
+  },
+  "emu-grown": {
+    "width": 579,
+    "height": 620
+  },
+  "oyster-hatching": {
+    "width": 338,
+    "height": 385
+  },
+  "oyster-baby": {
+    "width": 428,
+    "height": 420
+  },
+  "oyster-grown": {
+    "width": 526,
+    "height": 619
+  },
+  "wolf-hatching": {
+    "width": 338,
+    "height": 389
+  },
+  "wolf-baby": {
+    "width": 349,
+    "height": 460
+  },
+  "wolf-grown": {
+    "width": 497,
+    "height": 620
+  },
+  "yak-hatching": {
+    "width": 338,
+    "height": 407
+  },
+  "yak-baby": {
+    "width": 419,
+    "height": 459
+  },
+  "yak-grown": {
+    "width": 486,
+    "height": 619
+  },
+  "polar-bear-hatching": {
+    "width": 338,
+    "height": 363
+  },
+  "polar-bear-baby": {
+    "width": 408,
+    "height": 458
+  },
+  "polar-bear-grown": {
+    "width": 509,
+    "height": 619
+  },
+  "okapi-hatching": {
+    "width": 338,
+    "height": 389
+  },
+  "okapi-baby": {
+    "width": 395,
+    "height": 460
+  },
+  "okapi-grown": {
+    "width": 538,
+    "height": 620
+  },
+  "lynx-hatching": {
+    "width": 338,
+    "height": 380
+  },
+  "lynx-baby": {
+    "width": 362,
+    "height": 460
+  },
+  "lynx-grown": {
+    "width": 454,
+    "height": 620
+  },
+  "guinea-pig-hatching": {
+    "width": 338,
+    "height": 398
+  },
+  "guinea-pig-baby": {
+    "width": 429,
+    "height": 352
+  },
+  "guinea-pig-grown": {
+    "width": 600,
+    "height": 431
+  },
+  "chamois-hatching": {
+    "width": 338,
+    "height": 407
+  },
+  "chamois-baby": {
+    "width": 345,
+    "height": 460
+  },
+  "chamois-grown": {
+    "width": 473,
+    "height": 620
+  },
+  "catbird-hatching": {
+    "width": 338,
+    "height": 339
+  },
+  "catbird-baby": {
+    "width": 430,
+    "height": 402
+  },
+  "catbird-grown": {
+    "width": 600,
+    "height": 551
   },
   "beetle-hatching": {
     "width": 336,

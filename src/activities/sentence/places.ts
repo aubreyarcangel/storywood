@@ -59,6 +59,7 @@ export const waysIn: Readonly<Record<string, Way>> = {
   // Its windows are small, so they lean out over the sill, and the back of it is off the card.
   bus: { ...rim(0.355, 0.52, 0.12, 0, 28), until: 0.66 },
   cabin: door(0.31, 0.44, 0.69, 0.91),
+  cottage: door(0.335, 0.58, 0.67, 0.985),
   car: { ...window(0.25, 0.14, 0.76, 0.52), piece: 'red-car' },
   cart: { ...rim(0.65, 0.36, 0.3, 0, 50), piece: 'wagon' },
   cave: door(0.27, 0.31, 0.73, 0.87),
@@ -153,6 +154,7 @@ export const waysOn: Readonly<Record<string, Way>> = {
   grass: stand(0.5, 0.96, 66),
   hat: stand(0.48, 0.07, 58),
   hill: stand(0.5, 0.2, 62),
+  cottage: stand(0.45, 0.1, 50),
   house: stand(0.5, 0.05, 55),
   hut: stand(0.5, 0.04, 58),
   ladder: stand(0.5, 0.05, 62),

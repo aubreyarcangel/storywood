@@ -126,6 +126,9 @@ For lessons 55 to 78, which the owner approved that day too: *beetle*, *otter*, 
 For lessons 79 to 90: *hermit crab*, *pheasant*, *honey possum*, *dove*, yellow *warbler*, *roller* (a small bright blue bird), *crocodile*, *lion* (no crown), *caracal*, *flamingo*, *axolotl*, *bowerbird*. The owner
 approved which animals these are, and how all twelve look, on 2026-12-31.
 
+For lessons 91 to 102, whose animals and drawings the owner approved on 2026-12-31: *bush baby*, *emu*, *oyster* with a pearl, *wolf*,
+*chipmunk*, *yak*, *polar bear*, *okapi*, *lynx*, *guinea pig*, *chamois* (a mountain animal a bit like a goat) and *gray catbird*.
+
 ## Pictures
 
 **The letter garden** has a creature of its own in each nest, and its name starts with one of the nest's two sounds, by itself: *seahorse* for *s t*. A name that
