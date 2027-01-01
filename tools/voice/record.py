@@ -51,6 +51,8 @@ TAKEN = {
     'h': ('jˈɛs. hˈʌɡ.', 1235, 1312, 220),
     # The end of *apple*. Alone, "ul" comes out as "oh".
     'ul': ('ˈæpᵊl.', 930, 1180, 0),
+    # The z, z of *pizza*, for a line: the end of *cats*.
+    'ts': ('kˈæts.', 1010, 1240, 0),
     # Two or three sounds said fast, for the lines of the blend lessons only.
     'fr': ('fɹˈɑɡ.', 562, 795, 0), 'st': ('nˈɛst.', 915, 1180, 0), 'str': ('stɹˈɪŋ.', 575, 862, 0),
 }
