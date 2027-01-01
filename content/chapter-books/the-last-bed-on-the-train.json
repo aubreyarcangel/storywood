@@ -7,6 +7,20 @@
   "chapters": [
     {
       "title": "Bed One",
+      "pictures": [
+        {
+          "picture": "1a",
+          "line": "Badger drove the train. She gave Hedgehog a cap, a lamp and a list."
+        },
+        {
+          "picture": "1b",
+          "line": "At the first stop, Horse got on with a big bag and a big yawn."
+        },
+        {
+          "picture": "1c",
+          "line": "So Hedgehog tucked the bag in. \"Good night, bag,\" he said."
+        }
+      ],
       "paragraphs": [
         "The moon was up, and the sleeper train was set to go. A sleeper train has beds, so its riders can sleep along the way. It was the first night for Hedgehog, the new conductor. A conductor takes the tickets and helps the riders.",
         "Badger drove the train. She gave Hedgehog a cap, a lamp and a list. Then he went to see the beds. There were six! He fluffed up each pillow two times.",
@@ -48,6 +62,20 @@
     },
     {
       "title": "Beds Two and Three",
+      "pictures": [
+        {
+          "picture": "2a",
+          "line": "Then Otter sat up. His sister sat up too."
+        },
+        {
+          "picture": "2b",
+          "line": "But the beds were too far apart, and the paws could not meet."
+        },
+        {
+          "picture": "2c",
+          "line": "The otters got back in, and the two paws met."
+        }
+      ],
       "paragraphs": [
         "At the next stop, Otter and his sister got on. They came up the steps paw in paw. Hedgehog took their tickets. Bed Two was on the left side of the train. Bed Three was on the right side.",
         "Otter got into Bed Two. His sister got into Bed Three. Hedgehog was just about to tiptoe away. Then Otter sat up. His sister sat up too. They lay down. They sat up. Up, down, up, down!",
@@ -89,6 +117,20 @@
     },
     {
       "title": "Bed Four",
+      "pictures": [
+        {
+          "picture": "3a",
+          "line": "The moon was high when Bat got on. She had a stack of books and a big smile."
+        },
+        {
+          "picture": "3b",
+          "line": "There was Bat! She was hanging by her feet, upside down, with a book of jokes."
+        },
+        {
+          "picture": "3c",
+          "line": "But what about Bed Four? Bat set her books on it, and Hedgehog tucked them in."
+        }
+      ],
       "paragraphs": [
         "The moon was high when Bat got on. She had a stack of books and a big smile. \"Good morning!\" she said. Good morning? Hedgehog looked up at the moon. Then he led her to Bed Four.",
         "Hedgehog went to get Bat a cup of mint tea. When he came back, she was not in bed. The blanket was still flat. The pillow was still fluffed. Where was Bat?",
@@ -131,6 +173,20 @@
     },
     {
       "title": "Bed Five",
+      "pictures": [
+        {
+          "picture": "4a",
+          "line": "Hedgehog took the tickets, and Bat counted them."
+        },
+        {
+          "picture": "4b",
+          "line": "They set the eight little beds side by side. Each one had a cotton ball for a pillow."
+        },
+        {
+          "picture": "4c",
+          "line": "There were the mice, all eight of them, asleep in a heap!"
+        }
+      ],
       "paragraphs": [
         "Now just two beds were left. One was the small, round bed. The other was Bed Five. The list said it was for mice. But it did not say how many!",
         "At the next stop, a mouse got on. Then one more mouse got on. Then one more! Hedgehog took the tickets, and Bat counted them. One, two, three, four, five, six, seven, eight!",
@@ -173,6 +229,20 @@
     },
     {
       "title": "The Last Bed",
+      "pictures": [
+        {
+          "picture": "5a",
+          "line": "The blanket on the last bed had a patch on it, in the shape of a blue cap."
+        },
+        {
+          "picture": "5b",
+          "line": "They all tucked Hedgehog in, and Bat turned down the lamp."
+        },
+        {
+          "picture": "5c",
+          "line": "The sun came up, and the water turned gold. \"Good night, Hedgehog!\" called Badger."
+        }
+      ],
       "paragraphs": [
         "The sky was getting light. All the riders were on the train. But no one had slept in the last bed.",
         "Who was it for? It was too small for Horse. It was too round for the otters. The bed for Bat was full of books. And the mice had nine beds by now!",
