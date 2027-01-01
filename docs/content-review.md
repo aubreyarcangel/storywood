@@ -51,7 +51,8 @@ not check. `npm run check` catches part of this and proves none of it.
    - the clue is in the words, because the pictures come later, and no page states the answer
    - the cause runs the right way: painted feet made the spots, and spots do not explain painted feet
    - every wrong answer is wrong to someone who read the words, and no two wrong ones share a shape that the right one lacks
-   - only one of the three lines is a clue, and `because` joins that clue to the answer in the answer's own words
+   - the clue is not the answer said again (*unrolled his rug on the hill* for *The rug was on a hill*), or there is nothing to work out
+   - only one of the three lines is a clue: try to defend each wrong line as one. And `because` joins that clue to the answer in the answer's own words
    - nothing gives the clue away before the child looks for it, not even the help after a miss
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.
 8. **Fair across the whole set**, not only line by line. Count who leads, makes, fixes, explores and is brave, and who only helps, dresses up, waits or is
