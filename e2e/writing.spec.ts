@@ -27,11 +27,13 @@ const look = async (page: Page, name: string) => {
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${name.replaceAll(' ', '-')}-${test.info().project.name}.png` })
 }
 /** Everything a child needs for the step is on the screen without scrolling. */
-const fits = (page: Page, name: string) =>
-  expect.poll(() => page.evaluate(() => Math.max(0, ...[...document.querySelectorAll('.tile, .write-line, .next-button, .picture, .back-a-choice')].flatMap((one) => {
+const fits = async (page: Page, name: string) => {
+  await expect(page.locator('.picture, .write-line').first(), name).toBeVisible()
+  await expect.poll(() => page.evaluate(() => Math.max(0, ...[...document.querySelectorAll('.tile, .write-line, .next-button, .picture, .back-a-choice')].flatMap((one) => {
     const { left, right, top, bottom } = one.getBoundingClientRect()
     return [-left, right - innerWidth, -top, bottom - innerHeight]
   }))), name).toBeLessThanOrEqual(0)
+}
 
 const slots = (page: Page) => page.locator('.slot')
 async function spell(page: Page, word: string) {

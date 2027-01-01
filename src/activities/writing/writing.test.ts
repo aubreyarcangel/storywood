@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { patterns } from '../../content'
 import { writable } from '../../content/writing'
@@ -70,4 +71,11 @@ it('offers what the book does not have yet first', () => {
 it('makes books of four, and passes over a page it cannot show', () => {
   const books = booksOf([page('a'), page('b', 'yak'), page('c'), page('d', 'fox', 'under'), page('listed nowhere', 'fish', 'on', 'bed'), page('on, not in', 'fox', 'on', 'van'), page('e'), page('f'), page('g')])
   expect(books.map((book) => book.map(({ id }) => id))).toEqual([['a', 'c', 'e', 'f'], ['g']])
+})
+
+it('styles nothing outside its own screens, because every screen has every style', () => {
+  const css = readFileSync(new URL('./writing.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  const selectors = [...css.matchAll(/([^{}]+)\{/g)].map(([, text]) => text!.split(';').at(-1)!.trim()).filter((text) => !text.startsWith('@')).flatMap((text) => text.split(',').map((one) => one.trim()))
+  expect(selectors.length).toBeGreaterThan(30)
+  expect(selectors.filter((one) => !/^\.writing(?![\w-])/.test(one))).toEqual([])
 })
