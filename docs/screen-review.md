@@ -29,3 +29,5 @@ checked, what you found and what you could not check. What a child reads, sees o
     stay on, until letters made that rule wrong and nobody went back to it.
 14. **The tests play the build you changed.** A run that was cut off leaves its server behind, and the next run plays the old build. Run `ps aux | grep "vite preview"` first,
     and stop one that is yours.
+15. **Everything that is one of a kind is compared with the others.** Put two chapters, lessons or stories side by side, one with an odd and one with an even number of pages: titles and buttons stand in the same place.
+    When a new kind of thing joins the record's stories, sentences or patterns, run `RUNS=1 DAYS=60 npm run pretend-children` too, because no test plays it.

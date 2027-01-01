@@ -40,7 +40,7 @@ interface WrittenSentence {
 
 const isPattern = (file: string) => file.startsWith('patterns/')
 /** What the live site can go without: the optional files, letter lessons, and the names of clearings, which `stops` looks at by themselves. */
-const canBeLeftOut = (file: string) => isPattern(file) || isForLetters(file) || file === 'new-clearing-names.json' || OPTIONAL.some((one) => file.startsWith(one)) || (file.startsWith('stories/') && file !== 'stories/lines.json')
+const canBeLeftOut = (file: string) => isPattern(file) || isForLetters(file) || file === 'new-clearing-names.json' || OPTIONAL.some((one) => file.startsWith(one)) || ((file.startsWith('stories/') || file.startsWith('chapter-books/')) && !file.endsWith('/lines.json'))
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
   const waiting = files.filter(({ file, approval, waitsFor }) => approval === 'approved' && waitsFor && canBeLeftOut(file)).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)

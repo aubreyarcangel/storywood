@@ -117,6 +117,11 @@ two and a `why`, whose answer the story never says. The clue is kept beside it: 
 `sources`, and the words there that the page rests on. `stories.test.ts` fails on a page without one. Only people read these. Write one from what the sources say, keep it to animals, and
 leave out hunting, eating other animals, danger and people.
 
+**A book in chapters** is a file in `chapter-books/`, and `chapter-books/lines.json` holds what its screens say besides what a story does. Each chapter has its paragraphs, two questions with
+pictures or numbers and a last one answered in words, and three pictures, each with a line copied word for word from the chapter. A chapter names its own patterns and tricky words, and the book
+all of its patterns: `chapter-books.test.ts` says which are missing. A question's pictures come first from files that start with the book's id, so that its bag is the one in its pictures.
+The live site shows a book only whole. A book may have more spoken lines than a story, because it is for children who read well, and item 6 of `docs/content-review.md` reads it as one story.
+
 **Every story and sentence fits `docs/what-storywood-is.md`**: its words, questions, wrong answers and pictures. A plot can still pull a child along,
 with a happy puzzle, a surprise or a joke.
 

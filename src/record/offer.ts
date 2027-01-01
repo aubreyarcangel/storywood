@@ -306,15 +306,33 @@ const restingIn = (record: ReadingRecord, { patterns }: Pick<Catalog, 'patterns'
 
 /**
  * The stories a child can read by themselves and has not read yet, easiest first, with those they have outgrown last. The pointer asks
- * for the first, unless it is outgrown. None uses a pattern that is resting.
+ * for the first, unless it is outgrown. None uses a pattern that is resting. Of a book in chapters it holds only the first chapter not
+ * read yet, and that comes before any story once the book is begun, so that a child goes on with it.
  */
 export function storiesToRead(record: ReadingRecord, catalog: Pick<Catalog, 'patterns' | 'stories'>, today: Day): StoryId[] {
   const resting = restingIn(record, catalog, today)
+  const chaptersOf = (book: string) => catalog.stories.filter((s) => s.book === book)
+  const isNextChapter = ({ id, book }: StoryEntry) => book === undefined || nextChapter(record, chaptersOf(book), (chapter) => readinessOf(record, chapter).ready)?.id === id
+  const isBegun = ({ book }: StoryEntry) => book !== undefined && isBookBegun(record, chaptersOf(book))
   return catalog.stories
-    .filter((s) => !own(record.stories, s.id) && readinessOf(record, s).ready && !s.patterns.some((id) => resting.includes(id)))
-    .sort((a, b) => Number(isOutgrown(record, a, today)) - Number(isOutgrown(record, b, today)))
+    .filter((s) => !own(record.stories, s.id) && isNextChapter(s) && readinessOf(record, s).ready && !s.patterns.some((id) => resting.includes(id)))
+    .sort((a, b) => Number(isBegun(b)) - Number(isBegun(a)) || Number(isOutgrown(record, a, today)) - Number(isOutgrown(record, b, today)))
     .map(({ id }) => id)
 }
+
+/**
+ * The chapter to go on with: one left partway, or else the first that is not read. A look into a chapter that is still too hard does not
+ * keep a child from an easier one. Undefined once the book is read.
+ */
+export function nextChapter<Chapter extends { id: StoryId }>(record: ReadingRecord, chapters: readonly Chapter[], isReady: (chapter: Chapter) => boolean): Chapter | undefined {
+  const unread = chapters.filter(({ id }) => !own(record.stories, id))
+  const inOrder = [...unread.filter(({ id }) => own(record.bookmarks, id) !== undefined), ...unread.slice(0, 1)]
+  return inOrder.find(isReady) ?? inOrder[0]
+}
+
+/** Whether the child has read any of the book, be it part of a chapter. */
+export const isBookBegun = (record: ReadingRecord, chapters: readonly { id: StoryId }[]): boolean =>
+  chapters.some(({ id }) => own(record.stories, id) !== undefined || own(record.bookmarks, id) !== undefined)
 
 /** Whether the child is past the lessons a story was made for. While the later lesson rests, an easier story is what they need. */
 function isOutgrown(record: ReadingRecord, { outgrownWith }: StoryEntry, today: Day): boolean {

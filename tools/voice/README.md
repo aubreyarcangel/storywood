@@ -61,7 +61,7 @@ The first run downloads the model (about 340 MB).
   deletes what is not on the list. `record.py list.tsv --check`: a recording that is not made the way the tables say now.
   `npm run e2e`: a word or line that a play-through reaches and that has no recording, on the list or not.
 - **What may wait.** While a pattern, sentence or story is a draft, waits for its pictures, or comes after a pattern that is not
-  ready, what only it says may have no recording yet. `npm run check` fails as soon as the live
+  ready, what only it says may have no recording yet. So may what only a book in chapters says, until the live site shows one. `npm run check` fails as soon as the live
   site would show it. Letter sounds, the lines on screens and a word that nothing uses yet cannot wait.
 - **Checking.** Use three listeners, and keep a new take only when more of them hear it right than heard the old one. Whisper
   (`small.en`) finds words that came out as another word, but writes the likelier spelling, "met" for "Matt". Two models that write

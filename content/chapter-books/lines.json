@@ -1,0 +1,9 @@
+{
+  "approval": "approved",
+  "chapters": "{count} chapters",
+  "nextChapter": "Next: chapter {chapter}",
+  "chapter": "Chapter {chapter}",
+  "picturesLater": "Pictures come when you have read a chapter.",
+  "youRead": "You read chapter {chapter}!",
+  "readNext": "Read chapter {chapter}"
+}

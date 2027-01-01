@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { Story } from '../../content/story'
-import { arrange } from './arrange'
+import { arrange, offerBooks } from './arrange'
 
 const stories = ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => ({ id }) as Story)
 const ids = (books: readonly Story[]) => books.map(({ id }) => id).join('')
@@ -29,4 +29,15 @@ test('a child whose only ready books rest still has three to start with', () => 
 test('once every ready book is read, the shelf comes first', () => {
   expect(placed('ab', '', 'ab')).toEqual({ first: undefined, choices: '', onShelf: 'ab', more: 'cdef' })
   expect(placed('abcdef', '', 'ab')).toEqual({ first: undefined, choices: '', onShelf: 'abcdef', more: '' })
+})
+
+test('a ready book in chapters takes the last of the first places, and one begun comes first', () => {
+  const offer = (...toRead: string[]) => offerBooks(toRead, (id) => (id.startsWith('long') ? 'long' : undefined)).join(' ')
+  expect(offer('a', 'b', 'c', 'd', 'long-1')).toBe('a b long c d')
+  expect(offer('a', 'b', 'long-1')).toBe('a b long')
+  expect(offer('a', 'long-1')).toBe('a long')
+  expect(offer('long-1')).toBe('long')
+  // The reading record puts the next chapter of a begun book before everything else.
+  expect(offer('long-2', 'a', 'b', 'c')).toBe('long a b c')
+  expect(offer('a', 'b', 'c', 'd')).toBe('a b c d')
 })

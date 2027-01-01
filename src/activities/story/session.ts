@@ -34,6 +34,8 @@ export interface StorySession {
   missedWhy?: boolean
   /** For the questions with pictures only. */
   answers: Pick[]
+  /** For a chapter: true when the child had read it before. */
+  again?: boolean
   /** How the reading went, from whoever listened. Do not assume that is always a person. */
   mark: ReadingMark | null
 }
@@ -48,6 +50,8 @@ export interface Pick {
 export type StoryEvent =
   | { type: 'begin'; readingTo: 'someone' | 'nobody' }
   | { type: 'turn'; by: 1 | -1 }
+  /** For a chapter, where a screen can hold two pages. Past the last one, the reading is done. */
+  | { type: 'read-from'; page: number }
   | { type: 'sound-out'; word: string }
   | { type: 'word-taught' }
   | { type: 'heard' }
@@ -60,14 +64,15 @@ const MISSES_BEFORE_ANSWER = 2
 
 /** One question on the screen. */
 export interface Asked {
-  kind: 'pictures' | 'why' | 'clue'
+  /** One in words ends a chapter, and is asked as one with pictures is. */
+  kind: 'pictures' | 'words' | 'why' | 'clue'
   ask: string
   answer: string
   wrong: readonly string[]
 }
 
 /** Every question of a story, in the order asked. */
-export const questionsOf = ({ questions, why }: Story): Asked[] => [
+export const questionsOf = ({ questions, why, chapter }: Story): Asked[] => [
   ...questions.map((question) => ({ kind: 'pictures' as const, ...question })),
   ...(why
     ? [
@@ -75,7 +80,11 @@ export const questionsOf = ({ questions, why }: Story): Asked[] => [
         { kind: 'clue' as const, ask: lines.howDoYouKnow, answer: why.clue.line, wrong: why.clue.wrong },
       ]
     : []),
+  ...(chapter ? [{ kind: 'words' as const, ...chapter.inWords }] : []),
 ]
+
+/** How many pages there are to turn with the pictures. A chapter has fewer pictures than pages to read. */
+export const picturePages = ({ pages, chapter }: Story): number => chapter?.pictures.length ?? pages.length
 
 export function newSession(story: Story, taught: readonly string[], random: () => number = Math.random): StorySession {
   return {
@@ -112,6 +121,11 @@ export function advance(story: Story, session: StorySession, event: StoryEvent):
 
     case 'turn':
       return turn(story, session, event.by)
+
+    case 'read-from': {
+      if (session.stage !== 'reading' || event.page < 0) return session
+      return event.page < story.pages.length ? { ...session, page: event.page } : { ...session, stage: 'questions', question: 0 }
+    }
 
     case 'sound-out':
       if (session.stage !== 'reading' || session.helped.includes(event.word)) return session
@@ -155,13 +169,13 @@ export function resumed(story: Story, saved: unknown): StorySession | null {
 }
 
 /** Changes whenever the story's words, tricky words or questions do, so a child never meets a new tricky word untaught. e2e/bookmarks.ts writes one too. */
-const shapeOf = (story: Story): string => JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions, ...(story.why ? [story.why] : [])])
+const shapeOf = (story: Story): string => JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions, ...(story.why ? [story.why] : []), ...(story.chapter ? [story.chapter.inWords] : [])])
 
 function turn(story: Story, session: StorySession, by: 1 | -1): StorySession {
   if (session.stage !== 'reading' && session.stage !== 'pictures') return session
   const page = session.page + by
   if (page < 0) return session
-  if (page < story.pages.length) return { ...session, page }
+  if (page < (session.stage === 'reading' ? story.pages.length : picturePages(story))) return { ...session, page }
   return session.stage === 'reading' ? { ...session, stage: 'questions', question: 0 } : { ...session, stage: 'done' }
 }
 
@@ -174,7 +188,7 @@ function pick(story: Story, session: StorySession, choice: string): StorySession
   if (right) return { ...session, answers, settled: true }
   const misses = [...session.misses, choice]
   const settled = misses.length >= MISSES_BEFORE_ANSWER
-  if (kind === 'pictures') return { ...session, answers, misses, settled }
+  if (kind === 'pictures' || kind === 'words') return { ...session, answers, misses, settled }
   // The page with the clue opens by itself, because the child has to find something there.
   return { ...session, misses, settled, missedWhy: true, lookingBack: !settled }
 }

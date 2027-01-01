@@ -38,6 +38,8 @@ export interface StoryEntry {
   /** The lesson after which this story is easy for the child. From then on, other ready stories come first, and the pointer does not ask for it. */
   outgrownWith?: PatternId
   trickyWords: readonly string[]
+  /** For a chapter, the book it is in. The chapters of a book stand one after another in the catalog, in order. */
+  book?: string
 }
 
 export interface Catalog {
