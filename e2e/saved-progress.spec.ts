@@ -37,7 +37,7 @@ function busyRecord() {
 const PLACES = [
   '', 'children', 'grown-ups', 'treehouse', 'starting-check', 'letter-check', 'letter-garden', 'letters/s-t', 'sentences', 'sentences/sh', 'clearing/short-vowels',
   'pattern/short-a', 'pattern/short-vowels', 'pattern/sh', 'pattern/a_e', 'check/short-a', 'check/ck', 'mix', 'words', 'words/sh', 'sheets', 'sheets/sh', 'story/the-cake', 'story/the-note',
-  'my-book', 'write', 'page/a-page', 'page-to-print/a-page',
+  'read-to-me/the-frog-song', 'my-book', 'write', 'page/a-page', 'page-to-print/a-page',
 ]
 
 async function saveFor(page: Page, record: unknown) {

@@ -47,6 +47,8 @@ Everything a child reads or hears about words and sentences. `node content/check
   `kind-words.mjs`: *cute chick*, or a fish in a shop. The check does not look at the order words are spelled in, or at words one under the other on a narrow screen.
 - `read-to-someone.json`: the button at the end of a lesson that shows three of its words, large, to read to someone, and which words those are. Only the lessons
   in it have the button. While it is a draft, the live site has none.
+- `read-to-me.json`: the words and the page a child reads to a grown-up with no help from the voice, and what its screens say (`docs/reading-record.md`). Its `spellings` are words that
+  are nowhere else in this folder, and the check stops when one of them is used somewhere else. While it is a draft, the live site has none.
 - `helping.json`: how a grown-up can help, on the page for grown-ups. While it is a draft, the live site leaves it out.
 - `homepage.json`: the homepage, for a grown-up who was sent the link (`docs/homepage.md`). While it is a draft, the live site opens at the question of who is reading.
 - `reading-sheets.json`: the words a printed reading sheet adds to a pattern's own, the screens that open it, and `notBeside`, the words

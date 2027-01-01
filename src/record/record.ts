@@ -19,6 +19,8 @@ export const MOST_LILIES = 7
 const MISREADINGS_FOR_PRACTICE = 2
 /** Questions missed after a story bring no more patterns back while this many wait for practice, whatever brought them. A late story uses dozens. */
 const MOST_WAITING_FOR_A_STORY = 2
+/** The same for words that a grown-up heard were hard. What does not fit still shows on the page for grown-ups. */
+const MOST_WAITING_FOR_READ_TO_ME = 2
 
 /** After this many misses in a row, each on its own day, something easier comes first and a grown-up is told. */
 export const MISSES_FOR_A_REST = 3
@@ -134,6 +136,17 @@ export interface ReadingRecord {
   checksInARow?: ChecksInARow
   /** Only for a child whose grown-up was asked whether they read words yet, or who has done something with letters. */
   letters?: LettersRecord
+  /** The words a grown-up heard the child read with no help, by check. */
+  readToMe?: Record<string, HeardRecord>
+}
+
+/** What a grown-up heard the last time the child read one of the *Read to me* checks to them. */
+export interface HeardRecord {
+  on: Day
+  /** How much was read to the end before they stopped. */
+  heard: 'nothing' | 'words' | 'all'
+  /** The words that were hard, as the grown-up marked them. */
+  hard: readonly string[]
 }
 
 /** What a child has learned of letters and their sounds, before the first pattern. */
@@ -233,6 +246,16 @@ export type RecordEvent =
     }
   /** Someone listened and said how it went. Send it after `story finished`, on the same day, and only if they did. */
   | { type: 'reading marked'; story: StoryId; mark: ReadingMark; helped?: readonly PatternId[] }
+  /** A grown-up listened to a *Read to me* check and marked what was hard. `patterns` has the lesson behind each of those words that has one. */
+  | {
+      type: 'read to me'
+      check: string
+      heard: HeardRecord['heard']
+      hard: readonly string[]
+      patterns: readonly PatternId[]
+      /** The patterns whose nests show, as for a story. */
+      showing?: readonly PatternId[]
+    }
   /** A grown-up said whether the child is still learning letters, at the start or later. Nothing learned is lost either way. */
   | { type: 'letters chosen'; learning: boolean }
   /** The letters a child found by sound in the letter check. Send it each time it finds more, so that closing the app loses nothing. */
@@ -345,9 +368,9 @@ export function endOfGap({ steps, gapFrom }: Pick<PatternRecord, 'steps' | 'gapF
   return addDays(gapFrom, CHECK_GAPS[Math.min(steps, CHECK_GAPS.length - 1)]!)
 }
 
-/** Like a pattern's check, it must also be on a later day than the last practice and the last try. */
+/** Like a pattern's check, it must also be on a later day than the last practice and the last try. One that a grown-up heard was hard does not wait for its gap. */
 export const isTrickyWordDue = (word: TrickyWordRecord, today: Day): boolean =>
-  endOfGap(word) <= today && isLeftAlone(word, today)
+  (word.wantsPractice || endOfGap(word) <= today) && isLeftAlone(word, today)
 
 /** Whether it has hatched: its first lesson is finished, or a check on it has been passed. */
 export const hasHatched = ({ finishedOn, steps }: PatternRecord): boolean => finishedOn !== undefined || steps > 0
@@ -409,6 +432,9 @@ export function addToRecord(record: ReadingRecord, event: RecordEvent, catalog: 
 
 function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, today: Day): ReadingRecord {
   switch (event.type) {
+    case 'read to me':
+      return withHeard(record, event, catalog, today)
+
     case 'pattern taught':
       return withPattern(record, event.pattern, {
         ...(own(record.patterns, event.pattern) ?? newlyMet('lesson', today)),
@@ -719,10 +745,7 @@ function withMissedStory(record: ReadingRecord, story: StoryEntry, { answers, sh
   const misses = answers.filter((answer) => answer === 'missed').length
   // What the child has not been taught yet explains the misses better than anything they have.
   if (misses === 0 || story.patterns.some((id) => !own(record.patterns, id))) return record
-  const canBeOffered = catalog.patterns.flatMap(({ id }) => {
-    const pattern = own(record.patterns, id)
-    return pattern && !isResting(pattern, today) && (!showing || showing.includes(id)) ? [{ id, ...pattern }] : []
-  })
+  const canBeOffered = offerable(record, catalog, showing, today)
   const waiting = canBeOffered.filter(({ wantsPractice }) => wantsPractice).length
   const leastSure = canBeOffered
     .filter(({ id, wantsPractice }) => !wantsPractice && story.patterns.includes(id))
@@ -736,6 +759,35 @@ function withMissedStory(record: ReadingRecord, story: StoryEntry, { answers, sh
   const { broughtBack = [], ...read } = after.stories[story.id]!
   const all = [...broughtBack, ...added]
   return all.length === 0 ? after : { ...after, stories: { ...after.stories, [story.id]: { ...read, broughtBack: all } } }
+}
+
+/** The patterns that could come back for practice now, in teaching order. The pointer cannot lead to one that rests, or that a grade button hides. */
+const offerable = (record: ReadingRecord, catalog: Catalog, showing: readonly PatternId[] | undefined, today: Day): (PatternRecord & { id: PatternId })[] =>
+  catalog.patterns.flatMap(({ id }) => {
+    const pattern = own(record.patterns, id)
+    return pattern && !isResting(pattern, today) && (!showing || showing.includes(id)) ? [{ id, ...pattern }] : []
+  })
+
+/**
+ * A grown-up heard these words go wrong, so one is enough to bring its lesson back. Those behind the most hard words come first, and of those the one
+ * taught first, because later ones build on it. A hard tricky word is shown again as a missed one is. Nothing read well earns anything, and nothing
+ * earned is taken away.
+ */
+function withHeard(record: ReadingRecord, { check, heard, hard, patterns, showing }: Extract<RecordEvent, { type: 'read to me' }>, catalog: Catalog, today: Day): ReadingRecord {
+  const canBeOffered = offerable(record, catalog, showing, today)
+  const waiting = canBeOffered.filter(({ wantsPractice }) => wantsPractice).length
+  const times = (id: PatternId) => patterns.filter((one) => one === id).length
+  const most = canBeOffered
+    .filter(({ id, wantsPractice }) => !wantsPractice && patterns.includes(id))
+    .sort((a, b) => times(b.id) - times(a.id))
+    .slice(0, Math.max(0, MOST_WAITING_FOR_READ_TO_ME - waiting))
+    .map(({ id }) => id)
+  const after = withMisreading(record, most, today, MISREADINGS_FOR_PRACTICE)
+  const withWords = hard.reduce((before, text) => {
+    const word = trickyWordRecord(before, text)
+    return word ? withTrickyWord(before, text, { ...word, wantsPractice: true, checkedOn: today }) : before
+  }, after)
+  return { ...withWords, readToMe: { ...record.readToMe, [check]: { on: today, heard, hard } } }
 }
 
 /** What the last reading of a story brought back and still waits, so that a mark after another reading can settle it. */

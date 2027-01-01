@@ -94,8 +94,12 @@ const ONLY_LOOKS_LIKE_UN: ReadonlySet<string> = new Set(['under', 'dish', 'dishe
  * that later lesson does not count where *er* already taught the letters.
  */
 export function patternsIn(text: string, home?: PatternId): PatternId[] {
-  if (!Object.hasOwn(plain, text)) return []
-  const found = spelled(text)
+  return Object.hasOwn(plain, text) ? patternsOf(spelled(text), home) : []
+}
+
+/** The same for a word that is written out somewhere else than in `words.json`. */
+export function patternsOf(found: Word, home?: PatternId): PatternId[] {
+  const { text } = found
   const whole = wholeOf(patternFiles.find(({ id }) => id === home))
   const counts = (pattern: (typeof patternFiles)[number]) => !(pattern.id === 'un' && ONLY_LOOKS_LIKE_UN.has(text)) && (whole ? pattern.id !== whole : !wholeOf(pattern))
   const all = patternFiles

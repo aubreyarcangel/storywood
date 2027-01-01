@@ -44,6 +44,7 @@ const PLACES = {
   words: '.word-book',
   children: '.screen',
   'grown-ups': '.grown-ups',
+  'read-to-me/the-frog-song': '.read-to-me',
   sheets: '.sheets',
   about: '.home-go',
 }

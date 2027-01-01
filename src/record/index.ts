@@ -24,6 +24,7 @@ export {
   viewPond,
   wordsMade,
   type Answer,
+  type HeardRecord,
   type LetterLessonEntry,
   type LettersRecord,
   type Misses,

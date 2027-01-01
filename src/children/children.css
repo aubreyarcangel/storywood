@@ -163,6 +163,22 @@ div.another-child {
   white-space: nowrap;
 }
 
+.listen {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin: 0.75rem 0 2rem;
+}
+
+.listen h4,
+.listen p {
+  margin: 0;
+}
+
+.listen h4 {
+  font-size: 1.25rem;
+}
+
 .grown-ups .helping {
   display: grid;
   gap: 1.25rem;

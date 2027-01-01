@@ -367,6 +367,37 @@ for (const [id, three] of Object.entries(load('read-to-someone.json').lessons)) 
   expect(new Set(three.map(rhyme)).size === three.length, `read-to-someone.json: two of the words for ${id} rhyme`);
 }
 
+// A word that a child reads to a grown-up is nowhere else in the app, or it says nothing about reading a new one.
+const readToMe = load('read-to-me.json');
+const everyText = readdirSync(new URL('.', import.meta.url), { recursive: true }).filter((name) => name.endsWith('.json') && name !== 'read-to-me.json')
+  .map((name) => ` ${readFileSync(new URL(name, import.meta.url), 'utf8').toLowerCase().replace(/"note": ".*"/g, '').replace(/[^a-z']+/g, ' ')} `);
+for (const { id, words: six, page, spellings, hard } of readToMe.checks) {
+  const where = `read-to-me.json, ${id}`;
+  const onPage = [...new Set(tokens(page.text))];
+  const all = [...six, ...onPage];
+  expect(six.length === 6 && new Set(all).size === all.length, `${where}: needs six words, and none of them on its page too`);
+  expect(badlyIn(six).length === 0, `${where}: ${badlyIn(six).join(', ')} read badly side by side`);
+  for (const word of six) expect(spellings[word], `${where}: ${word} has to be new, so it needs its spelling there`);
+  for (const [word, parts] of Object.entries(spellings)) {
+    expect(all.includes(word), `${where}: ${word} has a spelling and is not read`);
+    expect(spell(parts.split(' ')) === word, `${where}: the parts of ${word} spell ${spell(parts.split(' '))}`);
+    expect(!everyText.some((text) => text.includes(` ${word} `)), `${where}: ${word} is somewhere else in content/ now, so a child may have seen it. Choose another word here`);
+    problems.push(...notAmerican(word, parts));
+    // Sounding it out, a child says each beat by itself: the second one of a word for a caterpillar's bed is a slur.
+    for (const beat of parts.split(/ [/|] /).map((one) => spell(one.split(' ')))) {
+      const wrong = wrongWithTry(beat, () => false);
+      expect(!wrong, `${where}: ${word} has the beat ${beat} (${wrong})`);
+    }
+  }
+  for (const word of all) {
+    const parts = spellings[word] ?? words[word];
+    const lesson = patterns.find((p) => p.id === hard[word]);
+    expect(tricky.has(word) ? !hard[word] : lesson && parts, `${where}: ${word} needs its spelling and the lesson that comes back, or none if it is a tricky word`);
+    if (lesson && parts) expect(writtenUses(lesson, parts), `${where}: ${word} does not use ${lesson.id}`);
+  }
+  expect(Object.keys(hard).every((word) => all.includes(word)), `${where}: "hard" has a word that is not read`);
+}
+
 // Nothing a child sees or hears is negative or rude. Notes and sources are for whoever works on the content.
 const forUs = new Set(['note', 'source', 'approval']);
 // The homepage is for a grown-up, so it may say "your child" and "Privacy policy". Everything else on it is read like the rest.

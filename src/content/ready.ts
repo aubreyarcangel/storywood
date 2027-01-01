@@ -11,7 +11,7 @@ export const OPTIONAL = [
   'pieces.json', 'cheers.json', 'build-sentences.json', 'tricky-word-practice.json', 'lesson-lines.json', 'splitting-lines.json',
   'spelling-by-beats.json', 'mix-lines.json', 'reading-sheets.json', 'mixed-sheets.json', 'word-book-lines.json', 'word-meanings.json',
   'letter-lines.json', 'letter-start-lines.json', 'garden-lines.json', 'read-to-someone.json', 'helping.json', 'letter-aloud.json', 'homepage.json',
-  'writing.json', 'skip-lines.json',
+  'writing.json', 'read-to-me.json', 'skip-lines.json',
 ] as const
 /**
  * Everything for a child who does not read yet: the letter lessons, the lines they all say, the garden and the question for a grown-up. The live

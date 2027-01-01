@@ -30,6 +30,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Play two of the later checks where the arrow points, then go where it points next | On every other day the arrow leads to the treehouse once a story is ready, and moves on after it is read | Never |
 | Open the lesson on short vowels, go to its pond, and listen to the card for *there* | Say *there*, and light *e, r, e* as the voice talks about them | Never |
 | Open a lesson and tap everything twice, fast | Move on one step at a time, and never skip a question | Never |
+| On the page for grown-ups, tap Listen to them read under a child who has done the first 52 lessons, tap two words twice, fast, and go on to Done | Each of the two words keeps one dotted line, and no voice speaks. The page for grown-ups then names the two words, and the end does not | Never |
 | Finish the lesson on sh, tap Read to someone twice, fast, and then tap *shop* and *shell* | Show three words and stay there. Each word starts at once, with its letters lighting | Never |
 | In a private tab in Safari, open the link and tap *Find their first lesson* | Show the homepage first, then how to add the icon, with *Start in Safari anyway* under it | Never |
 | On the homepage, read *There is a fish in the tub*, tap *I read it!* twice, fast, and then tap the fish in the tub | Show four pictures and stay there, and then say that it matches | Never |

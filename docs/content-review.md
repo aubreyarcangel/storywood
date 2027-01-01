@@ -116,6 +116,7 @@ children in kindergarten to second grade. Read every line aloud in your head: a 
    Read the prompts for pictures as well.
 8. **The recordings.** Run `tools/voice/american.py`, then follow "Checking" in `tools/voice/README.md`. Read what it finds, and
    do not add a word to a list of exceptions only to make it pass.
+9. **What a grown-up is told to listen for** covers every way a word can go wrong: said for the child, read as another word, or read as no word at all, such as *bloom* as *blum*. Working it out slowly, or an accent, is not a miss.
 
 In the report, put clear mistakes first and matters of taste after them. Give a source for each. Say that an AI did the review and not a
 credentialed specialist, and what software could not settle.

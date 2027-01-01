@@ -1,0 +1,60 @@
+{
+  "approval": "draft",
+  "note": "\"Read to me\": a grown-up listens while a child reads six words and one short page with no help from the app, and taps each word that was hard. The page for grown-ups opens it. Nothing here is ever said by the voice. Each check has \"words\", and a \"page\". \"hard\" says which lesson comes back when a word was hard: the part of it most likely to be why, one lesson for each word, tricky words aside. \"spellings\" writes the words that are nowhere else in content/, as words.json does, so that they are new to every child. Never put one of them in words.json, a lesson, a sentence or a story: the check stops then, because the word has to be changed here. While this file is a draft, the live site has no such check.",
+  "screens": {
+    "title": "Read to me",
+    "about": "Hear them read six new words and one short page, with no help from Storywood. It takes a few minutes, and it is fine to skip.",
+    "open": "Listen to them read",
+    "before": [
+      "Let them read out loud. Storywood stays quiet.",
+      "If a word is hard, count to five in your head. Then say it, and let them read on.",
+      "Tap a word if you said it for them, or if what they read was not that word. If they worked it out or fixed it, leave it.",
+      "Stop any time. Hard words are fine, and so is their own way of saying a sound."
+    ],
+    "start": "Start",
+    "notNow": "Not now",
+    "words": "Read these words",
+    "tap": "Grown-up: tap a word that was hard.",
+    "next": "Next",
+    "done": "Done",
+    "stop": "Stop here",
+    "thanks": "Thank you for reading!",
+    "kept": "Grown-up: what you heard is on the page for grown-ups.",
+    "back": "Back to the page for grown-ups",
+    "heardOn": "You listened on {day}.",
+    "alone": "New words they read with no help",
+    "wholePage": "They read every word with no help.",
+    "hard": "Hard this time",
+    "lesson": "lesson",
+    "clue": "One hard word is only a clue. No lesson they have finished is taken away.",
+    "practice": "Back for practice now:"
+  },
+  "checks": [
+    {
+      "id": "the-frog-song",
+      "words": ["chipmunk", "bloom", "twist", "beam", "slurp", "crate"],
+      "page": {
+        "title": "The Frog Song",
+        "text": "At night, Toad was snug in his tent. Then a song woke him up. He crept out to look. Nine frogs stood by the brook. They sang well, but no one sang the low part. Toad had a deep voice, so he sang it. They sang and sang. Soon the sun came up."
+      },
+      "spellings": {
+        "bloom": "b l oo:oo m",
+        "twist": "t w i s t",
+        "crate": "c r a_e t",
+        "beam": "b ea m",
+        "slurp": "s l ur p",
+        "chipmunk": "ch i p / m u n:ng k",
+        "woke": "w o_e k",
+        "crept": "c r e p t",
+        "brook": "b r oo:uu k"
+      },
+      "hard": {
+        "bloom": "oo", "twist": "end-blends", "beam": "ea", "slurp": "er", "crate": "a_e", "chipmunk": "rabbit",
+        "at": "short-a", "night": "igh", "toad": "oa", "snug": "start-blends", "tent": "end-blends", "then": "th", "song": "ng", "woke": "o_e", "him": "short-vowels", "up": "short-vowels", "he": "open",
+        "crept": "end-blends", "out": "ou", "look": "oobook", "nine": "i_e", "frogs": "start-blends", "stood": "oobook", "by": "y_eye", "brook": "oobook",
+        "sang": "ng", "well": "ff", "but": "short-vowels", "low": "ow", "part": "ar", "had": "short-a", "deep": "ee", "voice": "oi", "so": "open", "it": "short-vowels",
+        "soon": "oo", "sun": "short-vowels", "came": "a_e"
+      }
+    }
+  ]
+}
