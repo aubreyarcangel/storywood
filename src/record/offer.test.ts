@@ -279,6 +279,19 @@ describe('a book in chapters', () => {
     expect(storiesToRead(record, hard, jan(2))).toEqual(['long-1', 'early'])
   })
 
+  it('is pointed at once a day, and then the next lesson is', () => {
+    const read = (on: string, ...ids: string[]) => ({ ...play([[2, found('short-a')]]), stories: Object.fromEntries(ids.map((id) => [id, { finishedOn: on, lastReadOn: on }])) })
+    const noSentences = { ...withBook, sentences: [] }
+    const next = (record: ReadingRecord) => suggest(record, noSentences, jan(2))
+    expect(next(read(jan(1), 'early', 'long-1'))).toMatchObject({ activity: 'story', story: 'long-2' })
+    expect(next(read(jan(2), 'early', 'long-1'))).toEqual({ activity: 'pattern', pattern: 'short-vowels', why: 'learn' })
+    // Nor another story, when one is still unread. A story that is not a chapter does not hold the book back.
+    expect(next(read(jan(2), 'long-1'))).toMatchObject({ activity: 'pattern', why: 'learn' })
+    expect(next(read(jan(2), 'early'))).toMatchObject({ activity: 'story', story: 'long-1' })
+    // The child can still choose the next one: the treehouse has it ready.
+    expect(storiesToRead(read(jan(2), 'early', 'long-1'), withBook, jan(2))).toEqual(['long-2'])
+  })
+
   it('goes back for a chapter that was skipped', () => {
     expect(toRead('long-2')).toEqual(['long-1', 'early'])
   })

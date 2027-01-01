@@ -225,7 +225,8 @@ The first of these that applies:
    missing the first patterns, with nothing remembered yet, gets none.
    While a pattern rests, something easier comes here.
 4. A sentence for the newest pattern, until three have been read right.
-5. A ready story not read yet.
+5. A ready story not read yet, but none on a day when a chapter of a book in chapters has been read. One chapter a day, so that the book does not hold back the next lesson (the owner,
+   2027-01-01): five in a row were about 1,300 words, and this rule was made for stories of up to 232. The child can still choose the next chapter. This is design judgement.
 6. The next new pattern, up to two a day.
 7. Any other ready sentence.
 8. The next new pattern, even after two.

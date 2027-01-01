@@ -340,7 +340,9 @@ function isOutgrown(record: ReadingRecord, { outgrownWith }: StoryEntry, today: 
   return !!later && !isResting(later, today)
 }
 
+/** After one chapter of a book the pointer goes on to other things for the day, so that a long book does not hold back the next lesson. */
 function storyToRead(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
+  if (catalog.stories.some(({ id, book }) => book !== undefined && own(record.stories, id)?.lastReadOn === today)) return undefined
   const stories = catalog.stories.filter((s) => !isOutgrown(record, s, today))
   const [story] = storiesToRead(record, { ...catalog, stories }, today)
   return story === undefined ? undefined : { activity: 'story', story, why: 'read' }
