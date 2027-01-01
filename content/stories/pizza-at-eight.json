@@ -2,7 +2,6 @@
   "id": "pizza-at-eight",
   "title": "Pizza at Eight",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "th", "start-blends", "end-blends", "ff", "nk", "all", "s_end", "open", "ee", "oa", "ow", "ed_end", "ar", "or", "ore", "er", "y_ee", "oo", "oobook", "al", "ew", "soft_c", "rabbit", "tiger", "le", "ear", "wa", "wr", "ph", "eigh", "our_or", "beats", "vowels2", "el_al", "ci_ti", "i_ee", "y_i", "gu_rh", "same"],
   "trickyWords": ["the", "a", "and", "I", "to", "was", "said", "of", "two", "they", "where", "would", "were", "do"],

@@ -2,7 +2,6 @@
   "id": "push-or-pull",
   "title": "Push or Pull?",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "wh", "all", "s_end", "open", "ee", "ea", "ow", "ing_end", "ed_end", "old", "or", "ore", "er", "y_ee", "joined", "oo", "oobook", "ew", "soft_c", "rabbit", "tiger", "le", "nt", "our_or", "beats", "u_uu", "e_e", "ear_er", "f_to_v", "age", "ain"],
   "trickyWords": ["the", "a", "and", "were", "of", "was", "to", "one", "two", "they", "from", "what", "said", "could"],
