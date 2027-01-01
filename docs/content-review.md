@@ -13,7 +13,7 @@ not check. `npm run check` catches part of this and proves none of it.
    No wrong tile sounds right: after an *s*, *b* sounds like *p*. A word that its own tiles can spell another
    way by ear, such as *purse*, is read and not spelled. No wrong picture also fits the sentence, and the thing it names is easy to see at the size a child sees it, not green soap on grass: a dog that hugs a cat behind a tree has found it, a cub singing with its arms wide looks like it is stretching, a moth is a bug too, two rolls of tape in an open box are a roll of tape, a mallet on a drum plays it, a cup full of shells is a collection of shells, a nap at the beach is a vacation, friends who sing beside a train wait for it, a flight is an adventure, shells dug up in the sand are treasure, juice stirred in a bowl is a mixture, a wagon on the grass stands in a pasture,
    a goat always has a beard, and children call one animal *it*. No wrong
-   answer also fits the story: whoever helped did it too, and a plum drawn beside a purple grape looks like it. The right answer does not stand out by its length, its capital letter or its shape,
+   answer also fits the story: whoever helped did it too, and a plum drawn beside a purple grape looks like it. Look at what is drawn on each thing as well: a cup with a flower on it was offered for what a snail can eat. The right answer does not stand out by its length, its capital letter or its shape,
    and it is offered at other times too, when it is wrong. No question asks a child to
    hear *pen* from *pin* or *ten* from *tin*, which many Americans say the same.
 3. **Taught by then.** Every spelling and tricky word comes earlier in `docs/pattern-order.md`, starting check choices included. No word is
