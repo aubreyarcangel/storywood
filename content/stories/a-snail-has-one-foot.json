@@ -1,7 +1,8 @@
 {
   "id": "a-snail-has-one-foot",
   "title": "A Snail Has One Foot",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "source": "New for Storywood. A true book: every page lists the sources its facts came from, with the words each one uses.",
   "trueLine": "All of this is true. Real land snails are like this!",
   "patterns": [
@@ -244,7 +245,7 @@
     },
     {
       "ask": "What is part of a snail?",
-      "answer": "shell",
+      "answer": "snail-shell",
       "wrong": [
         "coat",
         "hat",
