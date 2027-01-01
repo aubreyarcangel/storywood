@@ -48,6 +48,7 @@ not check. `npm run check` catches part of this and proves none of it.
    Lay all ten pages side by side: count the stack, the boxes or the photos on each, and check that a rug keeps its color.
    The page that explains a mix-up says both halves of it: what was said, and what was heard. A joke about two words that sound the same also works when the page is read aloud.
    Food is never in the shape of an animal, wrong answers included.
+   Nothing an adult could take for smuggling or drugs: no bag of white powder dropped, flown in or handed over in secret. Flour comes in a closed, labeled sack from a store, and stays away from noses.
    Counts add up, a character is never *it*, and the child has just read the words that answer each question.
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.
 8. **Fair across the whole set**, not only line by line. Count who leads, makes, fixes, explores and is brave, and who only helps, dresses up, waits or is
