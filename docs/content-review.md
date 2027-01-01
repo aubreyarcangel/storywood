@@ -34,6 +34,9 @@ not check. `npm run check` catches part of this and proves none of it.
    patch does not look like a diaper. Look inside holes too: a racket, under a raised arm, between fence boards. A held thing
    is in the paws, a brush or sponge touches what it paints or washes, a rope reaches both ends, a paw has no pointing finger, and footprints are that animal's own. Red and white stripes, or red beside green, look like Christmas: a red bell on a green box, a red and white
    popcorn tub, a long green sock with a red patch. Look for it even where the words ask for those colors, and then change the words too. A bread roll with a cross cut into it is a holiday bun. A short roll of paper lying down with its end hanging loose is toilet paper: stand it up.
+   A crescent moon never has a star close by its open side: that is a symbol of Islam, and is on flags. A far-off star seen from the side can look like a cross.
+   An arm reaching straight out ends in a clear paw, with toes and a thumb: two smooth, round-ended arms once looked rude in outline. On a sleeper, look for a second, open eye at the edge of the face.
+   Where two animals hold paws, count the paws: a scrap of cream felt once looked like a third. Animals the words call alike are the same color in every picture, and a thing that matters to the plot, such as a cap, can be told at once in each.
    Look at what they hold and at the picture's edges too: a hockey stick once ended in a stump with bits floating by it, and an edge cut off a dog's ear.
    Look at outlines alone, as if filled in with one color: tulips with three points looked like small crowns, as did gold leaves around the rim of a pot, a post on a hill with an arm and a hanging lantern looked like a gallows, and a seahorse's thick round snout looked rude, and so did a smooth pink feather standing in a cup and a pink earthworm that stood straight up. A pale belly patch on an animal lying on its back looks like a diaper. A tall pale strip between two round pale paws looks rude. So does anything long with two round things at one end, such as eyes at the wide end of a beak. A dark thing held out toward an animal can pass for a weapon at the size a child sees it: a video camera is a bright color. Do it for eggs too: two
    round cheeks with a dot each looked rude, a horn on a wide oval like a witch's hat, and two dark eyes over a nose like a skull. Marks over the eyes
@@ -44,6 +47,7 @@ not check. `npm run check` catches part of this and proves none of it.
    Then look at the finished scene, not only its parts: a sleeping cub's closed eyes were once hidden by the boat, and a gold leaf on the bed sat above the
    bird's head like a crown.
    Look at every face enlarged, too: no eyes a child could find creepy, such as stitched buttons, empty black circles, staring rings, or eyes with no face.
+   - **Every cut-out on a bright green, enlarged.** A hole in an eye, a scrap of the old background between two handles and a pale fringe all hide on cream. Two round things of one color side by side, each with a knob in the middle, look rude: overlap them, or show one.
 6. **The story holds together.** Each picture shows what its words claim, above all the last line, where the joke is: a straw hawk had no grin on
    the page that says it has one. What is there at the end is there on every earlier page that shows the same thing.
    Lay all ten pages side by side: count the stack, the boxes or the photos on each, and check that a rug keeps its color.

@@ -21,10 +21,26 @@ export interface Story {
   /** With picture answers. Three, or two in a story that also asks why. */
   questions: StoryQuestion[]
   why?: WhyQuestion
+  /** The book in chapters that this is one chapter of. */
+  book?: string
+  /** What only a chapter has (`chapter-books.ts`). */
+  chapter?: ChapterParts
+}
+
+export interface ChapterParts {
+  /** Counting from 1. */
+  number: number
+  /** How many chapters the book has. */
+  of: number
+  bookTitle: string
+  /** Asked last, with answers to read or hear. The child works it out from the whole chapter, so no page opens after a miss. */
+  inWords: StoryQuestion
+  /** Fewer than the pages, each with a line from the chapter. */
+  pictures: { name: string; line: string }[]
 }
 
 /** The stories a child can be given where these patterns are taught. A story that uses any other pattern is left out. */
-export const storiesFor = (stories: readonly Story[], taught: readonly { id: PatternId }[]): Story[] =>
+export const storiesFor = <T extends Pick<Story, 'patterns'>>(stories: readonly T[], taught: readonly { id: PatternId }[]): T[] =>
   stories.filter((story) => story.patterns.every((needed) => taught.some(({ id }) => id === needed)))
 
 /**

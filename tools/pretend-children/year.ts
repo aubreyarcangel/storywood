@@ -7,6 +7,8 @@ vi.stubGlobal('addEventListener', () => {})
 vi.stubGlobal('matchMedia', () => ({ matches: false }))
 const { catalog } = await import('../../src/app/saving')
 const { allStories } = await import('../../src/content/stories')
+const { allChapterBooks, chaptersOf } = await import('../../src/content/chapter-books')
+const toRead = [...allStories, ...allChapterBooks.flatMap(chaptersOf)]
 const { addToRecord, emptyRecord, isPatternHard, letterLessonToRepeat, mixFor, nextLetterLesson, suggest, viewPattern } = await import('../../src/record')
 
 interface Child {
@@ -103,7 +105,7 @@ function year(child: Child, seed: number) {
         else result.stories++
         const { patterns } = catalog.stories.find((one) => one.id === next.story)!
         const known = patterns.reduce((sum, pattern) => sum + knows(pattern, day), 0) / patterns.length
-        report({ type: 'story finished', story: next.story, answers: allStories.find(({ id }) => id === next.story)!.questions.map(() => right(known, GUESS.picture)) })
+        report({ type: 'story finished', story: next.story, answers: toRead.find(({ id }) => id === next.story)!.questions.map(() => right(known, GUESS.picture)) })
         result.firstStoryOn ||= day
         result.longestWithoutStory = Math.max(result.longestWithoutStory, day - lastStory)
         lastStory = day
@@ -127,7 +129,7 @@ const percent = (share: number) => `${Math.round(share * 100)}%`
 const dayOr = (day: number) => (day ? `day ${day}` : 'not in this time')
 
 test('a year of pretend children', () => {
-  console.log(`${catalog.patterns.length} lessons, ${catalog.sentences.length} sentences, ${catalog.stories.length} stories. ${DAYS} days of ${MINUTES_A_DAY} minutes, the middle of ${RUNS} runs.\n`)
+  console.log(`${catalog.patterns.length} lessons, ${catalog.sentences.length} sentences, ${catalog.stories.length} stories and chapters. ${DAYS} days of ${MINUTES_A_DAY} minutes, the middle of ${RUNS} runs.\n`)
   for (const child of children) {
     const runs = Array.from({ length: RUNS }, (_, i) => year(child, (i + 1) * 7919))
     const of = (pick: (run: (typeof runs)[number]) => number) => middle(runs.map(pick))

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyRecord, placeIn, type ReadingRecord, type RecordEvent } from './record'
-import { checkRound, isRereadingDue, mixFor, opensCheck, readinessOf, shelfOf, suggest, viewPattern, warmUpFor } from './offer'
+import { checkRound, isRereadingDue, mixFor, opensCheck, readinessOf, shelfOf, storiesToRead, suggest, viewPattern, warmUpFor } from './offer'
 import { answers, catalog, check, finished, found, jan, mixed, play, sentence, taught } from './test-catalog'
 
 const next = (record: ReadingRecord, day: number) => suggest(record, catalog, jan(day))
@@ -254,4 +254,32 @@ it('warms up with patterns that want practice, then those left alone the longest
   ])
   expect(warmUpFor(record, catalog, 'a_e')).toEqual(['sh', 'short-a'])
   expect(warmUpFor(emptyRecord(), catalog, 'short-a')).toEqual([])
+})
+
+describe('a book in chapters', () => {
+  const chapters = [1, 2, 3].map((n) => ({ id: `long-${n}`, book: 'long', patterns: ['short-a'], trickyWords: [] }))
+  const withBook = { ...catalog, stories: [{ id: 'early', patterns: ['short-a'], trickyWords: [] }, ...chapters] }
+  const toRead = (...finished: string[]) => storiesToRead({ ...play([[1, found('short-a')]]), stories: Object.fromEntries(finished.map((id) => [id, { finishedOn: jan(1), lastReadOn: jan(1) }])) }, withBook, jan(2))
+
+  it('offers one chapter at a time, after the stories until it is begun and then before them', () => {
+    expect(toRead()).toEqual(['early', 'long-1'])
+    expect(toRead('long-1')).toEqual(['long-2', 'early'])
+    expect(toRead('long-1', 'long-2', 'long-3')).toEqual(['early'])
+  })
+
+  it('counts a chapter left partway as begun, and goes on there', () => {
+    const left = (...ids: string[]) => ({ ...play([[1, found('short-a')]]), bookmarks: Object.fromEntries(ids.map((id) => [id, { page: 2 }])) })
+    expect(storiesToRead(left('long-1'), withBook, jan(2))).toEqual(['long-1', 'early'])
+    expect(storiesToRead(left('long-3'), withBook, jan(2))).toEqual(['long-3', 'early'])
+  })
+
+  it('keeps offering a chapter the child can read after a look into one that is too hard', () => {
+    const hard = { ...withBook, stories: withBook.stories.map((s) => (s.id === 'long-3' ? { ...s, patterns: ['sh'] } : s)) }
+    const record = { ...play([[1, found('short-a')]]), bookmarks: { 'long-3': { page: 0 } } }
+    expect(storiesToRead(record, hard, jan(2))).toEqual(['long-1', 'early'])
+  })
+
+  it('goes back for a chapter that was skipped', () => {
+    expect(toRead('long-2')).toEqual(['long-1', 'early'])
+  })
 })

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { patterns, sentences } from '../content'
 import { alikeTo } from '../content/alike'
+import { chapterBooks, chaptersOf } from '../content/chapter-books'
 import { letterCatalog } from '../content/letters'
 import { mixLines } from '../content/lines'
 import { patternsIn } from '../content/spellings'
@@ -24,7 +25,7 @@ export const catalog: Catalog = {
     },
     trickyWords: sentence.trickyWords.map((tricky) => tricky.word.text),
   })),
-  stories,
+  stories: [...stories, ...chapterBooks.flatMap(chaptersOf)],
   mixes: mixLines !== undefined,
   letters: letterCatalog,
 }

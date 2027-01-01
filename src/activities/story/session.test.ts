@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { allChapterBooks, chaptersOf } from '../../content/chapter-books'
 import { allStories } from '../../content/stories'
-import { advance, answersOf, newSession, resumed, type StoryEvent, type StorySession } from './session'
+import { advance, answersOf, newSession, questionsOf, resumed, type StoryEvent, type StorySession } from './session'
 
 const story = allStories.find((s) => s.id === 'the-cake')!
 
@@ -132,5 +133,43 @@ describe('picking a reading up again', () => {
     expect(resumed({ ...story, trickyWords: story.trickyWords.slice(1) }, saved)).toBeNull()
     expect(resumed({ ...story, pages: [story.pages[1]!, story.pages[0]!, ...story.pages.slice(2)] }, saved)).toBeNull()
     for (const junk of [undefined, null, 'x', {}]) expect(resumed(story, junk)).toBeNull()
+  })
+})
+
+describe('a chapter', () => {
+  const chapter = chaptersOf(allChapterBooks[0]!)[0]!
+  const on = (events: StoryEvent[], from: StorySession = newSession(chapter, chapter.trickyWords)) => events.reduce((session, event) => advance(chapter, session, event), from)
+  const begin: StoryEvent = { type: 'begin', readingTo: 'nobody' }
+  const readFrom = (page: number): StoryEvent => ({ type: 'read-from', page })
+  const answer = questionsOf(chapter).flatMap((question) => [heard, pick(question.answer), next])
+
+  it('can go two pages at a time, and its questions come after the last page', () => {
+    expect(on([begin, readFrom(3)])).toMatchObject({ stage: 'reading', page: 3 })
+    expect(on([begin, readFrom(3), readFrom(1)]).page).toBe(1)
+    expect(on([begin, readFrom(-1)]).page).toBe(0)
+    expect(on([begin, readFrom(chapter.pages.length)]).stage).toBe('questions')
+    expect(on([readFrom(2)]).stage).toBe('invitation')
+  })
+
+  it('asks two questions with pictures and one in words, then shows its own pictures', () => {
+    expect(questionsOf(chapter).map(({ kind }) => kind)).toEqual(['pictures', 'pictures', 'words'])
+    const looking = on([begin, readFrom(chapter.pages.length), ...answer])
+    expect(looking).toMatchObject({ stage: 'pictures', page: 0 })
+    expect(on(chapter.chapter.pictures.map(() => forward), looking).stage).toBe('done')
+  })
+
+  it('tells the reading record nothing about the question in words, and shows its answer after two misses', () => {
+    const asking = on([begin, readFrom(chapter.pages.length), ...answer.slice(0, 6), heard])
+    const { wrong } = questionsOf(chapter)[2]!
+    const missed = on([pick(wrong[0]!), pick(wrong[1]!)], asking)
+    expect(missed).toMatchObject({ settled: true, lookingBack: false })
+    expect(answersOf(missed)).toEqual(['right', 'right'])
+  })
+
+  it('starts again when its question in words has changed', () => {
+    const saved = on([begin, readFrom(2)])
+    expect(resumed(chapter, saved)).toEqual(saved)
+    const changed = { ...chapter, chapter: { ...chapter.chapter, inWords: { ...chapter.chapter.inWords, ask: 'Why?' } } }
+    expect(resumed(changed, saved)).toBeNull()
   })
 })

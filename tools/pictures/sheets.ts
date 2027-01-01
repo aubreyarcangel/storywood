@@ -176,6 +176,9 @@ const made = (folder: string) =>
 
 const pages = (story: string, count: number) => Array.from({ length: count }, (_, i) => `stories/${story}-${i + 1}`)
 
+/** Three pictures for each chapter of a book in chapters. */
+const chapterPictures = (book: string, chapters: number) => Array.from({ length: chapters }, (_, i) => ['a', 'b', 'c'].map((letter) => `stories/${book}-${i + 1}${letter}`)).flat()
+
 export const sets: readonly PictureSet[] = [
   {
     to: 'src/wood/pictures',
@@ -237,10 +240,13 @@ export const sets: readonly PictureSet[] = [
       ...pages('push-or-pull', 10),
       ...pages('pizza-at-eight', 10),
       ...pages('what-can-a-trunk-do', 10),
+      ...chapterPictures('the-last-bed-on-the-train', 5),
+      // What its questions show, already cut out of its pictures.
+      ...['bag', 'bat', 'blanket', 'books', 'boot', 'boots', 'cap', 'lamp', 'mitten', 'pillow', 'pompom', 'sock', 'tea', 'wheels'].map((thing) => `stories/the-last-bed-on-the-train-${thing}`),
     ],
     sceneWidth: 1280,
-    // The cover on the shelf, at the sharpest a phone shows it.
-    small: { of: /-1$/, width: () => 540 },
+    // The cover on the shelf, at the sharpest a phone shows it, and the last picture of a chapter, on its card.
+    small: { of: /-(1|\dc)$/, width: () => 540 },
   },
   {
     // The cut-outs that stories and sentences share.

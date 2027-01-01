@@ -88,6 +88,10 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
 | A long green sock with a red patch looked like a Christmas stocking | content 5 |
 | A red truck, a red sleigh and a red knitted scarf stood among green pine trees, and looked like Christmas. They are blue now | content 5 |
+| A crescent moon in a train window had one star by its open side, which is a religious symbol, and narrow stars in far windows looked like crosses | content 5 |
+| Two otters reached out smooth arms with round ends, which looked rude in outline | content 5 |
+| A sleeping hedgehog had one eye open under his spikes, and two otters holding paws seemed to have three | content 5 |
+| A cap that solves the story was drawn as a plain blue pot, and one of two otters who are alike was gray | content 5 |
 | A walking cane with stripes looked like a candy cane, and a string of lights had red and green bulbs | content 5 |
 | A sloth seen from behind had no face, ears or fur pattern, and looked like a person | content 5 |
 | A story was about reading a sign, and the sign was blank | content 6 |
@@ -162,6 +166,7 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | A dark video camera, held out toward a whale and a crab, could pass for a weapon at the size a child sees it. Its maker and a reader had both passed it. Found by the thread that joined them | `docs/content-review.md`, "A dark thing held out toward an animal" |
 | A child who built *The plate is under the bagel* from the words of *The bagel is on the plate* was told to look again, though it was true. Found by playing it | `src/activities/sentence/build.test.ts`, "once two things change places" |
 | *Lollipop* and *umbrella* came apart after both l's, though *yellow* and *rabbit* come apart between their double letters, and so does Merriam-Webster's *lol·li·pop*. Found by playing it | `src/content/split.test.ts`, "comes apart between two letters alike" |
+| Small pictures cut for a book's questions: the shine in a bat's eyes was a hole, the lit wall still showed between a bag's handles, and two plain wheels with a knob each looked rude side by side. The cream sheet hid the first two. Found by a reader and by looking again before the reader did | `docs/content-review.md`, "Every cut-out on a bright green" |
 | *Cabbage* came apart into two beats, and the voice saying the second by itself was heard as a rude word. The check read its letters and found nothing wrong. Found by playing every new recording to Whisper | `src/voice/clips.test.ts`, "no part of a word sounds rude by itself" |
 | The seven letters of *postage* spell the name of a cruel police force, and the list of bad words did not have it. Found by a reader | `content/kind-words.mjs`, and `src/content/kind-words.test.ts` |
 | A sleeping seal on a floating raft was the wrong picture for *voyage*, but it is on a voyage too, and a village by a lake is also a cottage by a lake. Found by two readers | `docs/content-review.md`, "No wrong picture also fits the sentence" |
