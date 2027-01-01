@@ -222,6 +222,7 @@ export const sets: readonly PictureSet[] = [
       ...pages('the-slow-race', 10),
       ...pages('bring-your-best-roll', 10),
       ...pages('the-action-video', 10),
+      ...pages('what-can-a-trunk-do', 10),
     ],
     sceneWidth: 1280,
     // The cover on the shelf, at the sharpest a phone shows it.
@@ -242,6 +243,8 @@ export const sets: readonly PictureSet[] = [
       'stories/friends-67': ['gopher', '~'],
       'stories/photos-67': [['photo-of-ear', 'photo-of-knee', 'photo-of-trunk'], ['photo-of-tail', 'photo-of-thumb', 'photo-of-nose']],
       'stories/things-79': ['bread-roll', 'blue-tape', 'drawing-paper'],
+      // A real elephant, for the questions of a true book. The photos of lesson 67 show the one from the stories.
+      'stories/true-elephant': [['elephant-trunk', 'elephant-ear', 'sun'], ['elephant-leg', 'elephant-tail']],
       'stories/things-90': ['gold-horn', 'blue-drum', 'orange-violin', 'tunnel'],
       'references/octopus': ['octopus'],
       'references/panda': ['panda'],

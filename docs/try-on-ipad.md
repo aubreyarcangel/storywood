@@ -39,6 +39,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | In the letter garden, open the lesson on s and t with the sound on, and play it to the end without touching the screen while the voice talks | Leave time to say each sound before the arrow shows, sound out *sat* twice with a pause before each, and wait while *am* and *at* are read | Never |
 | In the treehouse, open My book and write a page: tap a picture, drag one letter and tap the rest. Then close Storywood from the app switcher and open My book again | Each letter lands, the voice reads the sentence back, and the page is still there | Never |
 | In My book, open a page, tap *A page to print* and then Print, from the home screen app | Open the share sheet, and print one page with the picture in color and lines to write on | Never |
+| In the treehouse, open the blue book *What Can a Trunk Do?* with the sound on, read it to the end, and find it on the shelf | Say that it is all true, show four pictures with each question, and stay blue on the shelf | Never |
 | Lock the iPad in the middle of a question, then unlock it | Ask the question again | 2026-12-23: works |
 | In the treehouse, open a book from the shelf, tap "Read it to me", and turn the page | Open at its first picture, read that page, and stop when the page turns | Never |
 | In the treehouse, scroll to More stories, turn 2nd off and then K, and tap a book under Ready for you | Change only the books under More stories. The buttons stay where they are, and the book opens | Never |
