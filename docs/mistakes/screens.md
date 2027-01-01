@@ -143,3 +143,5 @@ Read this before you change a screen, what a tap or drag does, or how fast the a
 | The numbers of *How many?* were too pale on their cards, because only one chapter's questions were looked at | `e2e/chapters.spec.ts`, "the numbers to choose from stand out" |
 | The year of made-up children stopped with an error, because chapters were new to it and `npm run check` does not play it | `docs/screen-review.md`, item 15 |
 | The sentence a word question is about sat on the same dark card as the answers, so it looked like one more answer to tap. Found before it went live | `e2e/story.spec.ts`, "a child works out what a word means from its sentence" |
+| A double tap on a wrong answer sounded out a word of the page that opened, because React kept the word buttons of the sentence before it. Found by playing it, before it went live | `e2e/story.spec.ts`, "no word of the page that opens after a miss" |
+| Next was cut off on an iPad mini under the longest explanation, because the test had no screen of that size. Found by playing it, before it went live | `e2e/story.spec.ts`, "what a word means fits for every story" |

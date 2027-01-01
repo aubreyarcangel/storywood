@@ -15,7 +15,7 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
   is offered again the next day.
 - **Reading counts too.** Once a check is due, three different sentences, stories or mixes (below) stand in for it. Reading
   alone cannot make a pattern known. At least one real check must be passed, because a picture can be guessed.
-- A story is one reading when two of its three questions are right, or both in a story that also asks why. The questions test understanding, so that shows only
+- A story is one reading when two of its three questions are right, or both in a story that also asks why or what a word means. The questions test understanding, so that shows only
   that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
   is worth nothing. A step the story had already completed stays, because nothing earned is taken away.
 - **Two or three questions with pictures missed after a story** bring its patterns back for practice, as two missed sentences do. See "Questions missed after a story" below.
@@ -101,10 +101,10 @@ The owner asked for this on 2026-12-31. Before it, a child who missed every ques
 - **The listener's mark decides.** Smooth ends the practice the story brought back (`broughtBack` on the story), because the child read the words. The last mark tapped is the one that counts.
 - Nothing earned is taken away, the story stays on the shelf, and the child sees nothing about it but where the arrow points. A grown-up sees the patterns under *Good to practice*.
 
-**A story that asks why** has two questions with pictures in place of three (`why` in its file). Then:
+**A story that asks why, or what a word means,** has two questions with pictures in place of three (`why` or `meaning` in its file). Then:
 
 - Both missed bring practice, as above. One missed is half of them, too little to go on, so it adds no reading and costs nothing. Where there are three, one miss still leaves a good reading.
-- *Why* and its clue are not reported at all. A miss there shows that a child did not work something out, not that they could not read a word.
+- *Why*, its clue and the meaning of a word are not reported at all. A miss there shows that a child did not work something out, not that they could not read a word.
 
 **Its limit:** the questions test understanding. A child who reads every word and does not follow the story gets practice of sounds as well, unless someone listens and marks it. Two lessons at a time is the most that costs. No study
 tested this: it is design judgement.

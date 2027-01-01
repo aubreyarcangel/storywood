@@ -66,7 +66,7 @@ not check. `npm run check` catches part of this and proves none of it.
    - nothing gives the clue away before the child looks for it, not even the help after a miss
    **A question that asks what a word means** (`meaning` in a story's file) shows the line with the word in it. Check that:
    - the other words of the line point to the meaning, and a child who never heard the word can work it out. *Yak was certain it was better* fits *glad* as well as *sure*, so it is no good
-   - each wrong answer could stand in the word's place, and only the clue rules it out
+   - each wrong answer is the same kind of thing as the right one, such as a place, a size or something to do, and the clue rules it out
    - no lesson or line has told the child what the word means, and the answer repeats no word of the line
    - `because` says *in this story* when the word has another meaning (a *limb* is an arm or a leg too), and no wrong answer is that other meaning
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.

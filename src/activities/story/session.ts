@@ -69,6 +69,10 @@ export interface Asked {
   ask: string
   answer: string
   wrong: readonly string[]
+  /** The page with the clue, counting from 1. It opens by itself after a first miss. */
+  page?: number
+  /** How the clue leads to the answer. Said once the question is settled: after *why*, only to a child who missed. */
+  because?: string
 }
 
 /** Every question of a story, in the order asked. */
@@ -76,11 +80,11 @@ export const questionsOf = ({ questions, why, meaning, chapter }: Story): Asked[
   ...questions.map((question) => ({ kind: 'pictures' as const, ...question })),
   ...(why
     ? [
-        { kind: 'why' as const, ask: why.ask, answer: why.answer, wrong: why.wrong },
-        { kind: 'clue' as const, ask: lines.howDoYouKnow, answer: why.clue.line, wrong: why.clue.wrong },
+        { kind: 'why' as const, ask: why.ask, answer: why.answer, wrong: why.wrong, page: why.clue.page },
+        { kind: 'clue' as const, ask: lines.howDoYouKnow, answer: why.clue.line, wrong: why.clue.wrong, page: why.clue.page, because: why.because },
       ]
     : []),
-  ...(meaning ? [{ kind: 'meaning' as const, ask: meaning.ask, answer: meaning.answer, wrong: meaning.wrong }] : []),
+  ...(meaning ? [{ kind: 'meaning' as const, ask: meaning.ask, answer: meaning.answer, wrong: meaning.wrong, page: meaning.page, because: meaning.because }] : []),
   ...(chapter ? [{ kind: 'words' as const, ...chapter.inWords }] : []),
 ]
 

@@ -740,6 +740,21 @@ test('a miss on what a word means opens its page without the picture, and a seco
   await twice.hitNothingNew()
 })
 
+test('no word of the page that opens after a miss takes the second tap of a double tap', async ({ page }) => {
+  await giveVoice(page)
+  await askedLimb(page)
+  await arrived(page)
+  // React kept the buttons of the sentence for the page, and a button that was there before is not held back.
+  const open = await page.getByRole('button', { name: 'A soft rug.', exact: true }).evaluate(async (button: HTMLElement) => {
+    button.click()
+    await new Promise((done) => setTimeout(done, 60))
+    const words = [...document.querySelectorAll('.is-one-page .sounded-word')]
+    return { words: words.length, free: words.filter((word) => !word.hasAttribute('data-arriving')).length }
+  })
+  expect(open.words).toBeGreaterThan(10)
+  expect(open.free).toBe(0)
+})
+
 test('what a word means fits for every story that asks it, on every size of screen, with the button that goes on in sight', async ({ page }, info) => {
   test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
   test.slow()
@@ -757,6 +772,12 @@ test('what a word means fits for every story that asks it, on every size of scre
     await tap(page, meaning.answer)
     await expect(page.locator('.story-because')).toContainText(meaning.because)
     await fits(`${title}: the meaning, explained`, 'Next')
+    // An iPad mini, and an iPad with Safari's bars.
+    for (const [width, height] of [[1133, 744], [1180, 746], [1180, 820]] as const) {
+      await page.setViewportSize({ width, height })
+      const end = await page.getByRole('button', { name: 'Next', exact: true }).evaluate((button) => button.getBoundingClientRect().bottom)
+      expect.soft(end, `${title} at ${width} by ${height}`).toBeLessThanOrEqual(height - 8)
+    }
   }
 })
 

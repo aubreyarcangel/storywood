@@ -171,7 +171,7 @@ export function StoryActivity(props: Props) {
 type Send = (event: StoryEvent) => void
 
 /** True for the questions that open one page after a miss: the page with the clue. */
-const opensAPage = (story: Story, { question }: StorySession): boolean => ['why', 'clue', 'meaning'].includes(questionsOf(story)[question]?.kind ?? '')
+const opensAPage = (story: Story, { question }: StorySession): boolean => questionsOf(story)[question]?.page !== undefined
 
 function Invitation({ story, ready, send }: { story: Story; ready: boolean; send: Send }) {
   const line = ready ? lines.invitation : lines.invitationNotReady
@@ -291,12 +291,12 @@ function Question({
   send: Send
 }) {
   const question = questionsOf(story)[session.question]
-  const { why, meaning } = story
+  const { meaning } = story
   const hasLines = question !== undefined && question.kind !== 'pictures'
   const hasClue = opensAPage(story, session)
   const isMeaning = question?.kind === 'meaning'
-  const cluePage = story.pages[(isMeaning ? meaning?.page : why?.clue.page)! - 1]
-  const because = !session.settled ? undefined : isMeaning ? meaning?.because : question?.kind === 'clue' && session.missedWhy ? why?.because : undefined
+  const cluePage = question?.page === undefined ? undefined : story.pages[question.page - 1]
+  const because = session.settled && (isMeaning || session.missedWhy) ? question?.because : undefined
   const missed = session.misses.length > 0 && !session.settled
   const [failed, setFailed] = useState(false)
   // Said after a miss made here. A child who comes back to a question already missed hears the question, which this would cut off.
@@ -327,7 +327,8 @@ function Question({
 
   if (pageOpen && cluePage) {
     return (
-      <section className="story-look-back is-one-page">
+      // Its own key, or React keeps the words of the sentence above for the page, and the second tap of a double tap sounds one out.
+      <section key="page" className="story-look-back is-one-page">
         <p className="story-line">{lines.readPageAgain}</p>
         <div className="story-look-back-pages">
           <StoryText text={cluePage.text} onSoundOut={onSoundOut} />

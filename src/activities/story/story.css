@@ -252,6 +252,12 @@
   border-bottom: 4px solid var(--pattern-on-paper);
 }
 
+/* The sentence takes room, so the question starts higher up and its button still shows on an iPad mini. */
+.story-question.has-lines:has(> .story-around) {
+  gap: clamp(0.75rem, 1.6vh, 2rem);
+  padding-top: clamp(0rem, 100vh - 54rem, 4rem);
+}
+
 /* Answers to read, one under the other. They start at the top, so that what comes in under them does not move them from under the finger. */
 .story-question.has-lines {
   align-content: start;
