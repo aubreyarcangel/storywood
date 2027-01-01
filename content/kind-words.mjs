@@ -59,7 +59,7 @@ const leftOut = {
     snowman policeman fireman mailman mermaid pirate elf santa church chief`,
   // Plain words, but some can bring slavery to mind, so they are left out as a doubt.
   'a reminder of slavery': `
-    cotton plantation passage slave slavery auction`,
+    cotton plantation passage pyramid slave slavery auction`,
   // Agreed the same day: no meat, and nobody eats or catches a fish.
   meat: `
     ham bacon beef pork steak meat meatball sausage hamburger burger hotdog salami pepperoni fishing fisherman`,

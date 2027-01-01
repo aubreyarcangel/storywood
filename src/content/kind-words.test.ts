@@ -37,7 +37,7 @@ it('leaves people and meat out of every line, but not animals, their jobs and th
   expect(wrongWithLine('The pig is fishing for ham.')).toEqual(['fishing (meat)', 'ham (meat)'])
   expect(wrongWithLine('I am a hot dog!')).not.toEqual([])
   expect(wrongWithLine('The kid, the baker and the robot thank Goat and her daughter.')).toEqual([])
-  expect(wrongWithLine('A cotton coat, a passage and a plantation.')).toEqual(['cotton', 'passage', 'plantation'].map((word) => `${word} (a reminder of slavery)`))
+  expect(wrongWithLine('A cotton coat, a passage, a pyramid and a plantation.')).toEqual(['cotton', 'passage', 'pyramid', 'plantation'].map((word) => `${word} (a reminder of slavery)`))
   expect(wrongWithLine('The cottage, the voyage and the yardage.')).toEqual([])
   // A wrong tile may make one. It is a word that does not fit, and nothing unkind.
   expect(wrongWithTry('man', () => false)).toBeUndefined()
