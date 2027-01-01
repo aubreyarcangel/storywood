@@ -69,7 +69,8 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
   }, [waiting, unheard, goBack])
 
   function press(event: PointerEvent<HTMLButtonElement>) {
-    if (!event.isPrimary || event.button !== 0) return
+    // A tile that is switched off takes no taps, but a browser still tells it about a finger.
+    if (!event.isPrimary || event.button !== 0 || wrong || gone) return
     dragged.current = false
     from.current = { finger: { x: event.clientX, y: event.clientY }, offset: offset ?? { x: 0, y: 0 } }
     event.currentTarget.setPointerCapture(event.pointerId)
@@ -123,7 +124,7 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
       data-hinted={hinted || undefined}
       data-gone={gone || undefined}
       data-dragging={(offset !== null && !waiting) || undefined}
-      data-waiting={waiting || undefined}
+      data-waiting={waiting ? goes : undefined}
       disabled={gone || wrong}
       style={offset ? { transform: `translate(${offset.x}px, ${offset.y}px)` } : undefined}
       onPointerDown={press}
@@ -161,9 +162,19 @@ function whereItLands(button: HTMLElement, finger: Point, moved: Point, goes: 'o
   if (!landsOn(drop)) return undefined
   if (goes === 'change') {
     const away = (place: Element) => Math.abs(over(place, home).x - moved.x)
-    return over([...onto.querySelectorAll('.board-letter')].reduce((near, place) => (away(place) < away(near) ? place : near)), home)
+    const near = over([...onto.querySelectorAll('.board-letter')].reduce((near, place) => (away(place) < away(near) ? place : near)), home)
+    return beside(near, home, 'on')
   }
-  return over(onto.querySelector('[data-next]:not(.board-letter:not(.slot))') ?? onto.querySelector('.slot:not(.print, [data-filled])') ?? onto, home)
+  return beside(over(onto.querySelector('[data-next]:not(.board-letter:not(.slot))') ?? onto.querySelector('.slot:not(.print, [data-filled])') ?? onto, home), home, 'change')
+}
+
+/** Moved over where a tile of the other kind waits in the same place already, so that a child sees both: a letter goes before the ending. */
+function beside(rest: Point, home: DOMRect, waits: 'on' | 'change'): Point {
+  const other = document.querySelector(`.tile[data-waiting='${waits}']`)?.getBoundingClientRect()
+  const x = home.x + rest.x
+  if (!other || x >= other.right || x + home.width <= other.left) return rest
+  const clear = waits === 'on' ? other.left - home.width : other.right
+  return { x: Math.min(Math.max(clear, 0), innerWidth - home.width) - home.x, y: rest.y }
 }
 
 /** How far a tile goes from its home to lie in the middle of this. */

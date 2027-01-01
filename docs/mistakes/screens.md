@@ -124,3 +124,6 @@ Read this before you change a screen, what a tap or drag does, or how fast the a
 =======
 | Page 9 of *Bring Your Best Roll* was one line too long, so the way to the next page was below the edge of an iPad. The words had been approved before anyone measured them. Found by the browser test | `e2e/ipad.spec.ts`, "under the longest page of every story". Run it on a story's words before they are shown to the owner |
 >>>>>>> origin/claude/project-thread-4w5mvf
+| Once a letter and its ending could both wait for the voice, they lay on top of each other, and where the letter was not needed the praise for the ending cut off the reason. Found in the screen review, before it was live | `e2e/pattern.spec.ts`, "both count when they are put on while the voice is asking" and "takes the waiting ending back with it" |
+| A tile that was switched off could still be dragged and counted again, because a browser tells a disabled button about a finger. Found in the code review, before it was live | `e2e/pattern.spec.ts`, "takes the waiting ending back with it" |
+| *Trays* and *donkeys* were made in a lesson and never stood in the word book, and *colder* would have left it. Found in the code review, before it was live | `src/content/made-words.test.ts`, "has a place for every word" and "keeps the words of the chains" |

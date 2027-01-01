@@ -1,6 +1,6 @@
 import { isPairIn, WORDS_IN_A_ROW, type Pairs } from './apart'
 import { notBeside, wordBookLines } from './lines'
-import type { Pattern, Word } from './types'
+import type { Pattern, PatternId, Word } from './types'
 
 /**
  * Every word a pattern asks a child to make from letters: in the lesson, in the chains and in the spelling. Two patterns can ask for the
@@ -16,6 +16,20 @@ export function wordsToMake({ teaching, twoMoves, squeezing, chains, spelling, w
     ...spelling.map(({ word }) => word),
   ]
   return [...new Map(asked.map((word) => [word.text, word])).values()]
+}
+
+/** The words of every pattern. A word made in two moves that no pattern counts as its own, such as *trays*, belongs to the one that asks for it, or a child who made it would never find it. */
+export function wordsByPattern(patterns: readonly Pattern[]): Map<PatternId, Word[]> {
+  const lists = new Map(patterns.map((pattern) => [pattern.id, wordsToMake(pattern)]))
+  const counted = new Set([...lists.values()].flat().map(({ text }) => text))
+  for (const { id, twoMoves } of patterns) {
+    for (const { word } of twoMoves?.words ?? []) {
+      if (counted.has(word.text)) continue
+      counted.add(word.text)
+      lists.get(id)!.push(word)
+    }
+  }
+  return lists
 }
 
 /** Pairs that read badly together, in either order. The reading sheets keep the first ones apart too. */

@@ -1234,16 +1234,52 @@ for (const [id, word, letter, ending, place] of [['dbl', 'hopping', 'p', 'ing', 
         await page.mouse.move(to.x, to.y, { steps: 5 })
         await page.mouse.up()
         await expect(tile).toHaveAttribute('data-waiting')
-        // It rests where the child put it.
-        await expect.poll(async () => Math.abs((await middle(tile)).x - to.x)).toBeLessThan(2)
       }
       const puts = [() => put(letter, page.locator('[data-two-moves] .board-letter:not(.print)').nth(id === 'er_who' ? 0 : place)), () => put(ending, page.locator('[data-two-moves] .slot:not(.print)'))]
       for (const one of order === 'first' ? puts : puts.reverse()) await one()
+      // Both can be seen: the letter first, and the ending after it. At the edge of a phone they overlap a little.
+      const where = async (name: string) => (await tray.getByRole('button', { name, exact: true }).boundingBox())!
+      const [first, last] = [await where(letter), await where(ending)]
       await expect(page.locator('.tile[data-waiting]')).toHaveCount(2)
+      await lookAt(page, `both-${id}-${order}`)
+      expect(first.x + first.width).toBeLessThanOrEqual(last.x + last.width / 3)
       await voice.hold(false)
       await expect.poll(voice.spoken).toContain(`Yes! ${word}.`)
       expect(await chainMisses(page, id)).toBe(0)
     })
+
+test('a letter that is not needed takes the waiting ending back with it, and the voice says why', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => Object.assign((window as unknown as { fakeVoice: object }).fakeVoice, { holding: true }))
+  const words = Object.keys((JSON.parse(readFileSync('content/patterns/dbl.json', 'utf8')) as { twoMoves: { words: object } }).twoMoves.words)
+  await openAfter(page, 'dbl', 1, undefined, [words.indexOf('jumping'), 0, 2, 3])
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make jumping.')
+  await arrived(page)
+  const tile = (name: string) => page.locator('.tray').getByRole('button', { name, exact: true })
+  const drag = async (name: string) => {
+    const [from, onto] = [(await tile(name).boundingBox())!, (await page.locator('[data-two-moves] .slot').boundingBox())!]
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(onto.x + onto.width / 2, onto.y + onto.height / 2, { steps: 5 })
+    await page.mouse.up()
+  }
+  await drag('p')
+  await drag('ing')
+  await expect(page.locator('.tile[data-waiting]')).toHaveCount(2)
+  await voice.hold(false)
+  const why = "Two letters after the short vowel, so don't double."
+  await expect.poll(voice.spoken).toContain(why)
+  await expect(page.locator('[data-two-moves]')).toHaveAttribute('aria-label', 'jump')
+  // Switched off, it takes no finger that drags it either.
+  await expect(tile('p')).toBeDisabled()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('jumping')
+  await drag('p')
+  await page.waitForTimeout(200)
+  expect((await voice.spoken()).filter((said) => said === why)).toHaveLength(1)
+  await tile('ing').click()
+  await expect.poll(voice.spoken).toContain('Yes! jumping.')
+  expect(await chainMisses(page)).toBe(1)
+})
 
 test('where one word doubles and another loses its e, both can be tried on every word', async ({ page }) => {
   const voice = await openAtWords(page, 'er_who', ['runner', 'baker', 'teacher', 'winner'])
@@ -1281,19 +1317,31 @@ test('where one word doubles and another loses its e, both can be tried on every
   expect(await chainMisses(page, 'er_who')).toBe(3)
 })
 
-for (const [id, words] of [['er_who', ['drummer', 'swimmer', 'painter', 'teacher']], ['y_to_i', ['donkeys', 'puppies', 'grayest', 'funnier']], ['ness', ['brightness', 'sleepiness', 'kindness', 'happiness']], ['er_est', ['smallest', 'biggest', 'tallest', 'wetter']]] as const)
-  test(`the longest words made in two moves in ${id} fit the screen`, async ({ page }) => {
-    await openAtWords(page, id, words)
-    for (const size of SMALL_SCREENS) {
-      await page.setViewportSize(size)
-      for (const part of await page.locator('[data-two-moves], [data-two-moves] > *, [data-off], .tile:not([data-gone])').all()) {
-        const box = (await part.boundingBox())!
-        expect(box.x, `at ${size.width}`).toBeGreaterThanOrEqual(0)
-        expect(box.x + box.width, `at ${size.width}`).toBeLessThanOrEqual(size.width)
-        expect(Math.floor(box.y + box.height), `at ${size.width} by ${size.height}`).toBeLessThanOrEqual(size.height)
+for (const [id, words, changes] of [['er_who', ['drummer', 'swimmer', 'painter', 'teacher'], 'm'], ['er_who', ['painter', 'drummer', 'swimmer', 'teacher'], ''], ['y_to_i', ['donkeys', 'puppies', 'grayest', 'funnier'], ''], ['y_to_i', ['fluffier', 'donkeys', 'grayest', 'funnier'], 'i'], ['ness', ['brightness', 'sleepiness', 'kindness', 'happiness'], ''], ['ness', ['sleepiness', 'brightness', 'kindness', 'happiness'], 'i'], ['er_est', ['smallest', 'biggest', 'tallest', 'wetter'], ''], ['er_est', ['biggest', 'smallest', 'tallest', 'wetter'], 'g']] as const)
+  test(`${words[0]} fits the screen from its first move to its last`, async ({ page }) => {
+    const voice = await openAtWords(page, id, words)
+    const fits = async (when: string) => {
+      for (const size of SMALL_SCREENS) {
+        await page.setViewportSize(size)
+        for (const part of await page.locator('[data-two-moves], [data-two-moves] > *, [data-off], .tile:not([data-gone])').all()) {
+          const box = (await part.boundingBox())!
+          expect(box.x, `${when} at ${size.width}`).toBeGreaterThanOrEqual(0)
+          expect(box.x + box.width, `${when} at ${size.width}`).toBeLessThanOrEqual(size.width)
+          expect(Math.floor(box.y + box.height), `${when} at ${size.width} by ${size.height}`).toBeLessThanOrEqual(size.height)
+        }
       }
-      await lookAt(page, `${id}-${size.width}`)
     }
+    await fits('before')
+    const tray = page.locator('.tray')
+    if (changes) {
+      await tray.getByRole('button', { name: changes, exact: true }).click()
+      await fits('changed')
+    }
+    // Held, so that the finished word stays.
+    await voice.hold(true)
+    await tray.getByRole('button', { name: /(ness|est|er|s)$/.exec(words[0])![0], exact: true }).click()
+    await expect(page.locator('[data-two-moves]')).toHaveAttribute('data-made')
+    await fits('made')
   })
 
 test('the board and its tiles fit the screen in both moves', async ({ page }) => {

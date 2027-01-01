@@ -27,7 +27,9 @@ export function TwoMoves({ move, tiles, content, heard, retry, shown = false, on
   // A word that does not change is ready for its ending from the start.
   const [changed, setChanged] = useState(!move.changes)
   /** The same at once: a letter and an ending that both waited for the voice count one right after the other. */
-  const ready = useRef(changed)
+  const changedNow = useRef(changed)
+  /** Set while a letter that had to stay goes back. An ending that waited with it goes back too, or its praise would cut off the reason. */
+  const wentBack = useRef(false)
   const [made, setMade] = useState(false)
   /** Counted again after the change, so that help with the first move does not go on into the second. */
   const [misses, setMisses] = useState(0)
@@ -38,13 +40,13 @@ export function TwoMoves({ move, tiles, content, heard, retry, shown = false, on
 
   /** `tile` is one from under the board, or the place of a letter on it. */
   function choose(tile: string | number) {
-    if (!heard || made) return
-    const does = typeof tile === 'number' ? tryTaking(move, tile) : tryMove(move, ready.current, tile)
+    if (!heard || made || wentBack.current) return
+    const does = typeof tile === 'number' ? tryTaking(move, tile) : tryMove(move, changedNow.current, tile)
     if (does === 'changes') {
       // What to do first is done, and would now ask for one more p.
       hush()
       onChanged?.()
-      ready.current = true
+      changedNow.current = true
       setChanged(true)
       setMisses(0)
       setEarly(null)
@@ -53,6 +55,10 @@ export function TwoMoves({ move, tiles, content, heard, retry, shown = false, on
       onMade()
     } else {
       setMisses(misses + 1)
+      if (typeof tile === 'number' || tile === letterOf(move)) {
+        wentBack.current = true
+        setTimeout(() => (wentBack.current = false))
+      }
       if (typeof tile === 'number') setStays((before) => [...before, tile])
       else if (does === 'early') setEarly(tile)
       else setWrong((before) => [...before, tile])
@@ -69,6 +75,7 @@ export function TwoMoves({ move, tiles, content, heard, retry, shown = false, on
   const off = comesOffAt(move)
   // The y that turns into i is lit only where the child is helped, because a word that keeps its y looks the same until then.
   const swaps = !changed && helps ? swapsAt(move) : undefined
+  const slotIsNext = !made && (onlyDoubles(content) || (helps && (changed || (letter !== undefined && swaps === undefined))))
   // In the lesson only the one that comes off is loose. In a question all of them are, in a word that does not change too, or that would give it away.
   const isLoose = (place: number) => takes && !made && (move.changes ? !changed && (!shown || place === off) : true)
   // For the size of the letters, the same from start to finish. The ending's share a place, so they sit closer together.
@@ -112,7 +119,7 @@ export function TwoMoves({ move, tiles, content, heard, retry, shown = false, on
         style={size}
       >
         {places.map(letterAt)}
-        <span className="board-letter slot" key="ending" data-filled={made || undefined} data-next={(!made && (onlyDoubles(content) || (helps && (changed || (letter && swaps === undefined))))) || undefined}>
+        <span className="board-letter slot" key="ending" data-filled={made || undefined} data-next={slotIsNext || undefined}>
           {made ? ending : ''}
         </span>
       </div>

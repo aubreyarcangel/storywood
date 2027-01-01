@@ -176,6 +176,10 @@
         "from": "kind",
         "spare": "d"
       },
+      "colder": {
+        "from": "cold",
+        "spare": "d"
+      },
       "wettest": {
         "from": "wet",
         "between": "wett"
