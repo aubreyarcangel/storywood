@@ -1,0 +1,26 @@
+{
+  "id": "pizza-at-eight",
+  "title": "Pizza at Eight",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "th", "start-blends", "end-blends", "ff", "nk", "all", "s_end", "open", "ee", "oa", "ow", "ed_end", "ar", "or", "ore", "er", "y_ee", "oo", "oobook", "al", "ew", "soft_c", "rabbit", "tiger", "le", "ear", "wa", "wr", "ph", "eigh", "our_or", "beats", "vowels2", "el_al", "ci_ti", "i_ee", "y_i", "gu_rh", "same"],
+  "trickyWords": ["the", "a", "and", "I", "to", "was", "said", "of", "two", "they", "where", "would", "were", "do"],
+  "pages": [
+    { "text": "Pig the chef had a special pizza to make. Two guests would be at his house at eight!", "picture": "A pink pig in a round, flat white hat and a blue and white striped apron hums in a sunny kitchen. A round wall clock shows four. An empty pizza pan and a bowl are on the table" },
+    { "text": "But he had no flour for the crust! So he called Rhino on the radio. \"I need flour!\" he said.", "picture": "The pig stands at an open cupboard full of jars and boxes, where only one spot is empty. He talks into a small yellow two-way radio with a short, round-tipped antenna, with a hopeful smile" },
+    { "text": "Rhino heard Pig, and she wanted to help. She rode her bicycle down the road and filled her basket with flowers.", "picture": "A friendly blue-gray rhino with one short horn and a blue bicycle helmet that leaves her horn and ears free has stopped her blue bicycle beside a field. She sets pink, yellow and blue flowers in the basket on the front. A small yellow two-way radio hangs from the handlebar" },
+    { "text": "Rhino rode up to the patio. Here were the flowers! They were pink, yellow and blue. But where was the flour? It was a mystery!", "picture": "On a stone patio, the rhino, still in her blue helmet, stands by her parked blue bicycle, beams and holds out the basket of pink, yellow and blue flowers. The pig looks into it with wide, curious eyes and a smile" },
+    { "text": "Pig needed flour to bake with, but Rhino heard flower! She wrote the two words. They sound the same, but they do not look the same! They laughed.", "picture": "The rhino holds up a big sheet of paper that says \"flour\" on top, beside a drawing of a paper sack, and \"flower\" under it, beside a drawing of a flower. The pig and the rhino both laugh" },
+    { "text": "Pig set the flowers on the table. Then Rhino called Crow on the radio. \"We need flour to bake with!\" she said.", "picture": "The pig arranges the flowers in a round blue vase on the patio table. Beside him the rhino talks into the small yellow radio and smiles" },
+    { "text": "Soon a yellow taxi was at the house. Out came Crow with a big bag from the store. Was it flour or flowers? It was flour!", "picture": "A yellow taxi with a row of black squares along its side and an orange light on top is parked beside the house in bright daylight, as in the pictures for lesson 98, with no driver showing. A black crow in a red scarf stands on the path and hugs a big, closed paper sack of baking flour, with the word \"flour\" and a stalk of wheat on it. The pig and the rhino wave from the patio, where the blue vase of flowers is on the table" },
+    { "text": "Pig and Rhino mixed the crust in a machine. Rhino got flour on her ears, and Pig had a flower on his hat! That gave Rhino a special idea.", "picture": "In the kitchen, a round blue mixing machine, switched off, stands on the counter beside the sack marked \"flour\". The pig rolls out a round crust with a rolling pin, and a yellow flower is tucked into his flat white hat. The crow, in her red scarf, stands by the counter with a wooden spoon. The rhino has a little flour on both ears, and none on her face. She looks up at the flower on the pig's hat with bright eyes" },
+    { "text": "Soon it was almost eight, and the two guests were at the door. Hare had her guitar, and Lynx had juice for all of them.", "picture": "At the open door of a cozy house at sunset, a light brown hare with an orange guitar and a lynx with a jug of orange juice smile. The pig, in his flat hat with the yellow flower, waves them in. Behind him the rhino carries a tray of plates, and the crow, in her red scarf, sets out cups" },
+    { "text": "Pig set the pizza on the table. It was made with flour, and it was in the shape of a big flower! And at eight, they all ate!", "picture": "On the patio under soft lights, a big whole pizza in the shape of a flower with six round petals, with cheese and scattered strips of yellow pepper, is on the table beside the blue vase of flowers. The pig with the yellow flower on his hat, the rhino, the crow in her red scarf, the hare and the lynx sit around it with five plates and five cups of orange juice. The hare and the lynx each reach for a petal with open, happy mouths. A clock on the wall shows eight" }
+  ],
+  "questions": [
+    { "ask": "What did Pig need for the crust?", "answer": "flour", "wrong": ["tape", "paper", "book"] },
+    { "ask": "Who came in a taxi?", "answer": "crow", "wrong": ["pig", "rhino", "hare"] },
+    { "ask": "What was the shape of the pizza?", "answer": "flower", "wrong": ["star", "leaf", "kite"] }
+  ]
+}
