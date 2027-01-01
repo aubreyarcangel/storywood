@@ -33,6 +33,7 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | Negative or rude words, and wrong tiles that make them | `content/check.mjs`, `kind-words.test.ts` |
 | A picture or a line was unkind with no bad word in it: a hen in a net | read-through |
 | "Negative" was read too narrowly, so stereotypes, royalty and people came out one at a time, after the owner objected to each | `docs/what-storywood-is.md`, content 1 and 8 |
+| A page to write had a bus, where both *in* and *on* are right, so a right answer would have gone back (found in the mock-up) | `writing.test.ts` for the bus, ship and plane, content 2 for others |
 | Building a sentence let a truck go on a pig, by the extra word *on* | `build.test.ts` |
 | Two chimps were told apart by brown and black | content 1 and 9 |
 | A wrong picture showed two animals singing where they also seemed to wait, as the sentence says | content 2 |
@@ -160,6 +161,8 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | Joining two sets of pictures mixed two entries of `sizes.json` together, and every test still passed. Found by the thread that made them | `src/activities/sentence/sizes.test.ts` |
 | A puppy's marking looked like an eye patch, a goat in a sweater had six legs, and a brother twice the kitten's size could be her mother. Found by a reader who did not draw them | `docs/content-review.md`, "Count legs" and "looks like an eye patch" |
 | In the pictures for lessons 83 to 86, a mallet on a drum could be playing it, two rolls of tape in an open box were a roll of tape too, an egg with even dots looked like an Easter egg, a cream belly patch on a pig lying down looked like a diaper, and a smooth pink feather standing in a cup had a rude outline. Found by a reader who did not draw them, and by looking at outlines | `docs/content-review.md`, "No wrong picture also fits the sentence" and "Look at outlines alone" |
+| A bread roll had a cross cut into the top, like a holiday bun, and a lantern on the arm of a post on a hill had the outline of a gallows. Found while the story's pictures were being made | content 5, outlines alone, and what a thing seems to be |
+| In a made picture a duck's horn was a tangle with no mouthpiece, a violin had no end to its neck, and a short roll of paper lying down with a loose sheet looked like toilet paper. The one who checked them enlarged looked at the animals and missed all three. Found by a reader who did not make them | `docs/content-review.md`, "Look along every instrument and tool" |
 | A dark video camera, held out toward a whale and a crab, could pass for a weapon at the size a child sees it. Its maker and a reader had both passed it. Found by the thread that joined them | `docs/content-review.md`, "A dark thing held out toward an animal" |
 | A child who built *The plate is under the bagel* from the words of *The bagel is on the plate* was told to look again, though it was true. Found by playing it | `src/activities/sentence/build.test.ts`, "once two things change places" |
 | *Lollipop* and *umbrella* came apart after both l's, though *yellow* and *rabbit* come apart between their double letters, and so does Merriam-Webster's *lol·li·pop*. Found by playing it | `src/content/split.test.ts`, "comes apart between two letters alike" |

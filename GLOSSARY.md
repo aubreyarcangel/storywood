@@ -167,6 +167,10 @@ _Avoid_: Pet, character, prize
 Where every word a child has made from letters is kept, on a page for each pattern. It only grows, and decides nothing about what is known.
 _Avoid_: Spell book, collection, score
 
+**My book**:
+The pages a child wrote by picking a picture and writing its sentence, four to a book. It decides nothing about what is known. In code, a written page.
+_Avoid_: Journal, story
+
 **Shelf**:
 Where the stories a child has finished are kept. A book there opens at its pages with pictures. That is looking, not a reading. *Read without pictures* starts another reading, or goes on with one left partway.
 _Avoid_: Library, collection
