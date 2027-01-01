@@ -7,6 +7,7 @@
   "spokenName": "g, u and r, h, as in guitar and rhino.",
   "clearing": "two-letters-one-sound",
   "example": "guitar",
+  "signPicture": "guitar",
   "graphemes": [
     "gu",
     "rh"

@@ -2187,6 +2187,26 @@
     "width": 442,
     "height": 283
   },
+  "bush": {
+    "width": 399,
+    "height": 325
+  },
+  "leaves": {
+    "width": 399,
+    "height": 386
+  },
+  "mountain": {
+    "width": 397,
+    "height": 378
+  },
+  "pizza": {
+    "width": 398,
+    "height": 397
+  },
+  "guitar": {
+    "width": 398,
+    "height": 398
+  },
   "cottage": {
     "width": 406,
     "height": 385

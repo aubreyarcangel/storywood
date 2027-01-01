@@ -398,6 +398,8 @@ export const sets: readonly PictureSet[] = [
       'pieces/things-79-1': ['bread', 'glove'],
       'pieces/things-88-1': ['lotion'],
       'pieces/things-95-1': [['package', 'cabbage'], ['yellow-luggage', 'blue-luggage', 'yellow-mittens']],
+      // The pictures on the signs at the nests of lessons 91 to 100.
+      'pieces/signs-91-1': [['bush', 'leaves', 'mountain'], ['pizza', 'guitar', 'chef']],
       'places/places-95-1': ['cottage'],
       'creatures/creature-hippo': ['~', '~', 'hippo'],
       'pieces/letters-1': ['umbrella', 'vase', 'zebra'],
