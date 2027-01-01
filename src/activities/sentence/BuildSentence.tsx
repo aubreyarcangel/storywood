@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { buildLines, rightOrders } from '../../content/building'
 import { patternsIn } from '../../content/spellings'
 import type { Sentence } from '../../content/types'
@@ -17,6 +17,10 @@ import { SillyButton } from './SillyButton'
 
 /** Long enough to see which words wobble before they go back. */
 const WRONG_SHOWS_MS = 1100
+
+/** About how wide the board is with every word on it, in widths of its letters' size: as `sentence.css` draws a place, the gap after it and the edges. */
+const boardWidth = ({ text }: Sentence) =>
+  text.slice(0, -1).split(' ').reduce((wide, word) => wide + Math.max(2.6, word.length * 0.58 + 0.6) + 0.25, 1.4)
 
 interface Props {
   sentence: Sentence
@@ -59,7 +63,7 @@ export function BuildSentence({ sentence, extra, onAnswer, onNext, onSilly }: Pr
   const hinted = shownTile(build)
   const right = rightSoFar(build)
   return (
-    <div className={`build-sentence is-${phase}`}>
+    <div className={`build-sentence is-${phase}`} style={{ '--board-width': boardWidth(sentence) } as CSSProperties}>
       <div className="picture build-picture" onErrorCapture={() => setFailed(true)}>
         <ScenePicture picture={sentence.picture} standIn={failed} />
       </div>

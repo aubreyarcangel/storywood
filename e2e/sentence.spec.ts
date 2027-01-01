@@ -1,5 +1,5 @@
 import { readdirSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
@@ -307,6 +307,50 @@ async function openChest(page: Page) {
   await expect(page.locator('.word-tray .tile')).toHaveCount(8)
   await arrived(page)
 }
+
+test('the first tap after a word is dragged with a finger counts', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Only in this engine can a test move a finger, and only it lost the tap')
+  await giveVoice(page)
+  await openChest(page)
+  const finger = await page.context().newCDPSession(page)
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', at?: { x: number; y: number }) => finger.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [at] : [] })
+  const middle = async (what: Locator) => {
+    const { x, y, width, height } = (await what.boundingBox())!
+    return { x: x + width / 2, y: y + height / 2 }
+  }
+  const [from, to] = [await middle(tile(page, 'unlocked')), await middle(page.locator('.word-board'))]
+  await touch('touchStart', from)
+  // Let go while it still moves, as a child throws a tile.
+  for (const part of [0.3, 0.6, 1]) {
+    await touch('touchMove', { x: from.x + (to.x - from.x) * part, y: from.y + (to.y - from.y) * part })
+    await page.waitForTimeout(30)
+  }
+  await touch('touchEnd')
+  await expect(page.locator('.placed-word')).toHaveText(['unlocked'])
+  const next = await middle(tile(page, 'chest'))
+  await touch('touchStart', next)
+  await page.waitForTimeout(60)
+  await touch('touchEnd')
+  await expect(page.locator('.placed-word')).toHaveText(['unlocked', 'chest'])
+})
+
+test('a long sentence and what is under it stay on an iPad when every word is on the board', async ({ page }) => {
+  await giveVoice(page)
+  const board = page.locator('.word-board')
+  for (const size of [{ width: 1080, height: 810 }, { width: 1180, height: 820 }, { width: 1024, height: 768 }]) {
+    await page.setViewportSize(size)
+    await page.goto('about:blank')
+    await openChest(page)
+    // All on it at once, as for a moment after a wrong order. Only their sizes matter here.
+    await board.evaluate((el) => {
+      for (const [i, word] of 'The unlocked chest is in the cave'.split(' ').entries()) el.children[i]!.replaceWith(Object.assign(document.createElement('button'), { className: 'placed-word reading', textContent: word }))
+    })
+    const rows = await board.locator('.placed-word').evaluateAll((words) => new Set(words.map((one) => Math.round(one.getBoundingClientRect().top))).size)
+    expect(rows, `rows at ${size.width}`).toBe(1)
+    const silly = (await page.getByRole('button', { name: 'Make a silly sentence' }).boundingBox())!
+    expect(silly.y + silly.height, `at ${size.width}`).toBeLessThanOrEqual(size.height)
+  }
+})
 
 const chest = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.sentences['un-2'])
 

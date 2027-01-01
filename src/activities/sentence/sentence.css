@@ -430,6 +430,13 @@
   --side: calc(var(--wide) - 10px);
 }
 
+/* On an iPad on its side a long sentence stays in one row once its words are on the board. A second row would push what is under it off the screen. */
+@media (min-width: 60rem) and (min-height: 30.01rem) and (orientation: landscape) {
+  .build-sentence {
+    --word: clamp(1.6rem, min(4.2vw, 6vh, (100vw - 3rem) / var(--board-width)), 3rem);
+  }
+}
+
 /* A small phone has room for all the words only under a smaller picture. */
 @media (max-height: 38rem) and (orientation: portrait) {
   .build-picture {

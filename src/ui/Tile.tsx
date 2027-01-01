@@ -65,6 +65,17 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [waiting, ready])
 
+  // Chrome on a touch screen takes a drag that is let go in motion for a throw, and then drops the next tap anywhere, for a second or more. It does
+  // not once the page has said that it handles the drag. React's own listeners cannot say so.
+  useEffect(() => {
+    const button = tile.current!
+    const handled = (event: TouchEvent) => {
+      if (dragged.current && event.cancelable) event.preventDefault()
+    }
+    button.addEventListener('touchmove', handled, { passive: false })
+    return () => button.removeEventListener('touchmove', handled)
+  }, [tile])
+
   const unheard = retry !== undefined
   useEffect(() => {
     if (waiting && unheard) goBack()
