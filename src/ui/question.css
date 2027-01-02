@@ -304,6 +304,20 @@
 }
 
 /* A long word that comes apart. The place between two letters is narrow, so it can be tapped up to the middle of the letter on each side. */
+.board.comes-apart {
+  /* On a phone the letters of *mountain* stand further apart, up to the 44 pixels a finger needs for the place between two of them, as far as the
+     screen has room. What is taken off is the edge of the page, the board's own, the letters and the places that are open already. */
+  --apart: clamp(
+    var(--gap),
+    2.75rem - 1.15em,
+    (100vw - 2rem - 2 * var(--side) - var(--letters) * 1.15em - var(--open) * 0.6em) / (var(--letters) - 1)
+  );
+  --side: clamp(0.4rem, 2.6vw, 1.6rem);
+  gap: var(--apart);
+  padding-inline: var(--side);
+  transition: gap 320ms ease-out;
+}
+
 .comes-apart .board-letter {
   position: relative;
   transition: margin 320ms ease-out;
@@ -319,8 +333,8 @@
   z-index: 1;
   top: -0.7rem;
   bottom: -0.7rem;
-  left: calc(var(--gap) / -2);
-  width: calc(1.15em + var(--gap));
+  left: calc(var(--apart) / -2);
+  width: calc(1.15em + var(--apart));
   transform: translateX(-50%);
   border: 0;
   background: none;
@@ -498,16 +512,39 @@
 .tray:has(> :nth-child(7)) {
   --in-a-row: 4;
   --gap: 0.6rem;
+  /* As `steps.css` pads the page: more beside the camera of a phone on its side. */
+  --page-sides: calc(max(1rem, env(safe-area-inset-left)) + max(1rem, env(safe-area-inset-right)));
   gap: var(--gap);
 }
 
 .tray:has(> :nth-child(7)) .tile {
-  min-width: min(8.5rem, max(4.75rem, 17vh), (100vw - 2.5rem - (var(--in-a-row) - 1) * var(--gap)) / var(--in-a-row));
+  min-width: min(8.5rem, max(4.75rem, 17vh), (100vw - var(--page-sides) - 0.5rem - (var(--in-a-row) - 1) * var(--gap)) / var(--in-a-row));
 }
 
 @media (min-width: 45rem) {
   .tray:has(> :nth-child(7)) {
     --in-a-row: 8;
+  }
+}
+
+/* On a phone on its side a second row would be below the screen: *telescope*. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .tray:has(> :nth-child(7)) {
+    --in-a-row: 8;
+  }
+
+  .tray:has(> :nth-child(9)) {
+    --in-a-row: 9;
+  }
+
+  .tray:has(> :nth-child(10)) {
+    --in-a-row: 10;
+  }
+
+  /* So that an m fits its narrower tile. */
+  .tray:has(> :nth-child(9)) .tile {
+    padding-inline: 0.1em;
+    font-size: 2.5rem;
   }
 }
 
@@ -850,6 +887,8 @@
 
   .board {
     padding: 0.5rem 0.85rem;
+    /* A letter on the board is as tall as the place under it, or one that waits there would hang over the edge of the screen. */
+    --size: clamp(2.75rem, min(11.5vw, 18vh), 3.2rem);
   }
 
   .tray {
@@ -864,5 +903,32 @@
   .sentence {
     padding-block: 0.1em 0.2em;
     font-size: 2.5rem;
+  }
+  /* So that the way on shows below the word. */
+  .tricky-word,
+  .word-picture + .tricky-word {
+    font-size: 3rem;
+  }
+
+  .tricky-word + .next-place,
+  .tricky-word + .next-place .next-button {
+    min-height: 4rem;
+  }
+}
+
+/* A tricky word with a picture: the picture stands beside it. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .question[data-pictured] {
+    display: grid;
+    grid-template-columns: auto auto;
+    place-content: center;
+    place-items: center;
+    column-gap: 2rem;
+  }
+
+  .question[data-pictured] > .word-picture {
+    grid-area: 1 / 1 / 4 / 2;
+    height: 46vh;
+    max-width: 40vw;
   }
 }

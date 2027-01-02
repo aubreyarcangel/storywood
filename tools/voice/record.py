@@ -235,7 +235,9 @@ class WithVowelOf:
     """Says *gym* with the vowel of *hib*. Before an m, this voice's short i drifts to a short e, and the owner heard *gyms* as "gems".
     So the phrase is said twice, the second time with `other` in place of `word`, and the vowel of the second goes into the first."""
 
-    def __init__(self, timed, other, word='ʤˈɪm'):
+    WORD = 'ʤˈɪm'
+
+    def __init__(self, timed, other, word=WORD):
         self.timed, self.word, self.other = timed, word, other
 
     def voice_starts(self, audio, near):
@@ -380,22 +382,28 @@ class Speaker:
         audio, places = self.timed.say(whole, speed)
         return audio[max(0, int(places[len(whole) - len(phonemes)] - early * RATE)):].astype(np.float32)
 
-    def line(self, phonemes):
+    def line(self, phonemes, take=None):
         """A line with a consonant in it, such as "The s says {z}.", is said in parts, with the recorded sound between. A colon right after
-        a sound goes too: a part that started with one began with a hum, and "shh: chef" was heard as "a chef"."""
+        a sound goes too: a part that started with one began with a hum, and "shh: chef" was heard as "a chef". A `take` with
+        `vowel_of` is for the part with *gym* in it."""
         parts = SOUND_IN_LINE.split(phonemes)
+        borrows = isinstance(take, dict) and 'vowel_of' in take
+        if take is not None and not (borrows and any(WithVowelOf.WORD in part for part in parts[::2])):
+            raise SystemExit(f'the take {take} does nothing in a line with a recorded sound in it: {phonemes}')
         gap = np.zeros(RATE // 12, dtype=np.float32)
         said = []
         for i, part in enumerate(parts):
             if i % 2:
                 said += [gap, self.record('sound', part, self.phonemes('sound', part)), gap]
+            elif borrows and WithVowelOf.WORD in part:
+                said.append(tidy(self.with_vowel_of(part.strip(' .,:') + '.', **take)))
             elif re.search(r'\w', part):
                 said.append(self.record('line', part, part.strip(' .,:')))
         return np.concatenate(said)
 
     def record(self, kind, text, phonemes):
         if kind == 'line' and SOUND_IN_LINE.search(phonemes):
-            return self.line(phonemes)
+            return self.line(phonemes, self.pronounce['takes'].get(text))
         if kind == 'line' and text in self.pronounce['takes']:
             return tidy(self.word(text, phonemes))
         if kind in ('word', 'beat') or (kind == 'sound' and text in SAID_WHOLE):

@@ -154,7 +154,7 @@ test('a letter tried too early can be put in the moment it is right, and wobbles
       for (let i = 0; i < 200 && !done(); i++) await wait(50)
     }
     tile(word[1]!).click()
-    await until(() => wobbles.ended > 0)
+    await until(() => wobbles.ended > 0 && !document.querySelector('[data-just-missed]'))
     const before = wobbles.begun
     tile(word[1]!).click()
     await until(() => wobbles.begun > before)

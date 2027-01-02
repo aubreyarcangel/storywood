@@ -239,6 +239,25 @@
   box-shadow: 0 0 0 7px var(--lantern);
 }
 
+/* The sentence a word's meaning is worked out from. It stays while the child answers. It has no card, or it would look like one more answer to tap. */
+.story-around {
+  width: 100%;
+  max-width: 46rem;
+}
+.story-around .story-text {
+  font-size: clamp(1.35rem, 3.4vw, 2rem);
+  line-height: 1.45;
+}
+.story-around .is-marked {
+  border-bottom: 4px solid var(--pattern-on-paper);
+}
+
+/* The sentence takes room, so the question starts higher up and its button still shows on an iPad mini. */
+.story-question.has-lines:has(> .story-around) {
+  gap: clamp(0.75rem, 1.6vh, 2rem);
+  padding-top: clamp(0rem, 100vh - 54rem, 4rem);
+}
+
 /* Answers to read, one under the other. They start at the top, so that what comes in under them does not move them from under the finger. */
 .story-question.has-lines {
   align-content: start;
@@ -530,6 +549,13 @@
   }
   .story-because .story-line {
     font-size: 1.15rem;
+  }
+  .story-around .story-text {
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+  .story-question:has(> .story-around) {
+    gap: 0.75rem;
   }
 }
 

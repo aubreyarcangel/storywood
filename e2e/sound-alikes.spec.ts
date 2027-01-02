@@ -103,3 +103,20 @@ test('on a phone on its side, Next shows under two words that sound the same', a
   await page.screenshot({ path: info.outputPath('pair-on-its-side.png') })
   await expect(button(page, 'Next')).toBeInViewport({ ratio: 1 })
 })
+
+test('on a phone on its side, the next pair of a lesson opens at its top', async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 331 })
+  await giveVoice(page)
+  await page.goto('/#/pattern/same')
+  for (const { word } of firstTwo[0]!) {
+    await button(page, word).click()
+    await expect(button(page, word)).toHaveAttribute('data-found')
+  }
+  await arrived(page)
+  await button(page, 'Next').scrollIntoViewIfNeeded()
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight))
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+  await button(page, 'Next').click()
+  await expect(button(page, firstTwo[1]![0]!.word)).toBeVisible()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+})

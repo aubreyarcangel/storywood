@@ -59,6 +59,20 @@ test('a few lucky answers in the starting check are not saved before the misses 
   expect(Object.keys(found).length).toBeLessThan(20)
 })
 
+test('on a phone on its side, the next question of the starting check opens at its top', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.setViewportSize({ width: 568, height: 320 })
+  await page.goto('/#/children')
+  await page.getByRole('button', { name: 'Yes' }).click()
+  const choice = page.locator('.word-choice').last()
+  await expect.poll(voice.spoken).toHaveLength(2)
+  await choice.scrollIntoViewIfNeeded()
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+  await choice.click()
+  await expect.poll(voice.spoken).toHaveLength(3)
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+})
+
 test('the welcome is said once: hearing it again repeats only the question', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.goto('/#/children')

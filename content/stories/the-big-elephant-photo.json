@@ -19,7 +19,15 @@
   ],
   "questions": [
     { "ask": "What was in the first photo?", "answer": "ear", "wrong": ["knee", "trunk", "tail"] },
-    { "ask": "Who helped Koala print the photos?", "answer": "gopher", "wrong": ["elephant", "dolphin", "rabbit"] },
     { "ask": "What was the little gray bump?", "answer": "thumb", "wrong": ["rock", "nose", "shell"] }
-  ]
+  ],
+  "meaning": {
+    "ask": "What does limb mean in this story?",
+    "word": "limb",
+    "page": 4,
+    "line": "Koala climbed up a tree and sat on a limb.",
+    "answer": "A big branch.",
+    "wrong": ["A soft rug.", "A flat rock."],
+    "because": "Koala was up in a tree. What can she sit on up there? A branch! In this story, a limb is a big branch of a tree."
+  }
 }

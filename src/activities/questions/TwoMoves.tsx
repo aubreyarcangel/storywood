@@ -55,13 +55,14 @@ export function TwoMoves({ move, tiles, content, heard, retry, shown = false, on
       onMade()
     } else {
       setMisses(misses + 1)
+      // Only the one just tried wobbles.
+      setEarly(does === 'early' && typeof tile === 'string' ? tile : null)
       if (typeof tile === 'number' || tile === letterOf(move)) {
         wentBack.current = true
         setTimeout(() => (wentBack.current = false))
       }
       if (typeof tile === 'number') setStays((before) => [...before, tile])
-      else if (does === 'early') setEarly(tile)
-      else setWrong((before) => [...before, tile])
+      else if (does !== 'early') setWrong((before) => [...before, tile])
       onMiss(does)
     }
   }

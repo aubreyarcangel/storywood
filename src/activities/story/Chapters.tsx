@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
 import { chapterLines, chapterName, type ChapterBook, type ChapterStory } from '../../content/chapter-books'
 import { lines } from '../../content/stories'
 import { BackToWood } from '../../ui/BackToWood'
+import { useTop } from '../../ui/useTop'
 import { MadePicture } from './MadePicture'
 import { smallPictureOf } from './pictures'
 import './story.css'
@@ -20,7 +20,7 @@ interface Props {
 /** A book in chapters, open at its list of them. Any one can be opened, in any order. */
 export function Chapters({ book, chapters, read, next, onOpen, onTreehouse }: Props) {
   // The treehouse may have been scrolled far down.
-  useEffect(() => void scrollTo(0, 0), [])
+  useTop()
   return (
     <main className="story chapters">
       <BackToWood name={lines.leave} onLeave={onTreehouse} />

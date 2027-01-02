@@ -7,6 +7,7 @@ import { dayOf, hasMet, SENTENCES_IN_A_SET, type PondView, type ReadingRecord } 
 import { BackToWood } from '../../ui/BackToWood'
 import { Trail } from '../../ui/Trail'
 import { soundsOf } from '../../ui/useSoundOut'
+import { useTop } from '../../ui/useTop'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
 import { ComeBack, wordComingBack } from '../questions/ComeBack'
@@ -49,6 +50,9 @@ export function SentenceActivity({ record, report, onLeave, pattern, pondIn }: P
   const [silly, setSilly] = useState(false)
   // Reading and building take turns, and reading is first. A sentence that cannot be built is read, and building waits for the next.
   const [extra, setExtra] = useState<ExtraWord>()
+  // Not when a picture is right, because the child is looking at it.
+  const showing = round?.phase === 'done' ? 'choosing' : round?.phase
+  useTop(turn, ending, silly, back !== undefined, showing, round?.toTeach[0]?.word.text)
 
   if (!round) {
     return (

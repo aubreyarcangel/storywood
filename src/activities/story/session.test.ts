@@ -128,6 +128,32 @@ describe('a story that also asks why', () => {
   })
 })
 
+describe('a story that also asks what a word means', () => {
+  const photo = allStories.find(({ id }) => id === 'the-big-elephant-photo')!
+  const meaning = photo.meaning!
+  const go = (events: StoryEvent[], from = newSession(photo, photo.trickyWords)) => events.reduce((session, event) => advance(photo, session, event), from)
+  const asked = go([{ type: 'begin', readingTo: 'nobody' }, ...photo.pages.map(() => forward), ...photo.questions.flatMap((q) => [heard, pick(q.answer), next])])
+  const close: StoryEvent = { type: 'look-back', open: false }
+
+  it('asks it last, and opens its page after a first miss only', () => {
+    expect(asked).toMatchObject({ stage: 'questions', question: 2 })
+    const once = go([heard, pick(meaning.wrong[0]!)], asked)
+    expect(once).toMatchObject({ lookingBack: true, settled: false })
+    expect(go([close, pick(meaning.wrong[1]!)], once)).toMatchObject({ lookingBack: false, settled: true })
+  })
+
+  it('tells the reading record nothing about it', () => {
+    const missed = go([heard, pick(meaning.wrong[0]!), close, pick(meaning.answer), next], asked)
+    expect(missed.stage).toBe('pictures')
+    expect(answersOf(missed)).toEqual(['right', 'right'])
+  })
+
+  it('starts again when the question has changed', () => {
+    expect(resumed(photo, asked)).not.toBeNull()
+    expect(resumed({ ...photo, meaning: { ...meaning, answer: 'A branch.' } }, asked)).toBeNull()
+  })
+})
+
 describe('picking a reading up again', () => {
   it('works from any step', () => {
     let session = newSession(story, story.trickyWords)

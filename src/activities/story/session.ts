@@ -5,7 +5,7 @@ import { shuffle } from '../shuffle'
 
 /**
  * One reading of one story: the invitation, any new tricky words, the pages without pictures, the questions
- * with *why* and its clue last, then the pages with pictures.
+ * with *why* and its clue, or what a word means, last, then the pages with pictures.
  * A session is plain data, so it can be saved after every step and picked up again.
  */
 export interface StorySession {
@@ -72,21 +72,26 @@ export const hasWordsToSkip = ({ toTeach }: StorySession): boolean => toTeach.le
 /** One question on the screen. */
 export interface Asked {
   /** One in words ends a chapter, and is asked as one with pictures is. */
-  kind: 'pictures' | 'words' | 'why' | 'clue'
+  kind: 'pictures' | 'words' | 'why' | 'clue' | 'meaning'
   ask: string
   answer: string
   wrong: readonly string[]
+  /** The page with the clue, counting from 1. It opens by itself after a first miss. */
+  page?: number
+  /** How the clue leads to the answer. Said once the question is settled: after *why*, only to a child who missed. */
+  because?: string
 }
 
 /** Every question of a story, in the order asked. */
-export const questionsOf = ({ questions, why, chapter }: Story): Asked[] => [
+export const questionsOf = ({ questions, why, meaning, chapter }: Story): Asked[] => [
   ...questions.map((question) => ({ kind: 'pictures' as const, ...question })),
   ...(why
     ? [
-        { kind: 'why' as const, ask: why.ask, answer: why.answer, wrong: why.wrong },
-        { kind: 'clue' as const, ask: lines.howDoYouKnow, answer: why.clue.line, wrong: why.clue.wrong },
+        { kind: 'why' as const, ask: why.ask, answer: why.answer, wrong: why.wrong, page: why.clue.page },
+        { kind: 'clue' as const, ask: lines.howDoYouKnow, answer: why.clue.line, wrong: why.clue.wrong, page: why.clue.page, because: why.because },
       ]
     : []),
+  ...(meaning ? [{ kind: 'meaning' as const, ask: meaning.ask, answer: meaning.answer, wrong: meaning.wrong, page: meaning.page, because: meaning.because }] : []),
   ...(chapter ? [{ kind: 'words' as const, ...chapter.inWords }] : []),
 ]
 
@@ -166,7 +171,7 @@ export function advance(story: Story, session: StorySession, event: StoryEvent):
   }
 }
 
-/** What each question with pictures showed, for the reading record. A missed *why* is no sign of trouble with a pattern, so it is left out. */
+/** What each question with pictures showed, for the reading record. A missed *why* or meaning is no sign of trouble with a pattern, so it is left out. */
 export const answersOf = (session: StorySession): Answer[] =>
   session.answers.map(({ right, scored }) => (!scored ? 'unheard' : right ? 'right' : 'missed'))
 
@@ -179,7 +184,7 @@ export function resumed(story: Story, saved: unknown): StorySession | null {
 }
 
 /** Changes whenever the story's words, tricky words or questions do, so a child never meets a new tricky word untaught, unless they skipped the cards. e2e/bookmarks.ts writes one too. */
-const shapeOf = (story: Story): string => JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions, ...(story.why ? [story.why] : []), ...(story.chapter ? [story.chapter.inWords] : [])])
+const shapeOf = (story: Story): string => JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions, ...(story.why ? [story.why] : []), ...(story.meaning ? [story.meaning] : []), ...(story.chapter ? [story.chapter.inWords] : [])])
 
 function turn(story: Story, session: StorySession, by: 1 | -1): StorySession {
   if (session.stage !== 'reading' && session.stage !== 'pictures') return session
@@ -200,5 +205,5 @@ function pick(story: Story, session: StorySession, choice: string): StorySession
   const settled = misses.length >= MISSES_BEFORE_ANSWER
   if (kind === 'pictures' || kind === 'words') return { ...session, answers, misses, settled }
   // The page with the clue opens by itself, because the child has to find something there.
-  return { ...session, misses, settled, missedWhy: true, lookingBack: !settled }
+  return { ...session, misses, settled, ...(kind !== 'meaning' && { missedWhy: true }), lookingBack: !settled }
 }
