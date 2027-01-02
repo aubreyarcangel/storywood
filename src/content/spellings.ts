@@ -79,6 +79,11 @@ const BEFORE_BUSH: ReadonlySet<string> = new Set([
   'radio', 'rhymes', 'sillier', 'silliest', 'silliness', 'sleepiness', 'sugar', 'sunnier', 'themselves', 'these',
 ])
 
+/** The `order` of the last lesson before the set on word parts. Many words only look as if they have one, such as *in*, *uncle* and *for*, so only a lesson's own words count for it. */
+const LAST_BEFORE_WORD_PARTS = 103
+/** Words of these lessons that stories and sentences already had. */
+const BEFORE_WORD_PARTS: ReadonlySet<string> = new Set(['actor', 'bicycle', 'bicycles', 'comic', 'conductor', 'music', 'plastic', 'preschool', 'sailor', 'tricycle'])
+
 /** Words that start like *unlock* or *dislike*, with nothing added in front. */
 const ONLY_LOOKS_LIKE_UN: ReadonlySet<string> = new Set(['under', 'dish', 'dishes', 'disk'])
 
@@ -102,6 +107,7 @@ export function patternsIn(text: string, home?: PatternId): PatternId[] {
     .filter((pattern) => !('choosesSpelling' in pattern) && counts(pattern))
     .filter(({ id, order }) => id === home || order <= LAST_OF_FIRST || !BEFORE_THEIR_LESSON.has(text))
     .filter(({ id, order }) => id === home || order <= LAST_BEFORE_BUSH || !BEFORE_BUSH.has(text))
+    .filter(({ id, order, words }) => order <= LAST_BEFORE_WORD_PARTS || ((words as readonly string[]).includes(text) && (id === home || !BEFORE_WORD_PARTS.has(text))))
     .map((pattern) => ({ pattern, at: partsTaught(found, { spellings: pattern as Spellings, sounds: pattern.sounds }) }))
     .filter(({ at }) => at.length > 0)
   const taughtBy = (id: PatternId) => all.find(({ pattern }) => pattern.id === id)?.at ?? []

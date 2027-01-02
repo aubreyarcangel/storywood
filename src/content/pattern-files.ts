@@ -105,6 +105,17 @@ import guRh from '../../content/patterns/gu_rh.json'
 import chInChef from '../../content/patterns/ch_sh.json'
 import soundsTheSame from '../../content/patterns/same.json'
 import enAtEnd from '../../content/patterns/en.json'
+import preBefore from '../../content/patterns/pre.json'
+import misAtStart from '../../content/patterns/mis.json'
+import overUnder from '../../content/patterns/over_under.json'
+import nonAtStart from '../../content/patterns/non.json'
+import mentAtEnd from '../../content/patterns/ment.json'
+import orIst from '../../content/patterns/or_ist.json'
+import ableIble from '../../content/patterns/able.json'
+import inIm from '../../content/patterns/in_im.json'
+import uniBiTri from '../../content/patterns/uni_bi_tri.json'
+import icAtEnd from '../../content/patterns/ic.json'
+import ousAtEnd from '../../content/patterns/ous.json'
 import yToI from '../../content/patterns/y_to_i.json'
 
 export const patternFiles = [
@@ -118,5 +129,5 @@ export const patternFiles = [
   quietBT, phGh, chInSchool, eigh, aughOugh, unDis, re, fulLess, ly, ness, notShort, littleMark,
   whose, eaInBread, oInMonkey, veAtEnd, ourInFour, ostInMost, threeBeats, twoVowels, elAl, tion, ture, sionSure, age,
   uInBush, magicE, earInEarth, fToV, ainAtEnd, ciTi, iInPizza, yInGym, guRh, chInChef, soundsTheSame,
-  enAtEnd,
+  enAtEnd, preBefore, misAtStart, overUnder, nonAtStart, mentAtEnd, orIst, ableIble, inIm, uniBiTri, icAtEnd, ousAtEnd,
 ].sort((a, b) => a.order - b.order)

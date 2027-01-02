@@ -1,0 +1,746 @@
+{
+  "id": "mis",
+  "approval": "draft",
+  "order": 105,
+  "grade": "2",
+  "label": "mis-",
+  "spokenName": "m, i, s at the start.",
+  "clearing": "word-endings",
+  "example": "mismatch",
+  "graphemes": [
+    "m i s"
+  ],
+  "where": "start",
+  "source": "New for Storywood, not in Spell Book. https://www.merriam-webster.com/dictionary/mis-",
+  "lesson": {
+    "lines": [
+      "mis at the start can say not the right way: spell, misspell.",
+      "We all misread a word now and then. We just read it again.",
+      "If the word starts with s, you will see two, as in misspell."
+    ],
+    "words": [
+      "mismatch",
+      "misread",
+      "misspell"
+    ]
+  },
+  "ruleBreakers": [
+    "mist"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "match",
+        "word": "mismatch",
+        "put": "Drag m, i, s to the start.",
+        "away": "Take m, i, s away."
+      },
+      {
+        "from": "print",
+        "word": "misprint",
+        "put": "Drag m, i, s to the start."
+      }
+    ],
+    "hint": "Look for m, i, s at the start.",
+    "why": {
+      "mismatch": "It has mis at the start.",
+      "match": "Nothing is added at the start.",
+      "misread": "It has mis at the start, then read.",
+      "reread": "It has re at the start, and it says again.",
+      "misplace": "It has mis at the start.",
+      "place": "Nothing is added at the start.",
+      "misprint": "It has mis at the start.",
+      "print": "Nothing is added at the start."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In mist, m, i, s is not a part you can take off. Tap it to hear it.",
+      "words": {
+        "mist": [
+          "mis"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "draft",
+    "groups": [
+      {
+        "hint": "Split after the part at the start.",
+        "words": [
+          "mismatch",
+          "misread",
+          "misplace",
+          "misprint",
+          "misspell",
+          "miscount",
+          "mishear"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "m",
+    "i",
+    "s"
+  ],
+  "words": [
+    "mismatch",
+    "mismatched",
+    "misread",
+    "misplace",
+    "misplaced",
+    "misprint",
+    "misspell",
+    "miscount",
+    "mishear",
+    "mistake"
+  ],
+  "pairs": [
+    {
+      "word": "mismatch",
+      "other": "match"
+    },
+    {
+      "word": "misread",
+      "other": "reread"
+    },
+    {
+      "word": "misplace",
+      "other": "place"
+    },
+    {
+      "word": "misprint",
+      "other": "print"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "mismatch",
+        "others": [
+          "match",
+          "mush"
+        ]
+      },
+      {
+        "word": "misread",
+        "others": [
+          "reread",
+          "reader"
+        ]
+      },
+      {
+        "word": "miscount",
+        "others": [
+          "count",
+          "counted"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "match",
+      "steps": [
+        {
+          "word": "mismatch",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "print",
+      "steps": [
+        {
+          "word": "misprint",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "count",
+      "steps": [
+        {
+          "word": "miscount",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "spell",
+      "steps": [
+        {
+          "word": "misspell",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "place",
+      "steps": [
+        {
+          "word": "misplace",
+          "decoy": "un"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "misprint",
+      "tiles": [
+        "i",
+        "t",
+        "r",
+        "s",
+        "n",
+        "m",
+        "p",
+        "i",
+        "v"
+      ]
+    },
+    {
+      "word": "mistake",
+      "tiles": [
+        "k",
+        "m",
+        "e",
+        "s",
+        "t",
+        "a",
+        "i",
+        "v"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "mis-1",
+      "approval": "draft",
+      "text": "The fox has mismatched socks.",
+      "pattern": "mis",
+      "patternWords": [
+        "mismatched"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "s_end",
+        "ed_end",
+        "tch",
+        "rabbit",
+        "mis"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-has-mismatched-socks"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-has-mismatched-socks"
+          }
+        },
+        {
+          "from": "mismatched",
+          "to": "matching",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-has-matching-socks"
+          }
+        },
+        {
+          "from": "socks",
+          "to": "mittens",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-has-mismatched-mittens"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis-2",
+      "approval": "draft",
+      "text": "The mouse has mismatched boots.",
+      "pattern": "mis",
+      "patternWords": [
+        "mismatched"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "s_end",
+        "ed_end",
+        "oo",
+        "tch",
+        "rabbit",
+        "mis"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-has-mismatched-boots"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-mismatched-boots"
+          }
+        },
+        {
+          "from": "mismatched",
+          "to": "yellow",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-yellow-boots"
+          }
+        },
+        {
+          "from": "boots",
+          "to": "skates",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-mismatched-skates"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis-3",
+      "approval": "draft",
+      "text": "The poster has a misprint.",
+      "pattern": "mis",
+      "patternWords": [
+        "misprint"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "er",
+        "rabbit",
+        "tiger",
+        "ost",
+        "mis"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "poster-has-misprint"
+      },
+      "wrong": [
+        {
+          "from": "poster",
+          "to": "book",
+          "picture": {
+            "kind": "drawn",
+            "id": "book-has-misprint"
+          }
+        },
+        {
+          "from": "misprint",
+          "to": "star",
+          "picture": {
+            "kind": "drawn",
+            "id": "poster-has-star"
+          }
+        },
+        {
+          "from": "poster",
+          "to": "card",
+          "picture": {
+            "kind": "drawn",
+            "id": "card-has-misprint"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis-4",
+      "approval": "draft",
+      "text": "The dog misplaced the hat.",
+      "pattern": "mis",
+      "patternWords": [
+        "misplaced"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ed_end",
+        "soft_c",
+        "rabbit",
+        "mis"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-misplaced-hat"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-misplaced-hat"
+          }
+        },
+        {
+          "from": "misplaced",
+          "to": "painted",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-painted-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "drum",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-misplaced-drum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis-5",
+      "approval": "draft",
+      "text": "The robot will misread the map.",
+      "pattern": "mis",
+      "patternWords": [
+        "misread"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "ea",
+        "rabbit",
+        "tiger",
+        "mis"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-will-misread-map"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-will-misread-map"
+          }
+        },
+        {
+          "from": "misread",
+          "to": "fold",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-will-fold-map"
+          }
+        },
+        {
+          "from": "map",
+          "to": "book",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-will-misread-book"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis-6",
+      "approval": "draft",
+      "text": "The hen will miscount the eggs.",
+      "pattern": "mis",
+      "patternWords": [
+        "miscount"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "end-blends",
+        "ff",
+        "s_end",
+        "rabbit",
+        "dbl",
+        "mis"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "hen-will-miscount-eggs"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-will-miscount-eggs"
+          }
+        },
+        {
+          "from": "miscount",
+          "to": "wash",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-will-wash-eggs"
+          }
+        },
+        {
+          "from": "eggs",
+          "to": "plums",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-will-miscount-plums"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis-7",
+      "approval": "draft",
+      "text": "The mismatched cups are on the table.",
+      "pattern": "mis",
+      "patternWords": [
+        "mismatched"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "s_end",
+        "ed_end",
+        "tch",
+        "rabbit",
+        "tiger",
+        "le",
+        "mis"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mismatched-cups-on-table"
+      },
+      "wrong": [
+        {
+          "from": "mismatched",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "blue-cups-on-table"
+          }
+        },
+        {
+          "from": "cups",
+          "to": "bowls",
+          "picture": {
+            "kind": "drawn",
+            "id": "mismatched-bowls-on-table"
+          }
+        },
+        {
+          "from": "table",
+          "to": "shelf",
+          "picture": {
+            "kind": "drawn",
+            "id": "mismatched-cups-on-shelf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis-8",
+      "approval": "draft",
+      "text": "The goat misplaced the red kite.",
+      "pattern": "mis",
+      "patternWords": [
+        "misplaced"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "oa",
+        "ed_end",
+        "soft_c",
+        "rabbit",
+        "mis"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-misplaced-red-kite"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-misplaced-red-kite"
+          }
+        },
+        {
+          "from": "misplaced",
+          "to": "fixed",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-fixed-red-kite"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-misplaced-green-kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis-9",
+      "approval": "draft",
+      "text": "The crab has mismatched mittens.",
+      "pattern": "mis",
+      "patternWords": [
+        "mismatched"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "ed_end",
+        "tch",
+        "rabbit",
+        "mis"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "crab-has-mismatched-mittens"
+      },
+      "wrong": [
+        {
+          "from": "crab",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-has-mismatched-mittens"
+          }
+        },
+        {
+          "from": "mismatched",
+          "to": "green",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-has-green-mittens"
+          }
+        },
+        {
+          "from": "mittens",
+          "to": "skates",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-has-mismatched-skates"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis-10",
+      "approval": "draft",
+      "text": "The pig will miscount the plates.",
+      "pattern": "mis",
+      "patternWords": [
+        "miscount"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ou",
+        "start-blends",
+        "end-blends",
+        "ff",
+        "s_end",
+        "rabbit",
+        "mis"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-will-miscount-plates"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "goose",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-will-miscount-plates"
+          }
+        },
+        {
+          "from": "miscount",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-will-paint-plates"
+          }
+        },
+        {
+          "from": "plates",
+          "to": "cups",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-will-miscount-cups"
+          }
+        }
+      ]
+    }
+  ]
+}

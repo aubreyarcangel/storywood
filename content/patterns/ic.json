@@ -1,0 +1,737 @@
+{
+  "id": "ic",
+  "approval": "draft",
+  "order": 113,
+  "grade": "2",
+  "label": "-ic",
+  "spokenName": "i, c at the end.",
+  "clearing": "word-endings",
+  "example": "magnetic",
+  "graphemes": [
+    "i c"
+  ],
+  "where": "end",
+  "source": "New for Storywood, not in Spell Book. https://www.merriam-webster.com/dictionary/-ic",
+  "lesson": {
+    "lines": [
+      "i, c at the end can say like, or about: poet, poetic.",
+      "The strong beat comes right before it: magnet, magnetic.",
+      "The last sound is k, and here we write just c.",
+      "In some words, there is no word left when you take i, c off: music, plastic."
+    ],
+    "words": [
+      "magnetic",
+      "poetic",
+      "athletic"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "magnet",
+        "word": "magnetic",
+        "put": "Drag i, c to the end.",
+        "away": "Take i, c away."
+      },
+      {
+        "from": "poet",
+        "word": "poetic",
+        "put": "Drag i, c to the end."
+      }
+    ],
+    "hint": "Look for i, c at the end.",
+    "why": {
+      "magnetic": "It has i, c at the end.",
+      "magnet": "Nothing is added at the end.",
+      "artistic": "It has i, c at the end.",
+      "artist": "Nothing is added at the end.",
+      "athletic": "It has i, c at the end, and the e is gone.",
+      "athlete": "Nothing is added at the end.",
+      "poetic": "It has i, c at the end.",
+      "poet": "Nothing is added at the end."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "i",
+    "k"
+  ],
+  "words": [
+    "magnetic",
+    "artistic",
+    "athletic",
+    "poetic",
+    "acrobatic",
+    "electric",
+    "gigantic",
+    "fantastic",
+    "cosmic",
+    "comic",
+    "plastic",
+    "music"
+  ],
+  "pairs": [
+    {
+      "word": "magnetic",
+      "other": "magnet"
+    },
+    {
+      "word": "artistic",
+      "other": "artist"
+    },
+    {
+      "word": "athletic",
+      "other": "athlete"
+    },
+    {
+      "word": "poetic",
+      "other": "poet"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "magnetic",
+        "others": [
+          "magnet",
+          "magic"
+        ]
+      },
+      {
+        "word": "comic",
+        "others": [
+          "comb",
+          "cone"
+        ]
+      },
+      {
+        "word": "artistic",
+        "others": [
+          "artist",
+          "art"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "magnet",
+      "steps": [
+        {
+          "word": "magnetic",
+          "decoy": "ful"
+        }
+      ]
+    },
+    {
+      "start": "artist",
+      "steps": [
+        {
+          "word": "artistic",
+          "decoy": "ness"
+        }
+      ]
+    },
+    {
+      "start": "poet",
+      "steps": [
+        {
+          "word": "poetic",
+          "decoy": "ful"
+        }
+      ]
+    },
+    {
+      "start": "acrobat",
+      "steps": [
+        {
+          "word": "acrobatic",
+          "decoy": "ness"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "comic",
+      "tiles": [
+        "c",
+        "m",
+        "i",
+        "c",
+        "b",
+        "o"
+      ]
+    },
+    {
+      "word": "cosmic",
+      "tiles": [
+        "o",
+        "i",
+        "m",
+        "s",
+        "c",
+        "c",
+        "b"
+      ]
+    },
+    {
+      "word": "poetic",
+      "tiles": [
+        "b",
+        "p",
+        "i",
+        "t",
+        "c",
+        "e",
+        "o"
+      ]
+    },
+    {
+      "word": "magnetic",
+      "tiles": [
+        "c",
+        "i",
+        "t",
+        "m",
+        "j",
+        "g",
+        "e",
+        "n",
+        "a"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ic-1",
+      "approval": "draft",
+      "text": "The gigantic melon is on the cart.",
+      "pattern": "ic",
+      "patternWords": [
+        "gigantic"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ar",
+        "soft_g",
+        "rabbit",
+        "tiger",
+        "beats",
+        "ic"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "gigantic-melon-on-cart"
+      },
+      "wrong": [
+        {
+          "from": "gigantic",
+          "to": "tiny",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiny-melon-on-cart"
+          }
+        },
+        {
+          "from": "melon",
+          "to": "egg",
+          "picture": {
+            "kind": "drawn",
+            "id": "gigantic-egg-on-cart"
+          }
+        },
+        {
+          "from": "cart",
+          "to": "table",
+          "picture": {
+            "kind": "drawn",
+            "id": "gigantic-melon-on-table"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ic-2",
+      "approval": "draft",
+      "text": "The athletic goat has a ball.",
+      "pattern": "ic",
+      "patternWords": [
+        "athletic"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "ff",
+        "all",
+        "oa",
+        "tiger",
+        "beats",
+        "ic"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "athletic-goat-has-ball"
+      },
+      "wrong": [
+        {
+          "from": "athletic",
+          "to": "sleepy",
+          "picture": {
+            "kind": "drawn",
+            "id": "sleepy-goat-has-ball"
+          }
+        },
+        {
+          "from": "goat",
+          "to": "sheep",
+          "picture": {
+            "kind": "drawn",
+            "id": "athletic-sheep-has-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "book",
+          "picture": {
+            "kind": "drawn",
+            "id": "athletic-goat-has-book"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ic-3",
+      "approval": "draft",
+      "text": "The magnetic star is on the fridge.",
+      "pattern": "ic",
+      "patternWords": [
+        "magnetic"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ar",
+        "dge",
+        "tiger",
+        "beats",
+        "ic"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "magnetic-star-on-fridge"
+      },
+      "wrong": [
+        {
+          "from": "magnetic",
+          "to": "paper",
+          "picture": {
+            "kind": "drawn",
+            "id": "paper-star-on-fridge"
+          }
+        },
+        {
+          "from": "star",
+          "to": "moon",
+          "picture": {
+            "kind": "drawn",
+            "id": "magnetic-moon-on-fridge"
+          }
+        },
+        {
+          "from": "fridge",
+          "to": "door",
+          "picture": {
+            "kind": "drawn",
+            "id": "magnetic-star-on-door"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ic-4",
+      "approval": "draft",
+      "text": "The electric car is by the barn.",
+      "pattern": "ic",
+      "patternWords": [
+        "electric"
+      ],
+      "needs": [
+        "short-vowels",
+        "y_eye",
+        "ar",
+        "rabbit",
+        "beats",
+        "ic"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "electric-car-by-barn"
+      },
+      "wrong": [
+        {
+          "from": "electric",
+          "to": "wooden",
+          "picture": {
+            "kind": "drawn",
+            "id": "wooden-car-by-barn"
+          }
+        },
+        {
+          "from": "car",
+          "to": "bike",
+          "picture": {
+            "kind": "drawn",
+            "id": "electric-bike-by-barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "tree",
+          "picture": {
+            "kind": "drawn",
+            "id": "electric-car-by-tree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ic-5",
+      "approval": "draft",
+      "text": "The fantastic hat has wheels.",
+      "pattern": "ic",
+      "patternWords": [
+        "fantastic"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "wh",
+        "s_end",
+        "ee",
+        "rabbit",
+        "beats",
+        "ic"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fantastic-hat-has-wheels"
+      },
+      "wrong": [
+        {
+          "from": "fantastic",
+          "to": "plain",
+          "picture": {
+            "kind": "drawn",
+            "id": "plain-hat-has-wheels"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "fantastic-boat-has-wheels"
+          }
+        },
+        {
+          "from": "wheels",
+          "to": "bells",
+          "picture": {
+            "kind": "drawn",
+            "id": "fantastic-hat-has-bells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ic-6",
+      "approval": "draft",
+      "text": "The acrobatic mouse is on a ball.",
+      "pattern": "ic",
+      "patternWords": [
+        "acrobatic"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "ff",
+        "all",
+        "tiger",
+        "beats",
+        "ic"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "acrobatic-mouse-on-ball"
+      },
+      "wrong": [
+        {
+          "from": "acrobatic",
+          "to": "wooden",
+          "picture": {
+            "kind": "drawn",
+            "id": "wooden-mouse-on-ball"
+          }
+        },
+        {
+          "from": "mouse",
+          "to": "rabbit",
+          "picture": {
+            "kind": "drawn",
+            "id": "acrobatic-rabbit-on-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "acrobatic-mouse-on-box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ic-7",
+      "approval": "draft",
+      "text": "The gigantic snail is by the house.",
+      "pattern": "ic",
+      "patternWords": [
+        "gigantic"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "ai",
+        "y_eye",
+        "soft_g",
+        "rabbit",
+        "beats",
+        "ic"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "gigantic-snail-by-house"
+      },
+      "wrong": [
+        {
+          "from": "gigantic",
+          "to": "tiny",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiny-snail-by-house"
+          }
+        },
+        {
+          "from": "snail",
+          "to": "turtle",
+          "picture": {
+            "kind": "drawn",
+            "id": "gigantic-turtle-by-house"
+          }
+        },
+        {
+          "from": "house",
+          "to": "tree",
+          "picture": {
+            "kind": "drawn",
+            "id": "gigantic-snail-by-tree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ic-8",
+      "approval": "draft",
+      "text": "The comic book is on the bed.",
+      "pattern": "ic",
+      "patternWords": [
+        "comic"
+      ],
+      "needs": [
+        "short-vowels",
+        "oobook",
+        "tiger",
+        "ic"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "comic-book-on-bed"
+      },
+      "wrong": [
+        {
+          "from": "comic",
+          "to": "music",
+          "picture": {
+            "kind": "drawn",
+            "id": "music-book-on-bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "chair",
+          "picture": {
+            "kind": "drawn",
+            "id": "comic-book-on-chair"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "rug",
+          "picture": {
+            "kind": "drawn",
+            "id": "comic-book-on-rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ic-9",
+      "approval": "draft",
+      "text": "The cat has a plastic umbrella.",
+      "pattern": "ic",
+      "patternWords": [
+        "plastic"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "rabbit",
+        "ic"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-has-plastic-umbrella"
+      },
+      "wrong": [
+        {
+          "from": "plastic",
+          "to": "paper",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-has-paper-umbrella"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-plastic-umbrella"
+          }
+        },
+        {
+          "from": "umbrella",
+          "to": "bowl",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-has-plastic-bowl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ic-10",
+      "approval": "draft",
+      "text": "The artistic pig is by the gate.",
+      "pattern": "ic",
+      "patternWords": [
+        "artistic"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "y_eye",
+        "ar",
+        "rabbit",
+        "beats",
+        "ic"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "artistic-pig-by-gate"
+      },
+      "wrong": [
+        {
+          "from": "artistic",
+          "to": "athletic",
+          "picture": {
+            "kind": "drawn",
+            "id": "athletic-pig-by-gate"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "elephant",
+          "picture": {
+            "kind": "drawn",
+            "id": "artistic-elephant-by-gate"
+          }
+        },
+        {
+          "from": "gate",
+          "to": "tree",
+          "picture": {
+            "kind": "drawn",
+            "id": "artistic-pig-by-tree"
+          }
+        }
+      ]
+    }
+  ]
+}

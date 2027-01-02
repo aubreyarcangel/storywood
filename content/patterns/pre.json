@@ -1,0 +1,756 @@
+{
+  "id": "pre",
+  "approval": "draft",
+  "order": 104,
+  "grade": "2",
+  "label": "pre-",
+  "spokenName": "p, r, e at the start.",
+  "clearing": "word-endings",
+  "example": "preschool",
+  "graphemes": [
+    "p r e"
+  ],
+  "where": "start",
+  "source": "New for Storywood, not in Spell Book. https://www.merriam-webster.com/dictionary/pre-",
+  "lesson": {
+    "lines": [
+      "pre is a prefix, a part we put at the start. It can say before: heat, preheat.",
+      "When you preheat an oven, you heat it before you bake.",
+      "Preschool comes before kindergarten."
+    ],
+    "words": [
+      "preheat",
+      "preschool",
+      "preview"
+    ]
+  },
+  "ruleBreakers": [
+    "pretzel"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "heat",
+        "word": "preheat",
+        "put": "Drag p, r, e to the start.",
+        "away": "Take p, r, e away."
+      },
+      {
+        "from": "mix",
+        "word": "premix",
+        "put": "Drag p, r, e to the start."
+      }
+    ],
+    "hint": "Look for p, r, e at the start.",
+    "why": {
+      "preheat": "It has pre at the start, and it says before.",
+      "reheat": "It has re at the start, and it says again.",
+      "precook": "It has pre at the start.",
+      "cook": "Nothing is added at the start.",
+      "premix": "It has pre at the start, and it says before.",
+      "remix": "It has re at the start, and it says again.",
+      "preview": "It has pre at the start.",
+      "view": "Nothing is added at the start."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In pretzel, p, r, e does not say before. Tap it to hear it.",
+      "words": {
+        "pretzel": [
+          "pre"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "draft",
+    "groups": [
+      {
+        "hint": "Split after the part at the start.",
+        "words": [
+          "preschool",
+          "preheat",
+          "preview",
+          "precook",
+          "prewash",
+          "presoak",
+          "precut",
+          "premix"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "p",
+    "r",
+    "ee"
+  ],
+  "words": [
+    "preschool",
+    "preheat",
+    "preview",
+    "precook",
+    "prewash",
+    "presoak",
+    "precut",
+    "premix",
+    "prefix",
+    "preplan"
+  ],
+  "pairs": [
+    {
+      "word": "preheat",
+      "other": "reheat"
+    },
+    {
+      "word": "precook",
+      "other": "cook"
+    },
+    {
+      "word": "premix",
+      "other": "remix"
+    },
+    {
+      "word": "preview",
+      "other": "view"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "preheat",
+        "others": [
+          "heat",
+          "reheat"
+        ]
+      },
+      {
+        "word": "premix",
+        "others": [
+          "mix",
+          "remix"
+        ]
+      },
+      {
+        "word": "preschool",
+        "others": [
+          "school",
+          "schools"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "heat",
+      "steps": [
+        {
+          "word": "preheat",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "cook",
+      "steps": [
+        {
+          "word": "precook",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "school",
+      "steps": [
+        {
+          "word": "preschool",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "wash",
+      "steps": [
+        {
+          "word": "prewash",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "soak",
+      "steps": [
+        {
+          "word": "presoak",
+          "decoy": "un"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "premix",
+      "tiles": [
+        "b",
+        "i",
+        "m",
+        "r",
+        "e",
+        "p",
+        "x"
+      ]
+    },
+    {
+      "word": "precut",
+      "tiles": [
+        "e",
+        "r",
+        "p",
+        "c",
+        "j",
+        "u",
+        "t"
+      ]
+    },
+    {
+      "word": "prefix",
+      "tiles": [
+        "x",
+        "r",
+        "f",
+        "b",
+        "p",
+        "e",
+        "i"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "pre-1",
+      "approval": "draft",
+      "text": "The pig can preheat the oven.",
+      "pattern": "pre",
+      "patternWords": [
+        "preheat"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ea",
+        "tiger",
+        "o_u",
+        "pre"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-can-preheat-oven"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-can-preheat-oven"
+          }
+        },
+        {
+          "from": "preheat",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-paint-oven"
+          }
+        },
+        {
+          "from": "oven",
+          "to": "pan",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-preheat-pan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre-2",
+      "approval": "draft",
+      "text": "The chicks are at the preschool.",
+      "pattern": "pre",
+      "patternWords": [
+        "preschool"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "ch",
+        "start-blends",
+        "s_end",
+        "oo",
+        "tiger",
+        "ch_k",
+        "pre"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "chicks-at-preschool"
+      },
+      "wrong": [
+        {
+          "from": "chicks",
+          "to": "lambs",
+          "picture": {
+            "kind": "drawn",
+            "id": "lambs-at-preschool"
+          }
+        },
+        {
+          "from": "chicks",
+          "to": "cubs",
+          "picture": {
+            "kind": "drawn",
+            "id": "cubs-at-preschool"
+          }
+        },
+        {
+          "from": "preschool",
+          "to": "pond",
+          "picture": {
+            "kind": "drawn",
+            "id": "chicks-at-pond"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre-3",
+      "approval": "draft",
+      "text": "The preschool has a red door.",
+      "pattern": "pre",
+      "patternWords": [
+        "preschool"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "oo",
+        "tiger",
+        "ch_k",
+        "our_or",
+        "pre"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "preschool-has-red-door"
+      },
+      "wrong": [
+        {
+          "from": "preschool",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "barn-has-red-door"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "preschool-has-blue-door"
+          }
+        },
+        {
+          "from": "door",
+          "to": "roof",
+          "picture": {
+            "kind": "drawn",
+            "id": "preschool-has-red-roof"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre-4",
+      "approval": "draft",
+      "text": "The otter can presoak the socks.",
+      "pattern": "pre",
+      "patternWords": [
+        "presoak"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "s_end",
+        "oa",
+        "er",
+        "rabbit",
+        "tiger",
+        "pre"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "otter-can-presoak-socks"
+      },
+      "wrong": [
+        {
+          "from": "otter",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-can-presoak-socks"
+          }
+        },
+        {
+          "from": "presoak",
+          "to": "fold",
+          "picture": {
+            "kind": "drawn",
+            "id": "otter-can-fold-socks"
+          }
+        },
+        {
+          "from": "socks",
+          "to": "cups",
+          "picture": {
+            "kind": "drawn",
+            "id": "otter-can-presoak-cups"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre-5",
+      "approval": "draft",
+      "text": "The goose can prewash the towel.",
+      "pattern": "pre",
+      "patternWords": [
+        "prewash"
+      ],
+      "needs": [
+        "short-a",
+        "sh",
+        "ou",
+        "start-blends",
+        "oo",
+        "tiger",
+        "wa",
+        "el_al",
+        "pre"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goose-can-prewash-towel"
+      },
+      "wrong": [
+        {
+          "from": "goose",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-prewash-towel"
+          }
+        },
+        {
+          "from": "prewash",
+          "to": "fold",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-can-fold-towel"
+          }
+        },
+        {
+          "from": "towel",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-can-prewash-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre-6",
+      "approval": "draft",
+      "text": "The fox can premix the paint.",
+      "pattern": "pre",
+      "patternWords": [
+        "premix"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "ai",
+        "tiger",
+        "pre"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-can-premix-paint"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "owl",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-can-premix-paint"
+          }
+        },
+        {
+          "from": "premix",
+          "to": "pour",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-can-pour-paint"
+          }
+        },
+        {
+          "from": "paint",
+          "to": "batter",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-can-premix-batter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre-7",
+      "approval": "draft",
+      "text": "The pig can precook the beans.",
+      "pattern": "pre",
+      "patternWords": [
+        "precook"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "ea",
+        "oobook",
+        "tiger",
+        "pre"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-can-precook-beans"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-precook-beans"
+          }
+        },
+        {
+          "from": "precook",
+          "to": "eat",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-eat-beans"
+          }
+        },
+        {
+          "from": "beans",
+          "to": "corn",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-precook-corn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre-8",
+      "approval": "draft",
+      "text": "The precut paper is on the desk.",
+      "pattern": "pre",
+      "patternWords": [
+        "precut"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "er",
+        "tiger",
+        "pre"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "precut-paper-on-desk"
+      },
+      "wrong": [
+        {
+          "from": "precut",
+          "to": "rolled",
+          "picture": {
+            "kind": "drawn",
+            "id": "rolled-paper-on-desk"
+          }
+        },
+        {
+          "from": "paper",
+          "to": "wood",
+          "picture": {
+            "kind": "drawn",
+            "id": "precut-wood-on-desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "chair",
+          "picture": {
+            "kind": "drawn",
+            "id": "precut-paper-on-chair"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre-9",
+      "approval": "draft",
+      "text": "The dog got a preview of the show.",
+      "pattern": "pre",
+      "patternWords": [
+        "preview"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "ow",
+        "tiger",
+        "pre"
+      ],
+      "trickyWords": [
+        "the",
+        "a",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-got-preview-of-show"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-got-preview-of-show"
+          }
+        },
+        {
+          "from": "preview",
+          "to": "picture",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-got-picture-of-show"
+          }
+        },
+        {
+          "from": "show",
+          "to": "game",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-got-preview-of-game"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre-10",
+      "approval": "draft",
+      "text": "The bus is at the preschool.",
+      "pattern": "pre",
+      "patternWords": [
+        "preschool"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "oo",
+        "tiger",
+        "ch_k",
+        "pre"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bus-at-preschool"
+      },
+      "wrong": [
+        {
+          "from": "bus",
+          "to": "truck",
+          "picture": {
+            "kind": "drawn",
+            "id": "truck-at-preschool"
+          }
+        },
+        {
+          "from": "bus",
+          "to": "bike",
+          "picture": {
+            "kind": "drawn",
+            "id": "bike-at-preschool"
+          }
+        },
+        {
+          "from": "preschool",
+          "to": "farm",
+          "picture": {
+            "kind": "drawn",
+            "id": "bus-at-farm"
+          }
+        }
+      ]
+    }
+  ]
+}

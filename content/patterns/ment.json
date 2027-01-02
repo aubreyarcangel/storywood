@@ -1,0 +1,763 @@
+{
+  "id": "ment",
+  "approval": "draft",
+  "order": 108,
+  "grade": "2",
+  "label": "-ment",
+  "spokenName": "m, e, n, t at the end.",
+  "clearing": "word-endings",
+  "example": "shipment",
+  "graphemes": [
+    "+m +e +n +t"
+  ],
+  "source": "New for Storywood, not in Spell Book. https://www.merriam-webster.com/dictionary/-ment",
+  "lesson": {
+    "lines": [
+      "ment at the end can turn a doing word into a naming word: pay, payment.",
+      "ment is one quick beat, and the e before it stays: move, movement.",
+      "Basement and apartment end in ment too. They name places."
+    ],
+    "words": [
+      "payment",
+      "movement",
+      "basement"
+    ]
+  },
+  "ruleBreakers": [
+    "cement"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "pay",
+        "word": "payment",
+        "put": "Drag m, e, n, t to the end.",
+        "away": "Take m, e, n, t away."
+      },
+      {
+        "from": "ship",
+        "word": "shipment",
+        "put": "Drag m, e, n, t to the end."
+      }
+    ],
+    "hint": "Look for m, e, n, t at the end.",
+    "why": {
+      "payment": "It has m, e, n, t at the end.",
+      "pay": "Nothing is added at the end.",
+      "movement": "It has m, e, n, t at the end.",
+      "move": "Nothing is added at the end.",
+      "enjoyment": "It has m, e, n, t at the end.",
+      "enjoy": "Nothing is added at the end.",
+      "shipment": "It has m, e, n, t at the end.",
+      "ship": "Nothing is added at the end."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In cement, m, e, n, t is not a part you can take off. Tap it to hear it.",
+      "words": {
+        "cement": [
+          "ment"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "draft",
+    "groups": [
+      {
+        "hint": "Split before the part at the end.",
+        "words": [
+          "shipment",
+          "payment",
+          "movement",
+          "pavement",
+          "basement"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "m",
+    "uh",
+    "n",
+    "t"
+  ],
+  "words": [
+    "shipment",
+    "payment",
+    "movement",
+    "enjoyment",
+    "excitement",
+    "agreement",
+    "amazement",
+    "equipment",
+    "pavement",
+    "basement",
+    "apartment"
+  ],
+  "pairs": [
+    {
+      "word": "payment",
+      "other": "pay"
+    },
+    {
+      "word": "movement",
+      "other": "move"
+    },
+    {
+      "word": "enjoyment",
+      "other": "enjoy"
+    },
+    {
+      "word": "shipment",
+      "other": "ship"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "payment",
+        "others": [
+          "pay",
+          "player"
+        ]
+      },
+      {
+        "word": "movement",
+        "others": [
+          "move",
+          "moved"
+        ]
+      },
+      {
+        "word": "agreement",
+        "others": [
+          "agree",
+          "green"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "pay",
+      "steps": [
+        {
+          "word": "payment",
+          "decoy": "ful"
+        }
+      ]
+    },
+    {
+      "start": "ship",
+      "steps": [
+        {
+          "word": "shipment",
+          "decoy": "ful"
+        }
+      ]
+    },
+    {
+      "start": "move",
+      "steps": [
+        {
+          "word": "movement",
+          "decoy": "ful"
+        }
+      ]
+    },
+    {
+      "start": "enjoy",
+      "steps": [
+        {
+          "word": "enjoyment",
+          "decoy": "ful"
+        }
+      ]
+    },
+    {
+      "start": "agree",
+      "steps": [
+        {
+          "word": "agreement",
+          "decoy": "ful"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "movement",
+      "tiles": [
+        "o",
+        "v",
+        "t",
+        "m",
+        "e",
+        "m",
+        "n",
+        "e",
+        "l"
+      ]
+    },
+    {
+      "word": "enjoyment",
+      "tiles": [
+        "n",
+        "m",
+        "n",
+        "o",
+        "y",
+        "t",
+        "e",
+        "l",
+        "j",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ment-1",
+      "approval": "draft",
+      "text": "The shipment of plums is on the boat.",
+      "pattern": "ment",
+      "patternWords": [
+        "shipment"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "s_end",
+        "oa",
+        "rabbit",
+        "en",
+        "ment"
+      ],
+      "trickyWords": [
+        "the",
+        "of",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "shipment-of-plums-on-boat"
+      },
+      "wrong": [
+        {
+          "from": "shipment",
+          "to": "picture",
+          "picture": {
+            "kind": "drawn",
+            "id": "picture-of-plums-on-boat"
+          }
+        },
+        {
+          "from": "plums",
+          "to": "melons",
+          "picture": {
+            "kind": "drawn",
+            "id": "shipment-of-melons-on-boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "truck",
+          "picture": {
+            "kind": "drawn",
+            "id": "shipment-of-plums-on-truck"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ment-2",
+      "approval": "draft",
+      "text": "The lamp is in the basement.",
+      "pattern": "ment",
+      "patternWords": [
+        "basement"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "end-blends",
+        "rabbit",
+        "en",
+        "ment"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "lamp-in-basement"
+      },
+      "wrong": [
+        {
+          "from": "lamp",
+          "to": "drum",
+          "picture": {
+            "kind": "drawn",
+            "id": "drum-in-basement"
+          }
+        },
+        {
+          "from": "lamp",
+          "to": "chair",
+          "picture": {
+            "kind": "drawn",
+            "id": "chair-in-basement"
+          }
+        },
+        {
+          "from": "basement",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "lamp-in-barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ment-3",
+      "approval": "draft",
+      "text": "The equipment is in the wagon.",
+      "pattern": "ment",
+      "patternWords": [
+        "equipment"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "qu",
+        "rabbit",
+        "tiger",
+        "beats",
+        "en",
+        "ment"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "equipment-in-wagon"
+      },
+      "wrong": [
+        {
+          "from": "equipment",
+          "to": "hay",
+          "picture": {
+            "kind": "drawn",
+            "id": "hay-in-wagon"
+          }
+        },
+        {
+          "from": "in",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "equipment-under-wagon"
+          }
+        },
+        {
+          "from": "wagon",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "equipment-in-barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ment-4",
+      "approval": "draft",
+      "text": "The chalk star is on the pavement.",
+      "pattern": "ment",
+      "patternWords": [
+        "pavement"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ch",
+        "start-blends",
+        "ar",
+        "al",
+        "rabbit",
+        "en",
+        "ment"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "chalk-star-on-pavement"
+      },
+      "wrong": [
+        {
+          "from": "star",
+          "to": "moon",
+          "picture": {
+            "kind": "drawn",
+            "id": "chalk-moon-on-pavement"
+          }
+        },
+        {
+          "from": "star",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "chalk-cat-on-pavement"
+          }
+        },
+        {
+          "from": "pavement",
+          "to": "wall",
+          "picture": {
+            "kind": "drawn",
+            "id": "chalk-star-on-wall"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ment-5",
+      "approval": "draft",
+      "text": "The cub jumped with excitement.",
+      "pattern": "ment",
+      "patternWords": [
+        "excitement"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "i_e",
+        "end-blends",
+        "ed_end",
+        "soft_c",
+        "rabbit",
+        "beats",
+        "en",
+        "ment"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-jumped-with-excitement"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-jumped-with-excitement"
+          }
+        },
+        {
+          "from": "jumped",
+          "to": "danced",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-danced-with-excitement"
+          }
+        },
+        {
+          "from": "excitement",
+          "to": "pancakes",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-jumped-with-pancakes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ment-6",
+      "approval": "draft",
+      "text": "The owl looked at the moon in amazement.",
+      "pattern": "ment",
+      "patternWords": [
+        "amazement"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "ou",
+        "ed_end",
+        "oo",
+        "oobook",
+        "rabbit",
+        "a_start",
+        "beats",
+        "en",
+        "ment"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "owl-looked-at-moon-in-amazement"
+      },
+      "wrong": [
+        {
+          "from": "owl",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-looked-at-moon-in-amazement"
+          }
+        },
+        {
+          "from": "moon",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-looked-at-cake-in-amazement"
+          }
+        },
+        {
+          "from": "amazement",
+          "to": "boots",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-looked-at-moon-in-boots"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ment-7",
+      "approval": "draft",
+      "text": "The goat put the payment in the jar.",
+      "pattern": "ment",
+      "patternWords": [
+        "payment"
+      ],
+      "needs": [
+        "short-vowels",
+        "ai",
+        "oa",
+        "ar",
+        "tiger",
+        "en",
+        "ment"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-put-payment-in-jar"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-put-payment-in-jar"
+          }
+        },
+        {
+          "from": "payment",
+          "to": "lemon",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-put-lemon-in-jar"
+          }
+        },
+        {
+          "from": "jar",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-put-payment-in-box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ment-8",
+      "approval": "draft",
+      "text": "The mice have an apartment in the tree.",
+      "pattern": "ment",
+      "patternWords": [
+        "apartment"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "ee",
+        "ar",
+        "soft_c",
+        "rabbit",
+        "a_start",
+        "ve",
+        "beats",
+        "en",
+        "ment"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mice-have-apartment-in-tree"
+      },
+      "wrong": [
+        {
+          "from": "mice",
+          "to": "birds",
+          "picture": {
+            "kind": "drawn",
+            "id": "birds-have-apartment-in-tree"
+          }
+        },
+        {
+          "from": "apartment",
+          "to": "umbrella",
+          "picture": {
+            "kind": "drawn",
+            "id": "mice-have-umbrella-in-tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "mice-have-apartment-in-barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ment-9",
+      "approval": "draft",
+      "text": "The sheep ate the pie with enjoyment.",
+      "pattern": "ment",
+      "patternWords": [
+        "enjoyment"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "a_e",
+        "th",
+        "ee",
+        "oi",
+        "ie",
+        "tiger",
+        "beats",
+        "en",
+        "ment"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sheep-ate-pie-with-enjoyment"
+      },
+      "wrong": [
+        {
+          "from": "sheep",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-ate-pie-with-enjoyment"
+          }
+        },
+        {
+          "from": "pie",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-ate-cake-with-enjoyment"
+          }
+        },
+        {
+          "from": "enjoyment",
+          "to": "mittens",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-ate-pie-with-mittens"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ment-10",
+      "approval": "draft",
+      "text": "The dog and the hen made an agreement.",
+      "pattern": "ment",
+      "patternWords": [
+        "agreement"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "ee",
+        "tiger",
+        "a_start",
+        "beats",
+        "en",
+        "ment"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-and-hen-made-agreement"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-and-hen-made-agreement"
+          }
+        },
+        {
+          "from": "hen",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-cow-made-agreement"
+          }
+        },
+        {
+          "from": "agreement",
+          "to": "airplane",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-hen-made-airplane"
+          }
+        }
+      ]
+    }
+  ]
+}

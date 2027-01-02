@@ -1,0 +1,779 @@
+{
+  "id": "over_under",
+  "approval": "draft",
+  "order": 106,
+  "grade": "2",
+  "label": "over- under-",
+  "spokenName": "The words over and under at the start.",
+  "clearing": "word-endings",
+  "example": "overflow",
+  "graphemes": [
+    "o v er",
+    "u n d er"
+  ],
+  "where": "start",
+  "source": "New for Storywood, not in Spell Book. https://www.merriam-webster.com/dictionary/over and https://www.merriam-webster.com/dictionary/under-",
+  "lesson": {
+    "lines": [
+      "The word over at the start can say above, or too much: overhead, overflow.",
+      "The word under at the start can say below: underground, underwater.",
+      "These are long words, so read the first part, and then the rest."
+    ],
+    "words": [
+      "overflow",
+      "overhead",
+      "underground"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "flow",
+        "word": "overflow",
+        "put": "Drag over to the start.",
+        "away": "Take over away."
+      },
+      {
+        "from": "ground",
+        "word": "underground",
+        "put": "Drag under to the start."
+      }
+    ],
+    "hint": "Look for over or under at the start.",
+    "why": {
+      "overpass": "It has over at the start.",
+      "underpass": "It has under at the start.",
+      "overcoat": "It has over at the start.",
+      "coat": "Nothing is added at the start.",
+      "underwater": "It has under at the start.",
+      "water": "Nothing is added at the start.",
+      "underground": "It has under at the start.",
+      "ground": "Nothing is added at the start."
+    },
+    "breakers": null
+  },
+  "splitting": {
+    "approval": "draft",
+    "groups": [
+      {
+        "hint": "Split after over or under.",
+        "words": [
+          "overflow",
+          "overhead",
+          "overcoat",
+          "overpass",
+          "overlap",
+          "underline",
+          "underpass"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "oh",
+    "v",
+    "er",
+    "u",
+    "n",
+    "d"
+  ],
+  "words": [
+    "overflow",
+    "overhead",
+    "overcoat",
+    "overpass",
+    "overheat",
+    "overlap",
+    "overgrow",
+    "underline",
+    "underground",
+    "underwater",
+    "underpass",
+    "undersea"
+  ],
+  "pairs": [
+    {
+      "word": "overpass",
+      "other": "underpass"
+    },
+    {
+      "word": "overcoat",
+      "other": "coat"
+    },
+    {
+      "word": "underwater",
+      "other": "water"
+    },
+    {
+      "word": "underground",
+      "other": "ground"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "overflow",
+        "others": [
+          "flow",
+          "flower"
+        ]
+      },
+      {
+        "word": "underwater",
+        "others": [
+          "water",
+          "underpass"
+        ]
+      },
+      {
+        "word": "underline",
+        "others": [
+          "line",
+          "under"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "flow",
+      "steps": [
+        {
+          "word": "overflow",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "coat",
+      "steps": [
+        {
+          "word": "overcoat",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "pass",
+      "steps": [
+        {
+          "word": "overpass",
+          "decoy": "re"
+        }
+      ]
+    },
+    {
+      "start": "ground",
+      "steps": [
+        {
+          "word": "underground",
+          "decoy": "re"
+        }
+      ]
+    },
+    {
+      "start": "water",
+      "steps": [
+        {
+          "word": "underwater",
+          "decoy": "re"
+        }
+      ]
+    },
+    {
+      "start": "line",
+      "steps": [
+        {
+          "word": "underline",
+          "decoy": "dis"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "overflow",
+      "tiles": [
+        "r",
+        "o",
+        "l",
+        "v",
+        "t",
+        "e",
+        "o",
+        "f",
+        "w"
+      ]
+    },
+    {
+      "word": "overcoat",
+      "tiles": [
+        "e",
+        "r",
+        "c",
+        "o",
+        "t",
+        "j",
+        "v",
+        "a",
+        "o"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "over_under-1",
+      "approval": "draft",
+      "text": "The rabbits play underground.",
+      "pattern": "over_under",
+      "patternWords": [
+        "underground"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "end-blends",
+        "s_end",
+        "ai",
+        "er",
+        "joined",
+        "rabbit",
+        "un",
+        "beats",
+        "over_under"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rabbits-play-underground"
+      },
+      "wrong": [
+        {
+          "from": "rabbits",
+          "to": "mice",
+          "picture": {
+            "kind": "drawn",
+            "id": "mice-play-underground"
+          }
+        },
+        {
+          "from": "play",
+          "to": "sleep",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbits-sleep-underground"
+          }
+        },
+        {
+          "from": "underground",
+          "to": "outside",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbits-play-outside"
+          }
+        }
+      ]
+    },
+    {
+      "id": "over_under-2",
+      "approval": "draft",
+      "text": "The seal and the crab play underwater.",
+      "pattern": "over_under",
+      "patternWords": [
+        "underwater"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ea",
+        "ai",
+        "er",
+        "joined",
+        "tiger",
+        "un",
+        "beats",
+        "over_under"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "seal-and-crab-play-underwater"
+      },
+      "wrong": [
+        {
+          "from": "seal",
+          "to": "turtle",
+          "picture": {
+            "kind": "drawn",
+            "id": "turtle-and-crab-play-underwater"
+          }
+        },
+        {
+          "from": "crab",
+          "to": "whale",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-and-whale-play-underwater"
+          }
+        },
+        {
+          "from": "underwater",
+          "to": "inside",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-and-crab-play-inside"
+          }
+        }
+      ]
+    },
+    {
+      "id": "over_under-3",
+      "approval": "draft",
+      "text": "The bus is on the overpass.",
+      "pattern": "over_under",
+      "patternWords": [
+        "overpass"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "er",
+        "joined",
+        "tiger",
+        "beats",
+        "over_under"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bus-on-overpass"
+      },
+      "wrong": [
+        {
+          "from": "bus",
+          "to": "truck",
+          "picture": {
+            "kind": "drawn",
+            "id": "truck-on-overpass"
+          }
+        },
+        {
+          "from": "on",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "bus-under-overpass"
+          }
+        },
+        {
+          "from": "overpass",
+          "to": "hill",
+          "picture": {
+            "kind": "drawn",
+            "id": "bus-on-hill"
+          }
+        }
+      ]
+    },
+    {
+      "id": "over_under-4",
+      "approval": "draft",
+      "text": "The kites are overhead.",
+      "pattern": "over_under",
+      "patternWords": [
+        "overhead"
+      ],
+      "needs": [
+        "i_e",
+        "s_end",
+        "er",
+        "joined",
+        "tiger",
+        "ea_e",
+        "beats",
+        "over_under"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kites-overhead"
+      },
+      "wrong": [
+        {
+          "from": "kites",
+          "to": "birds",
+          "picture": {
+            "kind": "drawn",
+            "id": "birds-overhead"
+          }
+        },
+        {
+          "from": "kites",
+          "to": "planes",
+          "picture": {
+            "kind": "drawn",
+            "id": "planes-overhead"
+          }
+        },
+        {
+          "from": "overhead",
+          "to": "inside",
+          "picture": {
+            "kind": "drawn",
+            "id": "kites-inside"
+          }
+        }
+      ]
+    },
+    {
+      "id": "over_under-5",
+      "approval": "draft",
+      "text": "The popcorn will overflow the bowl.",
+      "pattern": "over_under",
+      "patternWords": [
+        "overflow"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "ow",
+        "or",
+        "er",
+        "joined",
+        "tiger",
+        "beats",
+        "over_under"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "popcorn-will-overflow-bowl"
+      },
+      "wrong": [
+        {
+          "from": "popcorn",
+          "to": "grapes",
+          "picture": {
+            "kind": "drawn",
+            "id": "grapes-will-overflow-bowl"
+          }
+        },
+        {
+          "from": "overflow",
+          "to": "push",
+          "picture": {
+            "kind": "drawn",
+            "id": "popcorn-will-push-bowl"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "popcorn-will-overflow-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "over_under-6",
+      "approval": "draft",
+      "text": "The fox has a brown overcoat.",
+      "pattern": "over_under",
+      "patternWords": [
+        "overcoat"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "oa",
+        "er",
+        "joined",
+        "tiger",
+        "beats",
+        "over_under"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-has-brown-overcoat"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-has-brown-overcoat"
+          }
+        },
+        {
+          "from": "brown",
+          "to": "green",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-has-green-overcoat"
+          }
+        },
+        {
+          "from": "overcoat",
+          "to": "scarf",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-has-brown-scarf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "over_under-7",
+      "approval": "draft",
+      "text": "The goat can underline the star.",
+      "pattern": "over_under",
+      "patternWords": [
+        "underline"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "oa",
+        "ar",
+        "er",
+        "joined",
+        "rabbit",
+        "un",
+        "beats",
+        "over_under"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-can-underline-star"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-underline-star"
+          }
+        },
+        {
+          "from": "underline",
+          "to": "circle",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-circle-star"
+          }
+        },
+        {
+          "from": "star",
+          "to": "square",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-underline-square"
+          }
+        }
+      ]
+    },
+    {
+      "id": "over_under-8",
+      "approval": "draft",
+      "text": "The duck is in the underpass.",
+      "pattern": "over_under",
+      "patternWords": [
+        "underpass"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "ff",
+        "er",
+        "joined",
+        "rabbit",
+        "un",
+        "beats",
+        "over_under"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-in-underpass"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-in-underpass"
+          }
+        },
+        {
+          "from": "duck",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-in-underpass"
+          }
+        },
+        {
+          "from": "underpass",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-in-barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "over_under-9",
+      "approval": "draft",
+      "text": "The two rugs overlap.",
+      "pattern": "over_under",
+      "patternWords": [
+        "overlap"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "s_end",
+        "er",
+        "joined",
+        "tiger",
+        "beats",
+        "over_under"
+      ],
+      "trickyWords": [
+        "the",
+        "two"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "two-rugs-overlap"
+      },
+      "wrong": [
+        {
+          "from": "rugs",
+          "to": "maps",
+          "picture": {
+            "kind": "drawn",
+            "id": "two-maps-overlap"
+          }
+        },
+        {
+          "from": "rugs",
+          "to": "leaves",
+          "picture": {
+            "kind": "drawn",
+            "id": "two-leaves-overlap"
+          }
+        },
+        {
+          "from": "overlap",
+          "to": "match",
+          "picture": {
+            "kind": "drawn",
+            "id": "two-rugs-match"
+          }
+        }
+      ]
+    },
+    {
+      "id": "over_under-10",
+      "approval": "draft",
+      "text": "The undersea cave has a blue light.",
+      "pattern": "over_under",
+      "patternWords": [
+        "undersea"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "ea",
+        "igh",
+        "er",
+        "joined",
+        "ew",
+        "rabbit",
+        "un",
+        "beats",
+        "over_under"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "undersea-cave-has-blue-light"
+      },
+      "wrong": [
+        {
+          "from": "undersea",
+          "to": "underground",
+          "picture": {
+            "kind": "drawn",
+            "id": "underground-cave-has-blue-light"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "undersea-cave-has-red-light"
+          }
+        },
+        {
+          "from": "cave",
+          "to": "house",
+          "picture": {
+            "kind": "drawn",
+            "id": "undersea-house-has-blue-light"
+          }
+        }
+      ]
+    }
+  ]
+}

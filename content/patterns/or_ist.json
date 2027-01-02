@@ -1,0 +1,788 @@
+{
+  "id": "or_ist",
+  "approval": "draft",
+  "order": 109,
+  "grade": "2",
+  "label": "-or -ist",
+  "spokenName": "o, r and i, s, t at the end.",
+  "clearing": "word-endings",
+  "example": "artist",
+  "graphemes": [
+    "or",
+    "+i +s +t"
+  ],
+  "where": "end",
+  "source": "New for Storywood, not in Spell Book. https://www.merriam-webster.com/dictionary/-or and https://www.merriam-webster.com/dictionary/-ist",
+  "lesson": {
+    "lines": [
+      "You know e, r can name someone who does it: teach, teacher. o, r can too, and it sounds the same: act, actor.",
+      "i, s, t at the end can name someone too: art, artist.",
+      "A florist sells flowers, and a cyclist rides a bicycle."
+    ],
+    "words": [
+      "actor",
+      "artist",
+      "visitor"
+    ]
+  },
+  "ruleBreakers": [
+    "motor"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "act",
+        "word": "actor",
+        "put": "Drag o, r to the end.",
+        "away": "Take o, r away."
+      },
+      {
+        "from": "art",
+        "word": "artist",
+        "put": "Drag i, s, t to the end."
+      }
+    ],
+    "hint": "Look at the end. Is it o, r? Or is it i, s, t?",
+    "why": {
+      "actor": "It has o, r at the end.",
+      "act": "Nothing is added at the end.",
+      "artist": "It has i, s, t at the end.",
+      "art": "Nothing is added at the end.",
+      "sailor": "It has o, r at the end.",
+      "sail": "Nothing is added at the end.",
+      "inventor": "It has o, r at the end.",
+      "invent": "Nothing is added at the end."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In motor, o, r does not name someone. Tap it to hear it.",
+      "words": {
+        "motor": [
+          "or"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "draft",
+    "groups": [
+      {
+        "hint": "Split before the part at the end.",
+        "words": [
+          "artist"
+        ]
+      },
+      {
+        "hint": "Split between the c and the t.",
+        "words": [
+          "actor"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "er",
+    "i",
+    "s",
+    "t"
+  ],
+  "words": [
+    "artist",
+    "actor",
+    "sailor",
+    "visitor",
+    "inventor",
+    "collector",
+    "inspector",
+    "conductor",
+    "florist",
+    "cyclist",
+    "guitarist",
+    "violinist"
+  ],
+  "pairs": [
+    {
+      "word": "actor",
+      "other": "act"
+    },
+    {
+      "word": "artist",
+      "other": "art"
+    },
+    {
+      "word": "sailor",
+      "other": "sail"
+    },
+    {
+      "word": "inventor",
+      "other": "invent"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "visitor",
+        "others": [
+          "visit",
+          "inventor"
+        ]
+      },
+      {
+        "word": "actor",
+        "others": [
+          "act",
+          "action"
+        ]
+      },
+      {
+        "word": "artist",
+        "others": [
+          "art",
+          "arm"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "art",
+      "steps": [
+        {
+          "word": "artist",
+          "decoy": "or"
+        }
+      ]
+    },
+    {
+      "start": "act",
+      "steps": [
+        {
+          "word": "actor",
+          "decoy": "ist"
+        }
+      ]
+    },
+    {
+      "start": "sail",
+      "steps": [
+        {
+          "word": "sailor",
+          "decoy": "ist"
+        }
+      ]
+    },
+    {
+      "start": "visit",
+      "steps": [
+        {
+          "word": "visitor",
+          "decoy": "ist"
+        }
+      ]
+    },
+    {
+      "start": "guitar",
+      "steps": [
+        {
+          "word": "guitarist",
+          "decoy": "or"
+        }
+      ]
+    },
+    {
+      "start": "invent",
+      "steps": [
+        {
+          "word": "inventor",
+          "decoy": "ist"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "actor",
+      "tiles": [
+        "c",
+        "a",
+        "r",
+        "o",
+        "m",
+        "t"
+      ]
+    },
+    {
+      "word": "visitor",
+      "tiles": [
+        "t",
+        "s",
+        "o",
+        "i",
+        "i",
+        "b",
+        "r",
+        "v"
+      ]
+    },
+    {
+      "word": "inventor",
+      "tiles": [
+        "o",
+        "v",
+        "r",
+        "n",
+        "w",
+        "e",
+        "i",
+        "t",
+        "n"
+      ]
+    },
+    {
+      "word": "florist",
+      "tiles": [
+        "f",
+        "s",
+        "t",
+        "l",
+        "i",
+        "v",
+        "r",
+        "o"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "or_ist-1",
+      "approval": "draft",
+      "text": "The artist has a big brush.",
+      "pattern": "or_ist",
+      "patternWords": [
+        "artist"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "s_end",
+        "ar",
+        "tiger",
+        "or_ist"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "artist-has-big-brush"
+      },
+      "wrong": [
+        {
+          "from": "artist",
+          "to": "sailor",
+          "picture": {
+            "kind": "drawn",
+            "id": "sailor-has-big-brush"
+          }
+        },
+        {
+          "from": "big",
+          "to": "little",
+          "picture": {
+            "kind": "drawn",
+            "id": "artist-has-little-brush"
+          }
+        },
+        {
+          "from": "brush",
+          "to": "drum",
+          "picture": {
+            "kind": "drawn",
+            "id": "artist-has-big-drum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or_ist-2",
+      "approval": "draft",
+      "text": "The sailor has a long rope.",
+      "pattern": "or_ist",
+      "patternWords": [
+        "sailor"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "ng",
+        "ai",
+        "er_end",
+        "or_ist"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sailor-has-long-rope"
+      },
+      "wrong": [
+        {
+          "from": "sailor",
+          "to": "artist",
+          "picture": {
+            "kind": "drawn",
+            "id": "artist-has-long-rope"
+          }
+        },
+        {
+          "from": "long",
+          "to": "short",
+          "picture": {
+            "kind": "drawn",
+            "id": "sailor-has-short-rope"
+          }
+        },
+        {
+          "from": "rope",
+          "to": "scarf",
+          "picture": {
+            "kind": "drawn",
+            "id": "sailor-has-long-scarf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or_ist-3",
+      "approval": "draft",
+      "text": "The cyclist is on the hill.",
+      "pattern": "or_ist",
+      "patternWords": [
+        "cyclist"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff",
+        "s_end",
+        "y_eye",
+        "soft_c",
+        "tiger",
+        "or_ist"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cyclist-on-hill"
+      },
+      "wrong": [
+        {
+          "from": "cyclist",
+          "to": "inventor",
+          "picture": {
+            "kind": "drawn",
+            "id": "inventor-on-hill"
+          }
+        },
+        {
+          "from": "cyclist",
+          "to": "actor",
+          "picture": {
+            "kind": "drawn",
+            "id": "actor-on-hill"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "bridge",
+          "picture": {
+            "kind": "drawn",
+            "id": "cyclist-on-bridge"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or_ist-4",
+      "approval": "draft",
+      "text": "The inventor is by the big machine.",
+      "pattern": "or_ist",
+      "patternWords": [
+        "inventor"
+      ],
+      "needs": [
+        "short-vowels",
+        "y_eye",
+        "rabbit",
+        "er_end",
+        "beats",
+        "or_ist"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "inventor-by-big-machine"
+      },
+      "wrong": [
+        {
+          "from": "inventor",
+          "to": "umbrella",
+          "picture": {
+            "kind": "drawn",
+            "id": "umbrella-by-big-machine"
+          }
+        },
+        {
+          "from": "big",
+          "to": "little",
+          "picture": {
+            "kind": "drawn",
+            "id": "inventor-by-little-machine"
+          }
+        },
+        {
+          "from": "machine",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "inventor-by-big-tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or_ist-5",
+      "approval": "draft",
+      "text": "The florist has a yellow flower.",
+      "pattern": "or_ist",
+      "patternWords": [
+        "florist"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "s_end",
+        "ow",
+        "or",
+        "er",
+        "rabbit",
+        "tiger",
+        "or_ist"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "florist-has-yellow-flower"
+      },
+      "wrong": [
+        {
+          "from": "florist",
+          "to": "sailor",
+          "picture": {
+            "kind": "drawn",
+            "id": "sailor-has-yellow-flower"
+          }
+        },
+        {
+          "from": "yellow",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "florist-has-blue-flower"
+          }
+        },
+        {
+          "from": "flower",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "florist-has-yellow-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or_ist-6",
+      "approval": "draft",
+      "text": "The visitor is at the door.",
+      "pattern": "or_ist",
+      "patternWords": [
+        "visitor"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "tiger",
+        "er_end",
+        "our_or",
+        "beats",
+        "or_ist"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "visitor-at-door"
+      },
+      "wrong": [
+        {
+          "from": "visitor",
+          "to": "package",
+          "picture": {
+            "kind": "drawn",
+            "id": "package-at-door"
+          }
+        },
+        {
+          "from": "door",
+          "to": "gate",
+          "picture": {
+            "kind": "drawn",
+            "id": "visitor-at-gate"
+          }
+        },
+        {
+          "from": "door",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "visitor-at-tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or_ist-7",
+      "approval": "draft",
+      "text": "The actor is on the stage.",
+      "pattern": "or_ist",
+      "patternWords": [
+        "actor"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "soft_g",
+        "rabbit",
+        "er_end",
+        "or_ist"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "actor-on-stage"
+      },
+      "wrong": [
+        {
+          "from": "actor",
+          "to": "piano",
+          "picture": {
+            "kind": "drawn",
+            "id": "piano-on-stage"
+          }
+        },
+        {
+          "from": "stage",
+          "to": "bench",
+          "picture": {
+            "kind": "drawn",
+            "id": "actor-on-bench"
+          }
+        },
+        {
+          "from": "stage",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "actor-on-boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or_ist-8",
+      "approval": "draft",
+      "text": "The collector has a box of shells.",
+      "pattern": "or_ist",
+      "patternWords": [
+        "collector"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ff",
+        "s_end",
+        "rabbit",
+        "er_end",
+        "beats",
+        "or_ist"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "collector-has-box-of-shells"
+      },
+      "wrong": [
+        {
+          "from": "collector",
+          "to": "truck",
+          "picture": {
+            "kind": "drawn",
+            "id": "truck-has-box-of-shells"
+          }
+        },
+        {
+          "from": "shells",
+          "to": "buttons",
+          "picture": {
+            "kind": "drawn",
+            "id": "collector-has-box-of-buttons"
+          }
+        },
+        {
+          "from": "box",
+          "to": "jar",
+          "picture": {
+            "kind": "drawn",
+            "id": "collector-has-jar-of-shells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or_ist-9",
+      "approval": "draft",
+      "text": "The guitarist sits on the log.",
+      "pattern": "or_ist",
+      "patternWords": [
+        "guitarist"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "ar",
+        "tiger",
+        "beats",
+        "gu_rh",
+        "or_ist"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "guitarist-sits-on-log"
+      },
+      "wrong": [
+        {
+          "from": "guitarist",
+          "to": "artist",
+          "picture": {
+            "kind": "drawn",
+            "id": "artist-sits-on-log"
+          }
+        },
+        {
+          "from": "on",
+          "to": "by",
+          "picture": {
+            "kind": "drawn",
+            "id": "guitarist-sits-by-log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "guitarist-sits-on-bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or_ist-10",
+      "approval": "draft",
+      "text": "The inspector looks at the bridge.",
+      "pattern": "or_ist",
+      "patternWords": [
+        "inspector"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "oobook",
+        "dge",
+        "rabbit",
+        "er_end",
+        "beats",
+        "or_ist"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "inspector-looks-at-bridge"
+      },
+      "wrong": [
+        {
+          "from": "inspector",
+          "to": "florist",
+          "picture": {
+            "kind": "drawn",
+            "id": "florist-looks-at-bridge"
+          }
+        },
+        {
+          "from": "bridge",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "inspector-looks-at-boat"
+          }
+        },
+        {
+          "from": "bridge",
+          "to": "wheel",
+          "picture": {
+            "kind": "drawn",
+            "id": "inspector-looks-at-wheel"
+          }
+        }
+      ]
+    }
+  ]
+}
