@@ -92,3 +92,11 @@ test('a sounded-out word with a short e and another vowel written in is held, no
   const cut = Object.entries(pronounce.smooth).filter(([sounds, take]) => sounds.split('-').includes('e') && 'vowel' in take && 'after' in take)
   expect(cut).toEqual([])
 })
+
+// Recognizers wrote rude or frightening words for the first takes of these.
+test('the recordings that turned into bad words keep the take that mended them', () => {
+  expect(pronounce.smooth).toMatchObject({ 'u-n-d-er-s-igh-d': { slow: 0.65 } })
+  expect(pronounce.words).toMatchObject({ 'beat/uh-s': 'ˈʌs' })
+  expect(pronounce.takes).toMatchObject({ 'beat/uh-s': 'after yes', 'Make precook.': 0.8, 'The pig can precook the beans.': 'after yes' })
+  expect(pronounce.lines).toMatchObject({ 'Make precook.': 'Make... [precook](/pɹˈikˌʊk/).' })
+})

@@ -14,7 +14,8 @@ describe.each(patterns.map((pattern) => [pattern.id, pattern] as const))('the re
   it("has only the pattern's own words, each once, and enough of them", () => {
     expect(pattern.words.map(({ text }) => text)).toEqual(expect.arrayContaining(words))
     expect(new Set(words).size).toBe(words.length)
-    expect(words.length).toBeGreaterThanOrEqual(7)
+    // A pattern of seven words can have six: three to a row, and no row of one.
+    expect(words.length).toBeGreaterThanOrEqual(Math.min(7, pattern.words.length - 1))
     expect(rows.length + shown.length).toBe(8)
     for (const row of rows) expect(row.length).toBeGreaterThan(1)
   })

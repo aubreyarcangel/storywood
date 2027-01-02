@@ -619,3 +619,75 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The rabbit has a woolen hat. | wooden, scarf |  |
 | The pig has golden boots. | purple, mittens |  |
 | The wooden train is on the rug. | golden, truck, bed | The train on the rug is wooden. The train is wooden on the rug. |
+| The chicks are at the preschool. | pond |  |
+| The otter can presoak the socks. | fold, cups |  |
+| The goose can prewash the towel. | fold, hat |  |
+| The fox can premix the paint. | pour, batter |  |
+| The precut paper is on the desk. | rolled, wood, chair | The paper on the desk is precut. The paper is precut on the desk. |
+| The bus is at the preschool. | truck, bike, farm |  |
+| The fox has mismatched socks. | matching, mittens |  |
+| The mouse has mismatched boots. | yellow, skates |  |
+| The poster has a misprint. | book, star, card |  |
+| The dog misplaced the hat. | painted, drum |  |
+| The robot will misread the map. | fold, book |  |
+| The hen will miscount the eggs. | wash, plums |  |
+| The mismatched cups are on the table. | blue, bowls, shelf | The cups on the table are mismatched. The cups are mismatched on the table. |
+| The crab has mismatched mittens. | skates |  |
+| The pig will miscount the plates. | paint, cups |  |
+| The rabbits play underground. | sleep, outside |  |
+| The bus is on the overpass. | truck, hill |  |
+| The kites are overhead. | planes, inside |  |
+| The popcorn will overflow the bowl. | grapes, push, hat |  |
+| The goat can underline the star. | circle, square |  |
+| The duck is in the underpass. | barn |  |
+| The two rugs overlap. | maps, leaves, match |  |
+| The undersea cave has a blue light. | underground, house | The cave has a blue undersea light. |
+| The kangaroo will jump nonstop. | skate, inside |  |
+| The robot can dance nonstop. | sing, outside |  |
+| The frog has a nonskid mat. | round, ladder |  |
+| The nonfiction book is about frogs. | silly, show | The book about frogs is nonfiction. |
+| The fox made a nonsense machine. | popcorn, hat |  |
+| The cat has nonskid socks. | gloves |  |
+| The nonfiction book is about the moon. | silly, show, sun | The book about the moon is nonfiction. |
+| The nonskid steps are blue. | boots | The blue steps are nonskid. |
+| The bees hum nonstop. | sleep, inside |  |
+| The lamp is in the basement. | drum, chair, barn |  |
+| The equipment is in the wagon. | hay, under, barn |  |
+| The chalk star is on the pavement. | moon, wall | The star on the pavement is chalk. |
+| The florist has a yellow flower. | blue, hat | The yellow florist has a flower. |
+| The visitor is at the door. | package, gate, tent |  |
+| The collector has a box of shells. | truck, buttons, jar |  |
+| The inspector looks at the bridge. | boat, wheel |  |
+| The fox has a foldable chair. | wooden, map |  |
+| The stackable cups are on the rug. | chairs, table | The cups on the rug are stackable. The cups are stackable on the rug. |
+| The robot has flexible legs. | short, arms | The flexible robot has legs. |
+| The cub has a huggable pillow. | wooden | The huggable cub has a pillow. |
+| The bendable straw is in the cup. | short, spoon, jar | The straw in the cup is bendable. The straw is bendable in the cup. |
+| The edible boat is on the plate. | paper, hat, leaf | The boat on the plate is edible. The boat is edible on the plate. |
+| The tiger has a stretchable scarf. | short, sweater |  |
+| The invisible cat has a hat. | orange, bell, scarf |  |
+| The puzzle is incomplete. | quilt, fence, round |  |
+| The incomplete bridge is over the river. | stone, rainbow, road | The bridge over the river is incomplete. The bridge is incomplete over the river. |
+| The bees are inactive at night. | active, noon | The bees at night are inactive. |
+| The boat is incomplete. | chair, bed, orange |  |
+| The fox drew an impossible bike. | orange, cup |  |
+| The goat drew an imperfect circle. | orange, star |  |
+| The frog has an invisible umbrella. | orange, airplane |  |
+| The triangle is on the box. | star, in, cup |  |
+| The biplane is over the barn. | kite, lake |  |
+| The triceratops has a scarf. | hat |  |
+| The telescope is on a tripod. | lamp, drum, table |  |
+| The triangle has blue spots. | circle, stars |  |
+| The crow is in the biplane. | wagon |  |
+| The dog has a yellow uniform. | purple, hat |  |
+| The athletic goat has a ball. | sleepy, book |  |
+| The electric car is by the barn. | wooden, bike, tree | The barn is by the electric car. The car by the barn is electric. The car is electric by the barn. |
+| The fantastic hat has wheels. | plain, boat, bells | The hat has fantastic wheels. |
+| The acrobatic mouse is on a ball. | wooden, box | The mouse on a ball is acrobatic. The mouse is acrobatic on a ball. |
+| The comic book is on the bed. | music, chair, rug |  |
+| The cat has a plastic umbrella. | paper, bowl |  |
+| The joyous sheep are in the rain. | sleepy, snow | The sheep in the rain are joyous. The sheep are joyous in the rain. |
+| The duck has a humorous hat. | plain, bag | The humorous duck has a hat. |
+| The adventurous mouse is on a raft. | wooden, leaf | The mouse on a raft is adventurous. The mouse is adventurous on a raft. |
+| The delicious pie is on the bench. | wooden, melon, log | The pie on the bench is delicious. The pie is delicious on the bench. |
+| The marvelous machine makes bubbles. | plain, hat, socks | The machine makes marvelous bubbles. |
