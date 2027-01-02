@@ -1,6 +1,6 @@
 {
   "id": "ment",
-  "approval": "draft",
+  "approval": "approved",
   "order": 108,
   "grade": "2",
   "label": "-ment",
@@ -28,7 +28,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "pay",
@@ -63,7 +63,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split before the part at the end.",
@@ -115,7 +115,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "payment",
@@ -221,7 +221,7 @@
   "sentences": [
     {
       "id": "ment-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The shipment of plums is on the boat.",
       "pattern": "ment",
       "patternWords": [
@@ -234,7 +234,6 @@
         "s_end",
         "oa",
         "rabbit",
-        "en",
         "ment"
       ],
       "trickyWords": [
@@ -275,7 +274,7 @@
     },
     {
       "id": "ment-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The lamp is in the basement.",
       "pattern": "ment",
       "patternWords": [
@@ -287,7 +286,6 @@
         "a_e",
         "end-blends",
         "rabbit",
-        "en",
         "ment"
       ],
       "trickyWords": [
@@ -327,7 +325,7 @@
     },
     {
       "id": "ment-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The equipment is in the wagon.",
       "pattern": "ment",
       "patternWords": [
@@ -340,7 +338,6 @@
         "rabbit",
         "tiger",
         "beats",
-        "en",
         "ment"
       ],
       "trickyWords": [
@@ -380,7 +377,7 @@
     },
     {
       "id": "ment-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The chalk star is on the pavement.",
       "pattern": "ment",
       "patternWords": [
@@ -394,7 +391,6 @@
         "ar",
         "al",
         "rabbit",
-        "en",
         "ment"
       ],
       "trickyWords": [
@@ -434,7 +430,7 @@
     },
     {
       "id": "ment-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub jumped with excitement.",
       "pattern": "ment",
       "patternWords": [
@@ -449,7 +445,6 @@
         "soft_c",
         "rabbit",
         "beats",
-        "en",
         "ment"
       ],
       "trickyWords": [
@@ -488,7 +483,7 @@
     },
     {
       "id": "ment-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The owl looked at the moon in amazement.",
       "pattern": "ment",
       "patternWords": [
@@ -505,7 +500,6 @@
         "rabbit",
         "a_start",
         "beats",
-        "en",
         "ment"
       ],
       "trickyWords": [
@@ -544,7 +538,7 @@
     },
     {
       "id": "ment-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat put the payment in the jar.",
       "pattern": "ment",
       "patternWords": [
@@ -556,7 +550,6 @@
         "oa",
         "ar",
         "tiger",
-        "en",
         "ment"
       ],
       "trickyWords": [
@@ -595,7 +588,7 @@
     },
     {
       "id": "ment-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mice have an apartment in the tree.",
       "pattern": "ment",
       "patternWords": [
@@ -613,7 +606,6 @@
         "a_start",
         "ve",
         "beats",
-        "en",
         "ment"
       ],
       "trickyWords": [
@@ -652,7 +644,7 @@
     },
     {
       "id": "ment-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sheep ate the pie with enjoyment.",
       "pattern": "ment",
       "patternWords": [
@@ -668,7 +660,6 @@
         "ie",
         "tiger",
         "beats",
-        "en",
         "ment"
       ],
       "trickyWords": [
@@ -707,7 +698,7 @@
     },
     {
       "id": "ment-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog and the hen made an agreement.",
       "pattern": "ment",
       "patternWords": [
@@ -721,7 +712,6 @@
         "tiger",
         "a_start",
         "beats",
-        "en",
         "ment"
       ],
       "trickyWords": [

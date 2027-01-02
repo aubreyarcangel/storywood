@@ -1,6 +1,6 @@
 {
   "id": "pre",
-  "approval": "draft",
+  "approval": "approved",
   "order": 104,
   "grade": "2",
   "label": "pre-",
@@ -29,7 +29,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "heat",
@@ -64,7 +64,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split after the part at the start.",
@@ -117,7 +117,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "preheat",
@@ -230,7 +230,7 @@
   "sentences": [
     {
       "id": "pre-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig can preheat the oven.",
       "pattern": "pre",
       "patternWords": [
@@ -281,7 +281,7 @@
     },
     {
       "id": "pre-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The chicks are at the preschool.",
       "pattern": "pre",
       "patternWords": [
@@ -336,7 +336,7 @@
     },
     {
       "id": "pre-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The preschool has a red door.",
       "pattern": "pre",
       "patternWords": [
@@ -389,7 +389,7 @@
     },
     {
       "id": "pre-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The otter can presoak the socks.",
       "pattern": "pre",
       "patternWords": [
@@ -443,7 +443,7 @@
     },
     {
       "id": "pre-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goose can prewash the towel.",
       "pattern": "pre",
       "patternWords": [
@@ -496,7 +496,7 @@
     },
     {
       "id": "pre-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox can premix the paint.",
       "pattern": "pre",
       "patternWords": [
@@ -547,7 +547,7 @@
     },
     {
       "id": "pre-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig can precook the beans.",
       "pattern": "pre",
       "patternWords": [
@@ -599,7 +599,7 @@
     },
     {
       "id": "pre-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The precut paper is on the desk.",
       "pattern": "pre",
       "patternWords": [
@@ -650,7 +650,7 @@
     },
     {
       "id": "pre-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog got a preview of the show.",
       "pattern": "pre",
       "patternWords": [
@@ -702,7 +702,7 @@
     },
     {
       "id": "pre-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bus is at the preschool.",
       "pattern": "pre",
       "patternWords": [

@@ -1,6 +1,6 @@
 {
   "id": "in_im",
-  "approval": "draft",
+  "approval": "approved",
   "order": 111,
   "grade": "2",
   "label": "in- im-",
@@ -30,7 +30,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "visible",
@@ -97,7 +97,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "invisible",
@@ -212,7 +212,7 @@
   "sentences": [
     {
       "id": "in_im-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The invisible cat has a hat.",
       "pattern": "in_im",
       "patternWords": [
@@ -263,7 +263,7 @@
     },
     {
       "id": "in_im-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The puzzle is incomplete.",
       "pattern": "in_im",
       "patternWords": [
@@ -314,7 +314,7 @@
     },
     {
       "id": "in_im-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The invisible robot has red boots.",
       "pattern": "in_im",
       "patternWords": [
@@ -366,7 +366,7 @@
     },
     {
       "id": "in_im-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The incomplete bridge is over the river.",
       "pattern": "in_im",
       "patternWords": [
@@ -420,7 +420,7 @@
     },
     {
       "id": "in_im-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bees are inactive at night.",
       "pattern": "in_im",
       "patternWords": [
@@ -474,7 +474,7 @@
     },
     {
       "id": "in_im-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The boat is incomplete.",
       "pattern": "in_im",
       "patternWords": [
@@ -525,7 +525,7 @@
     },
     {
       "id": "in_im-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox drew an impossible bike.",
       "pattern": "in_im",
       "patternWords": [
@@ -578,7 +578,7 @@
     },
     {
       "id": "in_im-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck has an impossible stack of cups.",
       "pattern": "in_im",
       "patternWords": [
@@ -633,7 +633,7 @@
     },
     {
       "id": "in_im-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat drew an imperfect circle.",
       "pattern": "in_im",
       "patternWords": [
@@ -688,7 +688,7 @@
     },
     {
       "id": "in_im-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog has an invisible umbrella.",
       "pattern": "in_im",
       "patternWords": [

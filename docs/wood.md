@@ -182,7 +182,7 @@ Since then a nest's first tap says its name, which makes it three.
 | Long vowels | Blossom | 23 to 28, 32, 33, 34, 39, 47, 72, 80, 84 | 14 |
 | Other vowel sounds | Autumn | 6, 20, 41 to 46, 73 | 9 |
 | Vowels with r | Sand | 35 to 38, 60, 62, 63, 64, 83 | 9 |
-| Word endings | Fir | 21, 22, 29, 30, 56 to 59, 61, 76, 77, 78 | 12 |
+| Word endings | Fir | 21, 22, 29, 30, 56 to 59, 61, 76, 77, 78, 94, 95, 103 | 15 |
 | Long words | Puff: mint trees of three stacked puffs, apricot ground, acorns | 40, 52 to 55, 67, 68, 74, 75, 79, 85 to 90 | 16 |
 | Word parts | Parts: mint green, with trees of brown trunks and round leaves | 104 to 114 | 11 |
 

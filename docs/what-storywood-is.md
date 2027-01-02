@@ -13,6 +13,8 @@ place they are written down, so other pages point here. The owner agreed to it o
   teacher owl, doctor goose, pilot crow, mechanic badger and farmer goat are *she*, and painter fox, the pig who is both baker and cook, and sailor walrus are *he*. In *The Last Bed on the Train*, the mechanic badger
   also drives the train, and hedgehog is the conductor, *he*, in a blue cap.
   The owner has approved all of them, with the pig as the cook in place of a moose.
+  Lessons 104 to 114 add jobs and hobbies with no *he* or *she* so far: beaver inventor, giraffe florist, moose collector, zebra inspector, lion guitarist, dog cyclist
+  and goose actor.
 - **Everyone does everything.** *He* and *she* share the jobs, the leading, fixing, exploring and being brave, and also the helping and caring.
 
 ## What it leaves out

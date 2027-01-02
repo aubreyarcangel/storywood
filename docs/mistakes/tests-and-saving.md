@@ -56,3 +56,4 @@ Read this before you change a test, what is saved, what the arrow suggests, or h
 | Three of its new tests passed with the rule taken out, because something else gave the same answer | screen 7: break the code once and see each one fail |
 | A test run that was cut off left its server running, and the next run played the old build on it: a fix looked broken. It could as easily have let a broken build pass | `ps aux \| grep "vite preview"` before a full run, in `docs/screen-review.md` |
 | A merge was finished with its conflict marks still in a page of `docs/`, which no check reads. Found at the next merge | `src/merged.test.ts` |
+| A test pressed a key in the same moment as a finger lifted, sooner than anyone could, and failed now and then | `e2e/sentence.spec.ts`, "a word can be chosen with a keyboard", waits for the tile to forget the drag |

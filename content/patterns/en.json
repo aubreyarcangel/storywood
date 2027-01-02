@@ -1,6 +1,6 @@
 {
   "id": "en",
-  "approval": "draft",
+  "approval": "approved",
   "order": 103,
   "grade": "2",
   "label": "-en",
@@ -29,7 +29,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "wood",
@@ -64,7 +64,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Two letters in the middle are the same. Split between them.",
@@ -124,7 +124,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "wooden",
@@ -296,7 +296,7 @@
   "sentences": [
     {
       "id": "en-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The golden bell is on the box.",
       "pattern": "en",
       "patternWords": [
@@ -354,7 +354,7 @@
     },
     {
       "id": "en-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The tiger has a wooden spoon.",
       "pattern": "en",
       "patternWords": [
@@ -414,7 +414,7 @@
     },
     {
       "id": "en-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The rabbit has a woolen hat.",
       "pattern": "en",
       "patternWords": [
@@ -474,7 +474,7 @@
     },
     {
       "id": "en-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The beaver can sharpen the pencil.",
       "pattern": "en",
       "patternWords": [
@@ -527,7 +527,7 @@
     },
     {
       "id": "en-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The robot can tighten the bolt.",
       "pattern": "en",
       "patternWords": [
@@ -578,7 +578,7 @@
     },
     {
       "id": "en-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bee can sweeten the tea.",
       "pattern": "en",
       "patternWords": [
@@ -628,7 +628,7 @@
     },
     {
       "id": "en-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The owl can brighten the tent.",
       "pattern": "en",
       "patternWords": [
@@ -680,7 +680,7 @@
     },
     {
       "id": "en-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The elephant can flatten the box.",
       "pattern": "en",
       "patternWords": [
@@ -731,7 +731,7 @@
     },
     {
       "id": "en-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has golden boots.",
       "pattern": "en",
       "patternWords": [
@@ -790,7 +790,7 @@
     },
     {
       "id": "en-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The wooden train is on the rug.",
       "pattern": "en",
       "patternWords": [

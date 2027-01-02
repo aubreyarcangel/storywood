@@ -1,6 +1,6 @@
 {
   "id": "non",
-  "approval": "draft",
+  "approval": "approved",
   "order": 107,
   "grade": "2",
   "label": "non-",
@@ -27,7 +27,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "stop",
@@ -55,7 +55,7 @@
     "breakers": null
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split after the part at the start.",
@@ -101,7 +101,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "nonstop",
@@ -206,7 +206,7 @@
   "sentences": [
     {
       "id": "non-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kangaroo will jump nonstop.",
       "pattern": "non",
       "patternWords": [
@@ -257,7 +257,7 @@
     },
     {
       "id": "non-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The robot can dance nonstop.",
       "pattern": "non",
       "patternWords": [
@@ -307,7 +307,7 @@
     },
     {
       "id": "non-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog has a nonskid mat.",
       "pattern": "non",
       "patternWords": [
@@ -358,7 +358,7 @@
     },
     {
       "id": "non-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a nonstick pan.",
       "pattern": "non",
       "patternWords": [
@@ -409,7 +409,7 @@
     },
     {
       "id": "non-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The nonfiction book is about frogs.",
       "pattern": "non",
       "patternWords": [
@@ -464,7 +464,7 @@
     },
     {
       "id": "non-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox made a nonsense machine.",
       "pattern": "non",
       "patternWords": [
@@ -513,7 +513,7 @@
     },
     {
       "id": "non-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat has nonskid socks.",
       "pattern": "non",
       "patternWords": [
@@ -564,7 +564,7 @@
     },
     {
       "id": "non-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The nonfiction book is about the moon.",
       "pattern": "non",
       "patternWords": [
@@ -618,7 +618,7 @@
     },
     {
       "id": "non-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The nonskid steps are blue.",
       "pattern": "non",
       "patternWords": [
@@ -669,7 +669,7 @@
     },
     {
       "id": "non-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bees hum nonstop.",
       "pattern": "non",
       "patternWords": [

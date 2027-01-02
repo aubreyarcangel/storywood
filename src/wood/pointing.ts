@@ -101,10 +101,17 @@ export function pointAtMix(wood: Wood): Pointer {
 
 /**
  * Points at the arch to the letter garden from above. On a tall screen a clearing may be close above it. Then it points from the side, or, where
- * the tiles of the mix or the edge of the screen are too near for that, its tip reaches over the arch's flowers.
+ * the tiles of the mix or the edge of the screen are too near for that, its tip reaches over the arch's flowers. On a wide screen the button
+ * with the child's name is above the arch and reaches down to `top`, so the arrow is smaller there, or points from the open ground on the left.
  */
-export function pointAtArch({ x, y, size }: Arch, wood: Wood): Pointer {
-  const above = { x, y: y - ARCH.top * size - 10, size: isTall(wood.width) ? SMALLEST : 0.8, turn: 0 }
+export function pointAtArch({ x, y, size }: Arch, wood: Wood, top: number): Pointer {
+  if (!isTall(wood.width)) {
+    const tip = y - ARCH.top * size - 10
+    const fits = Math.min(0.8, (tip - top) / POINTER.length)
+    if (fits >= SMALLEST) return { x, y: tip, size: fits, turn: 0 }
+    return { x: x - (ARCH.width / 2) * size - 6, y, size: 0.62, turn: -90 }
+  }
+  const above = { x, y: y - ARCH.top * size - 10, size: SMALLEST, turn: 0 }
   const lowest = nestsOver(x, above.y - wood.radius * 0.35, above.size, wood) + POINTER.length * above.size
   if (above.y >= lowest) return above
   const beside = x + (ARCH.width / 2) * size + 6

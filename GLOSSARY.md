@@ -24,7 +24,7 @@ _Avoid_: Pre-K, phonemes, ABCs
 
 **Letter garden**:
 Where the letter lessons are, joined to the wood by an open arch. With no grade chosen it shows by itself, in place of the wood.
-_Avoid_: Level, ninth clearing
+_Avoid_: Level, clearing
 
 **Sounding out**:
 Saying a word's sounds in one smooth stretch, "hhooop", with each letter lit as its sound starts, and then the whole word.

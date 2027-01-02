@@ -110,9 +110,9 @@
   "mis": "mismatch miscount misplace / mistake misspell misread / mishear misprint",
   "over_under": "overflow overlap overcoat / undersea overheat overhead / overgrow overpass",
   "non": "nonstop nonliving nonfiction / nondairy nonskid nonsense / nonmetal nonstick",
-  "ment": "shipment agreement apartment / excitement basement enjoyment / pavement movement equipment / payment amazement",
+  "ment": "enjoyment amazement excitement / pavement agreement shipment / equipment apartment payment / movement basement",
   "or_ist": "artist florist visitor actor / cyclist inventor sailor",
-  "able": "foldable flexible washable / possible bendable visible / fixable edible huggable",
+  "able": "foldable huggable washable / bendable visible fixable / edible possible flexible",
   "in_im": "invisible impossible indirect / inactive incorrect incomplete",
   "uni_bi_tri": "tricycle tripod triangle bicycle / uniform biplane unicycle",
   "ic": "magnetic comic electric artistic / plastic gigantic athletic music / cosmic poetic",
@@ -138,7 +138,7 @@
   "mixed sheet mixed-bush-and-leaves": "bush these pearl wolves / early leaves pudding theme / put athlete learn scarves / heard loaves full complete",
   "mixed sheet mixed-mountain-and-pizza": "cabbage curtain special ski / initial taxi message captain / village mountain social radio / glacier kiwi package certain",
   "mixed sheet mixed-gym-and-chef": "gym rhino chef road / mustache eight mystery guess / system guitar machine flower / guide parachute sea lynx",
-  "mixed sheet mixed-golden-and-prefix": "prefix overhead widen mishear / overlap mistake preheat flatten / misread golden overflow precut / ripen overheat premix misprint",
-  "mixed sheet mixed-nonstop-and-sailor": "possible nonstop visitor payment / nonsense visible pavement florist / fixable basement sailor nonstick / cyclist nonskid flexible shipment",
+  "mixed sheet mixed-golden-and-prefix": "prefix overhead widen mishear / overlap mistake preheat flatten / misread ripen overflow precut / golden overheat premix misprint",
+  "mixed sheet mixed-nonstop-and-sailor": "possible nonstop artist payment / nonsense visible pavement florist / fixable basement sailor nonstick / shipment nonskid flexible cyclist",
   "mixed sheet mixed-tricycle-and-famous": "joyous indirect plastic triangle / artistic spacious tricycle invisible / delicious cosmic incorrect bicycle / electric inactive biplane famous"
 }

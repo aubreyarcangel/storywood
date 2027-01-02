@@ -1,6 +1,6 @@
 {
   "id": "ic",
-  "approval": "draft",
+  "approval": "approved",
   "order": 113,
   "grade": "2",
   "label": "-ic",
@@ -28,7 +28,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "magnet",
@@ -92,7 +92,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "magnetic",
@@ -209,7 +209,7 @@
   "sentences": [
     {
       "id": "ic-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gigantic melon is on the cart.",
       "pattern": "ic",
       "patternWords": [
@@ -262,7 +262,7 @@
     },
     {
       "id": "ic-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The athletic goat has a ball.",
       "pattern": "ic",
       "patternWords": [
@@ -317,7 +317,7 @@
     },
     {
       "id": "ic-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The magnetic star is on the fridge.",
       "pattern": "ic",
       "patternWords": [
@@ -370,7 +370,7 @@
     },
     {
       "id": "ic-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The electric car is by the barn.",
       "pattern": "ic",
       "patternWords": [
@@ -421,7 +421,7 @@
     },
     {
       "id": "ic-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fantastic hat has wheels.",
       "pattern": "ic",
       "patternWords": [
@@ -474,7 +474,7 @@
     },
     {
       "id": "ic-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The acrobatic mouse is on a ball.",
       "pattern": "ic",
       "patternWords": [
@@ -528,7 +528,7 @@
     },
     {
       "id": "ic-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gigantic snail is by the house.",
       "pattern": "ic",
       "patternWords": [
@@ -583,7 +583,7 @@
     },
     {
       "id": "ic-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The comic book is on the bed.",
       "pattern": "ic",
       "patternWords": [
@@ -632,7 +632,7 @@
     },
     {
       "id": "ic-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat has a plastic umbrella.",
       "pattern": "ic",
       "patternWords": [
@@ -683,7 +683,7 @@
     },
     {
       "id": "ic-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The artistic pig is by the gate.",
       "pattern": "ic",
       "patternWords": [

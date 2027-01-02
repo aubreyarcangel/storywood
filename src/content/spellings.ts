@@ -79,8 +79,8 @@ const BEFORE_BUSH: ReadonlySet<string> = new Set([
   'radio', 'rhymes', 'sillier', 'silliest', 'silliness', 'sleepiness', 'sugar', 'sunnier', 'themselves', 'these',
 ])
 
-/** The `order` of the last lesson before the set on word parts. Many words only look as if they have one, such as *in*, *uncle* and *for*, so only a lesson's own words count for it. */
-const LAST_BEFORE_WORD_PARTS = 103
+/** The `order` of the last lesson before the set on word parts. Many words only look as if they have one, such as *in*, *uncle*, *for* and the en of *shipment*, so only a lesson's own words count for it. */
+const LAST_BEFORE_WORD_PARTS = 102
 /** Words of these lessons that stories and sentences already had. */
 const BEFORE_WORD_PARTS: ReadonlySet<string> = new Set(['actor', 'bicycle', 'bicycles', 'comic', 'conductor', 'music', 'plastic', 'preschool', 'sailor', 'tricycle'])
 
@@ -102,7 +102,7 @@ export function patternsIn(text: string, home?: PatternId): PatternId[] {
   if (!Object.hasOwn(plain, text)) return []
   const found = spelled(text)
   const whole = wholeOf(patternFiles.find(({ id }) => id === home))
-  const counts = (pattern: (typeof patternFiles)[number]) => !(pattern.id === 'un' && ONLY_LOOKS_LIKE_UN.has(text)) && (whole ? pattern.id !== whole : !wholeOf(pattern))
+  const counts = (pattern: (typeof patternFiles)[number]) => !(pattern.id === 'un' && ONLY_LOOKS_LIKE_UN.has(text)) && !(pattern.id === 's_end' && text.endsWith('ous')) && (whole ? pattern.id !== whole : !wholeOf(pattern))
   const all = patternFiles
     .filter((pattern) => !('choosesSpelling' in pattern) && counts(pattern))
     .filter(({ id, order }) => id === home || order <= LAST_OF_FIRST || !BEFORE_THEIR_LESSON.has(text))

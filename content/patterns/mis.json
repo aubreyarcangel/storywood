@@ -1,6 +1,6 @@
 {
   "id": "mis",
-  "approval": "draft",
+  "approval": "approved",
   "order": 105,
   "grade": "2",
   "label": "mis-",
@@ -29,7 +29,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "match",
@@ -64,7 +64,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split after the part at the start.",
@@ -116,7 +116,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "mismatch",
@@ -220,7 +220,7 @@
   "sentences": [
     {
       "id": "mis-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox has mismatched socks.",
       "pattern": "mis",
       "patternWords": [
@@ -273,7 +273,7 @@
     },
     {
       "id": "mis-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mouse has mismatched boots.",
       "pattern": "mis",
       "patternWords": [
@@ -327,7 +327,7 @@
     },
     {
       "id": "mis-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The poster has a misprint.",
       "pattern": "mis",
       "patternWords": [
@@ -380,7 +380,7 @@
     },
     {
       "id": "mis-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog misplaced the hat.",
       "pattern": "mis",
       "patternWords": [
@@ -430,7 +430,7 @@
     },
     {
       "id": "mis-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The robot will misread the map.",
       "pattern": "mis",
       "patternWords": [
@@ -481,7 +481,7 @@
     },
     {
       "id": "mis-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen will miscount the eggs.",
       "pattern": "mis",
       "patternWords": [
@@ -533,7 +533,7 @@
     },
     {
       "id": "mis-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mismatched cups are on the table.",
       "pattern": "mis",
       "patternWords": [
@@ -587,7 +587,7 @@
     },
     {
       "id": "mis-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat misplaced the red kite.",
       "pattern": "mis",
       "patternWords": [
@@ -638,7 +638,7 @@
     },
     {
       "id": "mis-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crab has mismatched mittens.",
       "pattern": "mis",
       "patternWords": [
@@ -691,7 +691,7 @@
     },
     {
       "id": "mis-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig will miscount the plates.",
       "pattern": "mis",
       "patternWords": [

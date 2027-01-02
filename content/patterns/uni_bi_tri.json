@@ -1,6 +1,6 @@
 {
   "id": "uni_bi_tri",
-  "approval": "draft",
+  "approval": "approved",
   "order": 112,
   "grade": "2",
   "label": "uni- bi- tri-",
@@ -32,7 +32,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "plane",
@@ -105,7 +105,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "unicycle",
@@ -202,7 +202,7 @@
   "sentences": [
     {
       "id": "uni_bi_tri-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The koala is on a unicycle.",
       "pattern": "uni_bi_tri",
       "patternWords": [
@@ -255,7 +255,7 @@
     },
     {
       "id": "uni_bi_tri-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen has a red tricycle.",
       "pattern": "uni_bi_tri",
       "patternWords": [
@@ -309,7 +309,7 @@
     },
     {
       "id": "uni_bi_tri-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The triangle is on the box.",
       "pattern": "uni_bi_tri",
       "patternWords": [
@@ -362,7 +362,7 @@
     },
     {
       "id": "uni_bi_tri-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The biplane is over the barn.",
       "pattern": "uni_bi_tri",
       "patternWords": [
@@ -412,7 +412,7 @@
     },
     {
       "id": "uni_bi_tri-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The triceratops has a scarf.",
       "pattern": "uni_bi_tri",
       "patternWords": [
@@ -464,7 +464,7 @@
     },
     {
       "id": "uni_bi_tri-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The telescope is on a tripod.",
       "pattern": "uni_bi_tri",
       "patternWords": [
@@ -516,7 +516,7 @@
     },
     {
       "id": "uni_bi_tri-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The two frogs are on a bicycle.",
       "pattern": "uni_bi_tri",
       "patternWords": [
@@ -572,7 +572,7 @@
     },
     {
       "id": "uni_bi_tri-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The triangle has blue spots.",
       "pattern": "uni_bi_tri",
       "patternWords": [
@@ -627,7 +627,7 @@
     },
     {
       "id": "uni_bi_tri-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crow is in the biplane.",
       "pattern": "uni_bi_tri",
       "patternWords": [
@@ -678,7 +678,7 @@
     },
     {
       "id": "uni_bi_tri-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog has a yellow uniform.",
       "pattern": "uni_bi_tri",
       "patternWords": [

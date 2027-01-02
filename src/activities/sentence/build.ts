@@ -1,5 +1,5 @@
 import type { PatternId, Sentence, WrongPicture } from '../../content/types'
-import { fitsThePlace, isHeavy, isLiving, notBuiltWith, otherOrders, rightOrders } from '../../content/building'
+import { describesOthers, isHeavy, isLiving, notBuiltWith, otherOrders, rightOrders } from '../../content/building'
 import { soundsTheSame } from '../../content/patterns'
 import { shuffle } from '../shuffle'
 import type { SentenceAnswered } from './round'
@@ -55,9 +55,7 @@ export function extraWords(sentence: Sentence): ExtraWord[] {
   const turnsItAround = (word: string) => words[words.indexOf('than') - 1] === word
   // So are *The bagel is on the plate* and *The plate is under the bagel*.
   const turnsPlacesAround = (from: string, to: string) => OPPOSITES.some((pair) => pair.includes(from) && pair.includes(to))
-  // *The delicious pie is on the bench*, with "wooden" for "delicious", could be *The pie is on the wooden bench*. So could *The precut paper*, with "wood" for "paper".
-  const describesThePlace = (from: string, to: string) => fitsThePlace.has(to) && words.slice(1, 3).includes(from.toLowerCase()) && /^(is|are)$/.test(words[3] ?? '') && words.length > 5
-  return sentence.wrong.filter(({ from, to }) => !isLiving(to) && !couldSquash(to) && !letsSquash(to) && !turnsItAround(from) && !turnsPlacesAround(from, to) && !describesThePlace(from, to) && !notBuiltWith.has(to) && !words.includes(to) && !soundsTheSame(from, to)).map(({ from, to }) => ({ from, to }))
+  return sentence.wrong.filter(({ from, to }) => !isLiving(to) && !couldSquash(to) && !letsSquash(to) && !turnsItAround(from) && !turnsPlacesAround(from, to) && !describesOthers.has(to) && !notBuiltWith.has(to) && !words.includes(to) && !soundsTheSame(from, to)).map(({ from, to }) => ({ from, to }))
 }
 
 export function startBuild(sentence: Sentence, extra: ExtraWord, random: () => number): Build {

@@ -203,7 +203,8 @@ for (const p of patterns) {
       expect(p.splitsWords === 'banana' ? halves.length > 2 : halves.length === 2, `${p.id}: ${word} does not come apart in ${p.splitsWords === 'banana' ? 'two places or more' : 'one place'}`);
       // A child sees each half by itself for a moment.
       for (const half of halves) {
-        if (p.graphemes.includes([...half].join(' '))) continue;
+        // The lesson on *mis* shows and says what its own part means. Nowhere else may a half be one that *miss* is too near.
+        if (p.id === 'mis' && half === 'mis') continue;
         const wrong = wrongWithTry(half, (made) => made in words);
         expect(!wrong, `${p.id}: ${word} comes apart into ${half} (${wrong})`);
       }

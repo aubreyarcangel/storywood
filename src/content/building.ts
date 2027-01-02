@@ -26,8 +26,8 @@ export const rightOrders = (sentence: Sentence): readonly Sentence[] => [sentenc
 /** Words that could go somewhere else in a sentence and still fit, or make it unkind. */
 export const notBuiltWith: ReadonlySet<string> = new Set(written.notWith)
 
-/** Words that could be just as true of the place: *the pie is on the wooden bench*. */
-export const fitsThePlace: ReadonlySet<string> = new Set(written.fitsThePlace)
+/** Words that could be just as true of something else in the picture: *the pie is on the wooden bench*, *the machine makes plain bubbles*. */
+export const describesOthers: ReadonlySet<string> = new Set(written.describesOthers)
 
 const heavy: ReadonlySet<string> = new Set(written.heavy)
 /** Whether it would be unkind to put this on top of an animal. */

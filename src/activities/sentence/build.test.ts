@@ -48,10 +48,11 @@ describe('which sentences can be built', () => {
   })
 
   // "The delicious pie is on the bench" was offered with "wooden", and "The pie is on the wooden bench" is true.
-  it('never offers a word that could describe the place instead: the pie is on the wooden bench', () => {
-    const having = allSentences.filter(({ text, wrong }) => /^The \S+ \S+ (is|are) \S+ (the|a) \S+\.$/.test(text) && wrong.some(({ from, to }) => text.split(' ').slice(1, 3).includes(from) && /^(wooden|wood|paper|short)$/.test(to)))
-    expect(having.length).toBeGreaterThan(4)
-    for (const sentence of having) for (const { to } of extraWords(sentence)) expect(['wooden', 'wood', 'paper', 'short'], sentence.text).not.toContain(to)
+  it('never offers a word that could describe something else there: the pie is on the wooden bench, the machine makes plain bubbles', () => {
+    const fitsMore = ['wooden', 'wood', 'paper', 'short', 'plain', 'round']
+    const having = allSentences.filter(({ wrong }) => wrong.some(({ to }) => fitsMore.includes(to)))
+    expect(having.length).toBeGreaterThan(8)
+    for (const sentence of having) for (const { to } of extraWords(sentence)) expect(fitsMore, sentence.text).not.toContain(to)
   })
 
   // "The florist has a yellow flower" could be built as "The yellow florist has a flower". Those colors are also said of people's skin,

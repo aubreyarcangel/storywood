@@ -496,7 +496,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The mouse can sweep the floor. | paint, path |  |
 | The mouse rang the doorbell. | bell |  |
 | The colt is in the barn. | field |  |
-| The hen has a roll of tape. | paper, box |  |
+| The hen has a roll of tape. | box |  |
 | The poster is on the wall. | clock, door, hat |  |
 | The robot has a gold bolt. | blue, bell |  |
 | The postcard is in the mailbox. | apple, backpack, on |  |
@@ -546,7 +546,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The athlete has a blue ball. | bell |  |
 | The trapeze is in the barn. | tractor, tent, train |  |
 | The owl can complete the puzzle. | paint, quilt |  |
-| The path is made of concrete. | bench, wood, shells |  |
+| The path is made of concrete. | bench, shells |  |
 | The centipede has many socks. | hats, two |  |
 | The pearl is in the shell. | bell, cup |  |
 | The earthworm is under the leaf. | log |  |
@@ -616,7 +616,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The frog can hear the drum. | lift, bell |  |
 | The golden bell is on the box. | spoon, bed | The bell on the box is golden. The bell is golden on the box. |
 | The tiger has a wooden spoon. | golden, bowl |  |
-| The rabbit has a woolen hat. | wooden, scarf |  |
+| The rabbit has a woolen hat. | scarf |  |
 | The pig has golden boots. | purple, mittens |  |
 | The wooden train is on the rug. | golden, truck, bed | The train on the rug is wooden. The train is wooden on the rug. |
 | The chicks are at the preschool. | pond |  |
@@ -644,7 +644,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The undersea cave has a blue light. | underground, house | The cave has a blue undersea light. |
 | The kangaroo will jump nonstop. | skate, inside |  |
 | The robot can dance nonstop. | sing, outside |  |
-| The frog has a nonskid mat. | round, ladder |  |
+| The frog has a nonskid mat. | ladder |  |
 | The nonfiction book is about frogs. | silly, show | The book about frogs is nonfiction. The book is nonfiction about frogs. |
 | The fox made a nonsense machine. | popcorn, hat |  |
 | The cat has nonskid socks. | gloves |  |
@@ -657,15 +657,14 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The visitor is at the door. | package, gate, tent |  |
 | The collector has a box of shells. | truck, buttons, jar |  |
 | The inspector looks at the bridge. | boat, wheel |  |
-| The fox has a foldable chair. | wooden, map |  |
+| The fox has a foldable chair. | map |  |
 | The stackable cups are on the rug. | chairs, table | The cups on the rug are stackable. The cups are stackable on the rug. |
-| The robot has flexible legs. | short, arms | The flexible robot has legs. |
-| The cub has a huggable pillow. | wooden | The huggable cub has a pillow. |
+| The robot has flexible legs. | arms | The flexible robot has legs. |
 | The bendable straw is in the cup. | spoon, jar | The straw in the cup is bendable. The straw is bendable in the cup. |
 | The edible boat is on the plate. | hat, leaf | The boat on the plate is edible. The boat is edible on the plate. |
-| The tiger has a stretchable scarf. | short, sweater |  |
+| The tiger has a stretchable scarf. | sweater |  |
 | The invisible cat has a hat. | orange, bell, scarf |  |
-| The puzzle is incomplete. | quilt, fence, round |  |
+| The puzzle is incomplete. | quilt, fence |  |
 | The incomplete bridge is over the river. | stone, rainbow, road | The bridge over the river is incomplete. The bridge is incomplete over the river. |
 | The bees are inactive at night. | active, noon | The bees at night are inactive. |
 | The boat is incomplete. | chair, bed, orange |  |
@@ -681,12 +680,12 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The dog has a yellow uniform. | purple, hat |  |
 | The athletic goat has a ball. | sleepy, book |  |
 | The electric car is by the barn. | bike, tree | The barn is by the electric car. The car by the barn is electric. The car is electric by the barn. |
-| The fantastic hat has wheels. | plain, boat, bells | The hat has fantastic wheels. |
+| The fantastic hat has wheels. | boat, bells | The hat has fantastic wheels. |
 | The acrobatic mouse is on a ball. | box | The mouse on a ball is acrobatic. The mouse is acrobatic on a ball. |
 | The comic book is on the bed. | music, chair, rug |  |
-| The cat has a plastic umbrella. | paper, bowl |  |
+| The cat has a plastic umbrella. | bowl |  |
 | The joyous sheep are in the rain. | sleepy, snow | The sheep in the rain are joyous. The sheep are joyous in the rain. |
-| The duck has a humorous hat. | plain, bag | The humorous duck has a hat. |
+| The duck has a humorous hat. | bag | The humorous duck has a hat. |
 | The adventurous mouse is on a raft. | leaf | The mouse on a raft is adventurous. The mouse is adventurous on a raft. |
 | The delicious pie is on the bench. | melon, log | The pie on the bench is delicious. The pie is delicious on the bench. |
-| The marvelous machine makes bubbles. | plain, hat, socks | The machine makes marvelous bubbles. |
+| The marvelous machine makes bubbles. | hat, socks | The machine makes marvelous bubbles. |

@@ -1,6 +1,6 @@
 {
   "id": "able",
-  "approval": "draft",
+  "approval": "approved",
   "order": 110,
   "grade": "2",
   "label": "-able -ible",
@@ -29,7 +29,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "wash",
@@ -102,7 +102,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "washable",
@@ -215,7 +215,7 @@
   "sentences": [
     {
       "id": "able-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox has a foldable chair.",
       "pattern": "able",
       "patternWords": [
@@ -267,7 +267,7 @@
     },
     {
       "id": "able-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The stackable cups are on the rug.",
       "pattern": "able",
       "patternWords": [
@@ -319,7 +319,7 @@
     },
     {
       "id": "able-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The robot has flexible legs.",
       "pattern": "able",
       "patternWords": [
@@ -370,7 +370,7 @@
     },
     {
       "id": "able-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub has a huggable pillow.",
       "pattern": "able",
       "patternWords": [
@@ -422,7 +422,7 @@
     },
     {
       "id": "able-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The washable hat is in the tub.",
       "pattern": "able",
       "patternWords": [
@@ -473,7 +473,7 @@
     },
     {
       "id": "able-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bendable straw is in the cup.",
       "pattern": "able",
       "patternWords": [
@@ -525,7 +525,7 @@
     },
     {
       "id": "able-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The breakable plates are in the box.",
       "pattern": "able",
       "patternWords": [
@@ -576,7 +576,7 @@
     },
     {
       "id": "able-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fixable bike is by the gate.",
       "pattern": "able",
       "patternWords": [
@@ -627,7 +627,7 @@
     },
     {
       "id": "able-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The edible boat is on the plate.",
       "pattern": "able",
       "patternWords": [
@@ -678,7 +678,7 @@
     },
     {
       "id": "able-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The tiger has a stretchable scarf.",
       "pattern": "able",
       "patternWords": [

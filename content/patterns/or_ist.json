@@ -1,6 +1,6 @@
 {
   "id": "or_ist",
-  "approval": "draft",
+  "approval": "approved",
   "order": 109,
   "grade": "2",
   "label": "-or -ist",
@@ -30,7 +30,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "act",
@@ -65,7 +65,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split before the part at the end.",
@@ -120,7 +120,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "visitor",
@@ -257,7 +257,7 @@
   "sentences": [
     {
       "id": "or_ist-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The artist has a big brush.",
       "pattern": "or_ist",
       "patternWords": [
@@ -310,7 +310,7 @@
     },
     {
       "id": "or_ist-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sailor has a long rope.",
       "pattern": "or_ist",
       "patternWords": [
@@ -362,7 +362,7 @@
     },
     {
       "id": "or_ist-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cyclist is on the hill.",
       "pattern": "or_ist",
       "patternWords": [
@@ -414,7 +414,7 @@
     },
     {
       "id": "or_ist-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The inventor is by the big machine.",
       "pattern": "or_ist",
       "patternWords": [
@@ -465,7 +465,7 @@
     },
     {
       "id": "or_ist-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The florist has a yellow flower.",
       "pattern": "or_ist",
       "patternWords": [
@@ -521,7 +521,7 @@
     },
     {
       "id": "or_ist-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The visitor is at the door.",
       "pattern": "or_ist",
       "patternWords": [
@@ -573,7 +573,7 @@
     },
     {
       "id": "or_ist-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The actor is on the stage.",
       "pattern": "or_ist",
       "patternWords": [
@@ -626,7 +626,7 @@
     },
     {
       "id": "or_ist-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The collector has a box of shells.",
       "pattern": "or_ist",
       "patternWords": [
@@ -681,7 +681,7 @@
     },
     {
       "id": "or_ist-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The guitarist sits on the log.",
       "pattern": "or_ist",
       "patternWords": [
@@ -732,7 +732,7 @@
     },
     {
       "id": "or_ist-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The inspector looks at the bridge.",
       "pattern": "or_ist",
       "patternWords": [

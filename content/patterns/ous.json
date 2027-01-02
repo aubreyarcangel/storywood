@@ -1,6 +1,6 @@
 {
   "id": "ous",
-  "approval": "draft",
+  "approval": "approved",
   "order": 114,
   "grade": "2",
   "label": "-ous",
@@ -27,7 +27,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "joy",
@@ -55,7 +55,7 @@
     "breakers": null
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split after the a. It says its name.",
@@ -107,7 +107,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "famous",
@@ -199,7 +199,7 @@
   "sentences": [
     {
       "id": "ous-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The enormous cake is on the wagon.",
       "pattern": "ous",
       "patternWords": [
@@ -209,7 +209,6 @@
         "short-a",
         "short-vowels",
         "a_e",
-        "s_end",
         "or",
         "tiger",
         "beats",
@@ -252,7 +251,7 @@
     },
     {
       "id": "ous-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The famous cat is on the stage.",
       "pattern": "ous",
       "patternWords": [
@@ -263,7 +262,6 @@
         "short-vowels",
         "a_e",
         "start-blends",
-        "s_end",
         "soft_g",
         "tiger",
         "ous"
@@ -305,7 +303,7 @@
     },
     {
       "id": "ous-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The joyous sheep are in the rain.",
       "pattern": "ous",
       "patternWords": [
@@ -314,7 +312,6 @@
       "needs": [
         "short-vowels",
         "sh",
-        "s_end",
         "ee",
         "ai",
         "oi",
@@ -358,7 +355,7 @@
     },
     {
       "id": "ous-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck has a humorous hat.",
       "pattern": "ous",
       "patternWords": [
@@ -368,7 +365,6 @@
         "short-a",
         "short-vowels",
         "ck",
-        "s_end",
         "tiger",
         "er_end",
         "beats",
@@ -412,7 +408,7 @@
     },
     {
       "id": "ous-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The adventurous mouse is on a raft.",
       "pattern": "ous",
       "patternWords": [
@@ -423,7 +419,6 @@
         "short-vowels",
         "ou",
         "end-blends",
-        "s_end",
         "tiger",
         "beats",
         "ous"
@@ -466,7 +461,7 @@
     },
     {
       "id": "ous-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The delicious pie is on the bench.",
       "pattern": "ous",
       "patternWords": [
@@ -475,7 +470,6 @@
       "needs": [
         "short-vowels",
         "ch",
-        "s_end",
         "ie",
         "tiger",
         "beats",
@@ -519,7 +513,7 @@
     },
     {
       "id": "ous-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The spacious tent has two beds.",
       "pattern": "ous",
       "patternWords": [
@@ -572,7 +566,7 @@
     },
     {
       "id": "ous-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat lives in a mountainous place.",
       "pattern": "ous",
       "patternWords": [
@@ -629,7 +623,7 @@
     },
     {
       "id": "ous-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub has a generous slice of pie.",
       "pattern": "ous",
       "patternWords": [
@@ -639,7 +633,6 @@
         "short-vowels",
         "i_e",
         "start-blends",
-        "s_end",
         "er",
         "ie",
         "soft_c",
@@ -687,7 +680,7 @@
     },
     {
       "id": "ous-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The marvelous machine makes bubbles.",
       "pattern": "ous",
       "patternWords": [
@@ -700,6 +693,7 @@
         "ar",
         "rabbit",
         "le",
+        "tiger",
         "beats",
         "ous"
       ],

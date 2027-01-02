@@ -1,6 +1,6 @@
 {
   "id": "over_under",
-  "approval": "draft",
+  "approval": "approved",
   "order": 106,
   "grade": "2",
   "label": "over- under-",
@@ -28,7 +28,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "flow",
@@ -56,7 +56,7 @@
     "breakers": null
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split after over or under.",
@@ -113,7 +113,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "overflow",
@@ -227,7 +227,7 @@
   "sentences": [
     {
       "id": "over_under-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The rabbits play underground.",
       "pattern": "over_under",
       "patternWords": [
@@ -284,7 +284,7 @@
     },
     {
       "id": "over_under-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The seal and the crab play underwater.",
       "pattern": "over_under",
       "patternWords": [
@@ -340,7 +340,7 @@
     },
     {
       "id": "over_under-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bus is on the overpass.",
       "pattern": "over_under",
       "patternWords": [
@@ -393,7 +393,7 @@
     },
     {
       "id": "over_under-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kites are overhead.",
       "pattern": "over_under",
       "patternWords": [
@@ -446,7 +446,7 @@
     },
     {
       "id": "over_under-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The popcorn will overflow the bowl.",
       "pattern": "over_under",
       "patternWords": [
@@ -500,7 +500,7 @@
     },
     {
       "id": "over_under-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox has a brown overcoat.",
       "pattern": "over_under",
       "patternWords": [
@@ -555,7 +555,7 @@
     },
     {
       "id": "over_under-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat can underline the star.",
       "pattern": "over_under",
       "patternWords": [
@@ -611,7 +611,7 @@
     },
     {
       "id": "over_under-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck is in the underpass.",
       "pattern": "over_under",
       "patternWords": [
@@ -666,7 +666,7 @@
     },
     {
       "id": "over_under-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The two rugs overlap.",
       "pattern": "over_under",
       "patternWords": [
@@ -719,7 +719,7 @@
     },
     {
       "id": "over_under-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The undersea cave has a blue light.",
       "pattern": "over_under",
       "patternWords": [
