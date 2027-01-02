@@ -38,13 +38,30 @@ describe('which sentences can be built', () => {
   })
 
   it('never offers a word that is right once two things change places: the plate is under the bagel', () => {
-    const turned = [['on', 'under'], ['above', 'under'], ['above', 'below'], ['over', 'under'], ['in', 'behind']]
+    const turned = [['on', 'under'], ['above', 'under'], ['above', 'below'], ['over', 'under'], ['in', 'behind'], ['in', 'under']]
     const tried = turned.flatMap(([one, other]) => [[one!, other!], [other!, one!]] as const).map(([from, to]) => {
       const having = allSentences.filter(({ wrong }) => wrong.some((change) => change.from === from && change.to === to))
       for (const sentence of having) expect(extraWords(sentence), sentence.text).not.toContainEqual({ from, to })
       return having.length > 0 && `${from} ${to}`
     })
-    expect(tried).toEqual(expect.arrayContaining(['on under', 'under on', 'in behind', 'behind in']))
+    expect(tried).toEqual(expect.arrayContaining(['on under', 'under on', 'in behind', 'behind in', 'in under']))
+  })
+
+  // "The delicious pie is on the bench" was offered with "wooden", and "The pie is on the wooden bench" is true.
+  it('never offers a word that could describe the place instead: the pie is on the wooden bench', () => {
+    const having = allSentences.filter(({ text, wrong }) => /^The \S+ \S+ (is|are) \S+ (the|a) \S+\.$/.test(text) && wrong.some(({ from, to }) => text.split(' ').slice(1, 3).includes(from) && /^(wooden|wood|paper|short)$/.test(to)))
+    expect(having.length).toBeGreaterThan(4)
+    for (const sentence of having) for (const { to } of extraWords(sentence)) expect(['wooden', 'wood', 'paper', 'short'], sentence.text).not.toContain(to)
+  })
+
+  // "The florist has a yellow flower" could be built as "The yellow florist has a flower". Those colors are also said of people's skin,
+  // so none of them may go in front of who does a job.
+  it('has no color said of skin that could go in front of who does a job', () => {
+    const color = /\b(red|yellow|brown|black|white)\b/
+    const job = /^(The|A) (\w+(or|er|ist|cian|ian|ete)|pilot|captain|chef|guide|guard) (is|has|can|will|looks|made|drew)\b/
+    expect(['The florist has a yellow flower.', 'The baker has a hat.', 'The electrician can fix a lamp.'].every((text) => job.test(text))).toBe(true)
+    const built = allSentences.filter((sentence) => job.test(sentence.text) && extraWords(sentence).length > 0)
+    expect(built.filter((sentence) => color.test(sentence.text) || extraWords(sentence).some(({ to }) => color.test(to))).map(({ text }) => text)).toEqual([])
   })
 
   // "The dog can dig in the sun" and "The dog in the sun can dig" are both right.

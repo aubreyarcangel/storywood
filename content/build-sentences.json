@@ -1,6 +1,6 @@
 {
   "approval": "approved",
-  "note": "For building a sentence from mixed-up word tiles. The voice says \"says\". A sentence is never built when it has a word from \"notWith\": some could be true of the picture in another order (the pig has a small hat, the small pig has a hat; the duck can play the drum loudly, the duck can loudly play the drum; the box is on the toy rug), and the others could be put in an unkind order (the cake ate the snake, the net has a dog, the cupcakes had pig at the party, the frog is on the bug's hat), and *they* is never the extra word, because they has a kite is not English. Nor is it built when a word from \"heavy\" could go on top of an animal (the truck is on the duck). \"alsoLiving\" holds animals that no piece shows. \"otherOrders\" holds, by sentence, the other orders that are good English and true of the picture. The child is told they are right, and sees and hears the order they made. A sentence whose words could move has an entry even when no other order is right. every-built-sentence.md lists what can be built.",
+  "note": "For building a sentence from mixed-up word tiles. The voice says \"says\". A sentence is never built when it has a word from \"notWith\": some could be true of the picture in another order (the pig has a small hat, the small pig has a hat; the duck can play the drum loudly, the duck can loudly play the drum; the box is on the toy rug), and the others could be put in an unkind order (the cake ate the snake, the net has a dog, the cupcakes had pig at the party, the frog is on the bug's hat), and *they* is never the extra word, because they has a kite is not English. Nor is it built when a word from \"heavy\" could go on top of an animal (the truck is on the duck). \"fitsThePlace\" holds words that are never the extra one for the word before who or what is there, because they could be as true of the place (the pie is on the wooden bench). \"alsoLiving\" holds animals that no piece shows. \"otherOrders\" holds, by sentence, the other orders that are good English and true of the picture. The child is told they are right, and sees and hears the order they made. A sentence whose words could move has an entry even when no other order is right. every-built-sentence.md lists what can be built.",
   "says": {
     "makeIt": "Make the sentence for this picture.",
     "lookAtPicture": "Look at the picture again."
@@ -11,8 +11,9 @@
     "big", "large", "tiny", "biggest", "smallest", "tallest", "spotless", "playful", "helpful", "restful", "peeled", "unpeeled",
     "toy", "loudly", "softly", "quietly", "quickly", "slowly",
     "dog's", "cat's", "pig's", "hen's", "cub's", "frog's", "goat's", "owl's", "cow's", "sheep's", "rabbit's", "donkey's", "elephant's", "heavy",
-    "cupcakes", "flatten", "sharpen", "tighten", "brighten", "sweeten", "eat", "ate", "eating", "kick", "kicked", "kicking", "throw", "throwing", "net", "they", "there", "your", "preheat", "precook", "nonstick", "magnetic", "washable", "breakable", "fixable", "gigantic", "enormous", "spacious", "artistic"
+    "cupcakes", "flatten", "sharpen", "tighten", "brighten", "sweeten", "eat", "ate", "eating", "kick", "kicked", "kicking", "throw", "throwing", "net", "they", "there", "your", "preheat", "precook", "nonstick", "magnetic", "washable", "breakable", "fixable", "gigantic", "enormous", "spacious", "artistic", "florist"
   ],
+  "fitsThePlace": ["wooden", "wood", "paper", "short"],
   "heavy": [
     "house", "shed", "wall", "gate", "chest", "couch", "bench", "bed", "desk", "bunk", "trunk",
     "rock", "stone", "log", "block", "hill", "train", "truck", "bike", "sled", "slide",
@@ -107,11 +108,11 @@
     "The frog has a nonskid mat.": [],
     "The fox made a nonsense machine.": [],
     "The cat has nonskid socks.": [],
-    "The nonfiction book is about frogs.": ["The book about frogs is nonfiction."],
-    "The nonfiction book is about the moon.": ["The book about the moon is nonfiction."],
+    "The nonfiction book is about frogs.": ["The book about frogs is nonfiction.", "The book is nonfiction about frogs."],
+    "The nonfiction book is about the moon.": ["The book about the moon is nonfiction.", "The book is nonfiction about the moon."],
     "The nonskid steps are blue.": ["The blue steps are nonskid."],
-    "The chalk star is on the pavement.": ["The star on the pavement is chalk."],
-    "The florist has a yellow flower.": ["The yellow florist has a flower."],
+    "The chalk star is on the pavement.": ["The star on the pavement is chalk.", "The star is chalk on the pavement."],
+    "The rabbits play underground.": ["The underground rabbits play."],
     "The collector has a box of shells.": [],
     "The inspector looks at the bridge.": [],
     "The fox has a foldable chair.": [],

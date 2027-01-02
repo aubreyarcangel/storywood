@@ -2088,7 +2088,8 @@
     "close words: preschool school schools",
     "starting check: precook cook premix remix",
     "starting check: preview view preheat reheat",
-    "all its words: preschool preheat preview precook prewash presoak precut premix prefix preplan"
+    "all its words: preschool preheat preview precook prewash presoak precut premix prefix preplan",
+    "printed: preheat precut precook prefix / presoak preview premix prewash"
   ],
   "mis": [
     "shown in the lesson: mismatch misread misspell",
@@ -2107,7 +2108,8 @@
     "close words: miscount count counted",
     "starting check: misplace place misprint print",
     "starting check: misprint print mismatch match",
-    "all its words: mismatch mismatched misread misplace misplaced misprint misspell miscount mishear mistake"
+    "all its words: mismatch mismatched misread misplace misplaced misprint misspell miscount mishear mistake",
+    "printed: mismatch miscount misplace mistake / misspell misread mishear misprint"
   ],
   "over_under": [
     "shown in the lesson: overflow overhead underground",
@@ -2128,7 +2130,8 @@
     "starting check: overpass underpass overcoat coat",
     "starting check: overcoat coat underwater water",
     "starting check: underground ground overpass underpass",
-    "all its words: overflow overhead overcoat overpass overheat overlap overgrow underline underground underwater underpass undersea"
+    "all its words: overflow overhead overcoat overpass overheat overlap overgrow underline underground underwater underpass undersea",
+    "printed: overflow overlap overcoat / undersea overheat overhead / overgrow overpass"
   ],
   "non": [
     "shown in the lesson: nonstop nonsense nonfiction",
@@ -2146,7 +2149,8 @@
     "close words: nonstick stick sticky",
     "close words: nonfiction fiction fixture",
     "starting check: nonskid skid nonfiction fiction",
-    "all its words: nonstop nonsense nonfiction nonstick nonskid nonliving nonmetal nondairy"
+    "all its words: nonstop nonsense nonfiction nonstick nonskid nonliving nonmetal nondairy",
+    "printed: nonstop nonliving nonfiction / nondairy nonskid nonsense / nonmetal nonstick"
   ],
   "ment": [
     "shown in the lesson: payment movement basement",
@@ -2165,7 +2169,8 @@
     "close words: agreement agree green",
     "starting check: enjoyment enjoy shipment ship",
     "starting check: shipment ship payment pay",
-    "all its words: shipment payment movement enjoyment excitement agreement amazement equipment pavement basement apartment"
+    "all its words: shipment payment movement enjoyment excitement agreement amazement equipment pavement basement apartment",
+    "printed: shipment agreement apartment / excitement basement enjoyment / pavement movement equipment / payment amazement"
   ],
   "or_ist": [
     "shown in the lesson: actor artist visitor",
@@ -2185,7 +2190,8 @@
     "close words: artist art arm",
     "starting check: sailor sail inventor invent",
     "starting check: inventor invent actor act",
-    "all its words: artist actor sailor visitor inventor collector inspector conductor florist cyclist guitarist violinist"
+    "all its words: artist actor sailor visitor inventor collector inspector conductor florist cyclist guitarist violinist",
+    "printed: artist florist visitor actor / cyclist inventor sailor"
   ],
   "able": [
     "shown in the lesson: foldable washable flexible",
@@ -2205,7 +2211,8 @@
     "close words: bendable bend bench",
     "starting check: breakable break fixable fixed",
     "starting check: fixable fixed washable wash",
-    "all its words: foldable washable breakable bendable stretchable stackable fixable huggable enjoyable flexible possible visible edible"
+    "all its words: foldable washable breakable bendable stretchable stackable fixable huggable enjoyable flexible possible visible edible",
+    "printed: foldable flexible washable / possible bendable visible / fixable edible huggable"
   ],
   "in_im": [
     "shown in the lesson: invisible incomplete impossible",
@@ -2224,7 +2231,8 @@
     "close words: incomplete complete compete",
     "close words: inactive active action",
     "starting check: impossible possible inactive active",
-    "all its words: invisible incomplete incorrect inactive indirect impossible imperfect"
+    "all its words: invisible incomplete incorrect inactive indirect impossible imperfect",
+    "printed: invisible impossible indirect / inactive incorrect incomplete"
   ],
   "uni_bi_tri": [
     "shown in the lesson: unicycle bicycle tricycle",
@@ -2241,7 +2249,8 @@
     "close words: biplane plane plan",
     "close words: tripod trip drip",
     "starting check: triangle angle biplane plane",
-    "all its words: tricycle bicycle unicycle triangle biplane tripod triceratops uniform triangles"
+    "all its words: tricycle bicycle unicycle triangle biplane tripod triceratops uniform triangles",
+    "printed: tricycle tripod triangle bicycle / uniform biplane unicycle"
   ],
   "ic": [
     "shown in the lesson: magnetic poetic athletic",
@@ -2259,7 +2268,8 @@
     "close words: artistic artist art",
     "starting check: athletic athlete poetic poet",
     "starting check: poetic poet magnetic magnet",
-    "all its words: magnetic artistic athletic poetic acrobatic electric gigantic fantastic cosmic comic plastic music"
+    "all its words: magnetic artistic athletic poetic acrobatic electric gigantic fantastic cosmic comic plastic music",
+    "printed: magnetic comic electric artistic / plastic gigantic athletic music / cosmic poetic"
   ],
   "ous": [
     "shown in the lesson: joyous famous humorous",
@@ -2276,7 +2286,8 @@
     "close words: joyous joy joyful",
     "close words: mountainous mountain mountains",
     "starting check: humorous humor mountainous mountain",
-    "all its words: famous joyous humorous adventurous mountainous enormous marvelous generous delicious spacious"
+    "all its words: famous joyous humorous adventurous mountainous enormous marvelous generous delicious spacious",
+    "printed: famous enormous joyous / marvelous humorous generous / adventurous delicious mountainous"
   ],
   "tricky words": [
     "found beside: the tan tap hat",
