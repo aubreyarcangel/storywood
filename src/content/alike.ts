@@ -67,7 +67,7 @@ export const LOOK_ALIKES: readonly (readonly PatternId[])[] = [
 ]
 
 /** Patterns that are like no other. Every pattern is here or in a set above, so that a new one is not forgotten. */
-export const LIKE_NO_OTHER: readonly PatternId[] = ['end-blends', 'qu', 'ed_end', 'joined', 'a_start', 've', 'same']
+export const LIKE_NO_OTHER: readonly PatternId[] = ['end-blends', 'qu', 'ed_end', 'joined', 'a_start', 've', 'same', 'over_under', 'uni_bi_tri', 'ic']
 
 /** Every pattern in a set with this one. */
 export const alikeTo = (id: PatternId): PatternId[] => [

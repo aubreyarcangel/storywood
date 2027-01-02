@@ -55,15 +55,15 @@ const WIDE_FULL: Record<Spot, Point> = {
 
 const TALL_FULL: Record<Spot, Point> = {
   'short-vowels': { x: 0.26, y: 0.9 },
-  'two-letters-one-sound': { x: 0.74, y: 0.835 },
-  'long-vowels': { x: 0.26, y: 0.76 },
-  'vowels-with-r': { x: 0.74, y: 0.685 },
-  'magic-e': { x: 0.26, y: 0.61 },
-  'gliding-vowels': { x: 0.74, y: 0.535 },
-  'long-words': { x: 0.26, y: 0.46 },
-  'word-endings': { x: 0.74, y: 0.385 },
-  'word-parts': { x: 0.26, y: 0.31 },
-  treehouse: { x: 0.74, y: 0.235 },
+  'two-letters-one-sound': { x: 0.74, y: 0.815 },
+  'long-vowels': { x: 0.26, y: 0.745 },
+  'vowels-with-r': { x: 0.74, y: 0.668 },
+  'magic-e': { x: 0.26, y: 0.597 },
+  'gliding-vowels': { x: 0.74, y: 0.521 },
+  'long-words': { x: 0.26, y: 0.449 },
+  'word-endings': { x: 0.74, y: 0.374 },
+  'word-parts': { x: 0.26, y: 0.301 },
+  treehouse: { x: 0.74, y: 0.232 },
   mix: { x: 0.74, y: 0.955 },
 }
 
@@ -337,15 +337,31 @@ export interface Sign {
   pictureAt: number
   lettersAt: number
   room: number
+  /** The label, on two lines when it would be too small on one: *over-* above *under-*. */
+  lines: readonly string[]
 }
+
+/** Smaller than this on one line, a label goes on two. */
+const SMALLEST_ON_ONE_LINE = 0.6
+/** Two lines of letters fit on a sign at this size. */
+const ON_TWO_LINES = 0.72
+const wideAs = (label: string) => [...label].reduce((sum, letter) => sum + (LETTERS[letter] ?? LETTER), 0)
 
 /** A sign with its letters, and a picture beside them if it has one. */
 export function signFor(label: string, hasPicture: boolean): Sign {
-  const letters = [...label].reduce((sum, letter) => sum + (LETTERS[letter] ?? LETTER), 0)
+  const letters = wideAs(label)
   const beside = hasPicture ? 12 + SIGN_PICTURE + 10 : 14
   const natural = Math.max(hasPicture ? 0 : 92, beside + letters + 14)
   const scale = Math.min(1, WIDEST_SIGN / natural)
+  const last = label.lastIndexOf(' ')
+  if (!hasPicture && last > 0 && scale < SMALLEST_ON_ONE_LINE) {
+    const lines = [label.slice(0, last), label.slice(last + 1)]
+    const across = Math.max(...lines.map(wideAs)) + 28
+    const size = Math.min(ON_TWO_LINES, WIDEST_SIGN / across)
+    return { width: across * size, scale: size, pictureAt: 0, lettersAt: 0, room: SIGN_PICTURE, lines }
+  }
   return {
+    lines: [label],
     width: natural * scale,
     scale,
     pictureAt: -natural / 2 + 12 + SIGN_PICTURE / 2,

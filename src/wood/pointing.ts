@@ -55,7 +55,8 @@ const nestsOver = (over: number, under: number, size: number, { radius, spots }:
 export function pointAtClearing(spot: Spot, at: number, nests: readonly SeatedNest[], { radius, spots, width }: Wood, top: number, arch?: Arch): Pointer {
   const { x, y } = spots.get(spot)!
   const scale = radius / 190
-  const usual = isTall(width) ? 0.72 : 0.95
+  // On a nearly square screen the clearings are small and close together, and a bigger one would reach over the nests next door.
+  const usual = isTall(width) ? 0.72 : Math.min(0.95, radius * 0.0057)
   const over = x + at * scale
   // The arrow's head is this wide, so a creature this near would be under it.
   const near = nests.filter((nest) => Math.abs(nest.x - at) * scale < (POINTER.width * usual) / 2)
@@ -83,7 +84,8 @@ export function pointAtClearing(spot: Spot, at: number, nests: readonly SeatedNe
 export function pointAtTreehouse(wood: Wood): Pointer {
   const { radius, spots, width } = wood
   const { x, y } = spots.get('treehouse')!
-  if (isTall(width)) return { x: x + radius * 0.5, y: y - radius * 0.12, size: 0.62, turn: 90 }
+  const side = x < width / 2 ? 1 : -1
+  if (isTall(width)) return { x: x + side * radius * 0.5, y: y - radius * 0.12, size: 0.62, turn: side * 90 }
   const tip = y - radius * 0.95
   return { x, y: tip, size: Math.min(0.9, (tip - nestsOver(x, y - radius * 0.7, 0.9, wood)) / POINTER.length), turn: 0 }
 }

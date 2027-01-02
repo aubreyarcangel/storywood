@@ -4,8 +4,8 @@ import { CHECK_QUESTIONS } from '../../record'
 import { checkQuestions } from './questions'
 
 /** The owner chose three words to spell in *ness*, not four (2026-12-24), so the second check spells one of them again. The others have as few because the rest of their words can be spelled another way, or build a bad word. */
-const SPELLS_ONE_AGAIN = ['ness', 'ear_er', 'ain', 'ci_ti']
-const SPELLS_TWO_AGAIN = ['f_to_v', 'ch_sh']
+const SPELLS_ONE_AGAIN = ['ness', 'ear_er', 'ain', 'ci_ti', 'pre']
+const SPELLS_TWO_AGAIN = ['f_to_v', 'ch_sh', 'mis', 'over_under', 'non', 'ment', 'able', 'in_im', 'uni_bi_tri', 'ous']
 
 it.each(allPatterns.map((p) => [p.id, p] as const))('asks a full check on %s, with new words next time', (id, pattern) => {
   const [first, second] = [0, 1].map((round) => checkQuestions(pattern, round))

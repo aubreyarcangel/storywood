@@ -345,7 +345,7 @@ const TILE_END = 22
  *  keeps its corners round. */
 export function TileArt({ label, picture }: { label: string; picture?: string | undefined }) {
   const piece = picture === undefined ? undefined : pieceNamed(picture)
-  const { width, scale, pictureAt, lettersAt, room } = signFor(label, piece !== undefined)
+  const { width, scale, pictureAt, lettersAt, room, lines } = signFor(label, piece !== undefined)
   const share = (sizes.tile.width * TILE_END) / TILE
   const end = (from: number, x: number) => (
     <svg x={x} width={TILE_END} height={TILE} viewBox={`${from} 0 ${share} ${sizes.tile.height}`} preserveAspectRatio="none">
@@ -360,9 +360,11 @@ export function TileArt({ label, picture }: { label: string; picture?: string | 
       <rect className="ring" x={-width / 2} width={width} height={TILE} rx="12" fill="transparent" />
       <g transform={`translate(0 ${TILE / 2}) scale(${scale}) translate(0 ${-TILE / 2})`}>
         {piece && <SignPicture piece={piece} x={pictureAt} room={room} />}
-        <text className="tile-label" x={lettersAt} y="56">
-          {label}
-        </text>
+        {lines.map((line, i) => (
+          <text key={line} className="tile-label" x={lettersAt} y={56 + (i - (lines.length - 1) / 2) * 46}>
+            {line}
+          </text>
+        ))}
       </g>
     </>
   )
