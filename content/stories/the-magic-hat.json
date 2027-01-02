@@ -18,8 +18,16 @@
     { "text": "Tap, tap! Out of the hat came Rabbit! And then it was time for the picnic.", "picture": "The rabbit pops up out of the hat with a muffin, and the giraffe beside the stage, the kitten and the gerbil laugh around the open picnic basket" }
   ],
   "questions": [
-    { "ask": "What came out of the hat first?", "answer": "muffin", "wrong": ["orange", "mitten", "basket"] },
     { "ask": "Whose long neck came out of the hat?", "answer": "giraffe", "wrong": ["rabbit", "kitten", "gerbil"] },
     { "ask": "Who came out of the hat last?", "answer": "rabbit", "wrong": ["giraffe", "gerbil", "kitten"] }
-  ]
+  ],
+  "meaning": {
+    "ask": "What does huge mean in this story?",
+    "word": "huge",
+    "page": 4,
+    "line": "Out came a huge picnic basket. How did it fit in the hat?",
+    "answer": "Very large.",
+    "wrong": ["Very old.", "Very small."],
+    "because": "How did it fit in the hat? A hat is small, and the basket was very large! Huge means very large."
+  }
 }

@@ -47,7 +47,8 @@ ten fixed sentences for each pattern. They come in sets of five. A child can als
 
 **Story.** Before it starts, the child is invited to go and find someone to read to, and can skip that. Three
 questions with picture answers come after reading. A story can ask *why* in place of the third: the child works out something the story does not say, from three
-short lines to read or hear, and then taps the line of the story that gives the clue. After a miss the page with the clue opens. Then come the pictures, which would give the answers away, and the story
+short lines to read or hear, and then taps the line of the story that gives the clue. After a miss the page with the clue opens. Or it can ask what a word means, from three short
+answers under the sentence that has the word. Then come the pictures, which would give the answers away, and the story
 goes on the shelf. Stories are the best of Story
 Time's tales plus new ones with more plot, matched to patterns. A story that is not ready is offered for reading with a
 grown-up. A book on the shelf opens straight at its pages with pictures (the owner, 2026-12-25), unless the arrow asks for a story to be read again. A small button starts it the first way again, or goes on with a reading left partway.
@@ -64,7 +65,7 @@ stories. A miss can bring a pattern back for practice. It never takes away anyth
 - A question not yet answered is asked again when the child comes back to the app, such as after the iPad was locked.
 - No timers.
 - A right answer about a word gets a few small sparkles and one soft note, and in pairs and spelling a short word too. The warm-up from earlier patterns and the starting check have none of it. It is no bigger, longer or more frequent than in Spell Book, because the owner likes how subtle it is there. The lesson never waits for it, and with less motion set on the device nothing moves.
-- Tricky words are taught before they are needed.
+- Tricky words are taught before they are needed. Only when more than three are new before a story can a child skip their cards.
 - The owner reads everything a child will read, see or hear before a child does. Nothing is made up while the app runs.
 - A child can do everything alone.
 

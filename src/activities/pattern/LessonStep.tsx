@@ -10,6 +10,7 @@ import { SoundedWord } from '../../ui/SoundedWord'
 import { usePrompt } from '../../ui/usePrompt'
 import { useReady } from '../../ui/useReady'
 import { soundsOf, type FirstTry } from '../../ui/useSoundOut'
+import { useTop } from '../../ui/useTop'
 import { sayLine } from '../../voice/speech'
 
 interface Props {
@@ -23,6 +24,7 @@ export function LessonStep({ pattern, onMade, onDone }: Props) {
   const { squeezing } = pattern
   const makes = makesIn(pattern)
   const [made, setMade] = useState(makes.length === 0 && !squeezing)
+  useTop(made)
   if (!made && squeezing) return <SqueezeStep pattern={pattern} squeezing={squeezing} onMade={onMade} onDone={() => setMade(true)} />
   if (!made) return <MakeStep pattern={pattern} makes={makes} onMade={onMade} onDone={() => setMade(true)} />
   const words = pattern.lesson.words.map((word) => ({ word }))

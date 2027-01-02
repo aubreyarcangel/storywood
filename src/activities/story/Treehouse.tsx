@@ -7,12 +7,13 @@ import { gradeOf, type Story } from '../../content/story'
 import type { Grade } from '../../content/types'
 import { BackToWood } from '../../ui/BackToWood'
 import { BookIcon, PencilIcon } from '../../ui/icons'
+import { useTop } from '../../ui/useTop'
 import { GradeButtons } from '../../wood/GradeButtons'
 import { gradesOn } from '../../wood/grades'
 import { arrange } from './arrange'
 import { MadePicture } from './MadePicture'
 import { TrueMark } from './TrueMark'
-import { coverOf, smallPictureOf, standIn, thingsOn } from './pictures'
+import { coverOf, faceIsAtRight, smallPictureOf, standIn, thingsOn } from './pictures'
 import './story.css'
 
 /** A book in chapters, as it stands among the stories. */
@@ -46,6 +47,8 @@ interface Props {
 
 /** Where stories live: a few to choose from, the shelf of ones already read, and all the others. Nothing is locked. */
 export function Treehouse({ stories, books, finished, toRead, isReady, grades, onGrades, onOpen, wordsMade, onWords, onOwnBook, onLeave }: Props) {
+  // The book the child comes from may have been scrolled.
+  useTop()
   const isReadyBook = (book: Story | BookOnShelf) => ('chapters' in book ? book.ready : isReady(book))
   const { first, choices, onShelf, more } = arrange<Story | BookOnShelf>([...stories, ...books], finished, toRead, isReadyBook)
   const graded = [...stories, ...books].map((story) => ({ id: story.id, grade: gradeOf(story, patterns) }))
@@ -98,7 +101,7 @@ export function Treehouse({ stories, books, finished, toRead, isReady, grades, o
             </button>
           ) : (
             <button key={story.id} type="button" className={`shelf-book is-read${story.trueLine ? ' is-true' : ''}`} onClick={() => onOpen(story)}>
-              <MadePicture className="shelf-cover" src={coverOf(story)} alt="">
+              <MadePicture className={`shelf-cover${faceIsAtRight(story) ? ' is-face-right' : ''}`} src={coverOf(story)} alt="">
                 <span className="shelf-picture" aria-hidden="true">
                   {story.pages.flatMap(thingsOn).slice(0, 2).map(standIn).join('')}
                 </span>

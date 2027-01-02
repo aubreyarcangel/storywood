@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties, type ReactNode } from 'react'
+import { type CSSProperties, type ReactNode } from 'react'
 import type { Route } from '../../app/route'
 import { inKindOrder, patterns, wordsIn } from '../../content'
 import { wordBookLines } from '../../content/lines'
@@ -9,6 +9,7 @@ import { ClearingBehind } from '../../ui/ClearingBehind'
 import { WordCount } from '../../ui/WordCount'
 import { BookIcon, NextIcon } from '../../ui/icons'
 import { SoundedWord } from '../../ui/SoundedWord'
+import { useTop } from '../../ui/useTop'
 import { creatureTop, NestArt, TileArt } from '../../wood/pictures'
 import { pagesOf } from './pages'
 import './word-book.css'
@@ -27,7 +28,7 @@ export function WordBook({ record, today, id, go }: Props) {
   const at = pages.findIndex((pattern) => pattern.id === id)
   const open = pages[at]
   const turnTo = (pattern: Pattern) => go({ place: 'words', id: pattern.id })
-  useEffect(() => void scrollTo(0, 0), [id])
+  useTop(id)
 
   return (
     <main className="word-book">

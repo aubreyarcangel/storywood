@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { practiceFor } from '../../content/tricky-word-practice'
 import { dayOf, trickyWordBack, type Answer, type ReadingRecord, type RecordEvent, type TrickyWordBack } from '../../record'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
+import { useTop } from '../../ui/useTop'
 import { shuffle } from '../shuffle'
 import { PairQuestion } from './PairQuestion'
 import { SpellingQuestion } from './SpellingQuestion'
@@ -22,6 +23,7 @@ export function ComeBack({ back: { word, how }, report, onDone }: Props) {
   const [practice] = useState(() => practiceFor(word)!)
   const [shown] = useState(() => shuffle([practice.tricky.word, ...practice.others]))
   const [looking, setLooking] = useState(how === 'practice')
+  useTop(looking)
 
   if (looking) return <TrickyWordCard tricky={practice.tricky} onNext={(heard) => (heard ? setLooking(false) : onDone())} />
   const question = {

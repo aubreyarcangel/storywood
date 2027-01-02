@@ -1,5 +1,5 @@
 import { readdirSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
@@ -49,6 +49,30 @@ test('if one picture does not load, all four are shown as stand-ins', async ({ p
   await page.getByRole('button', { name: 'I read it!' }).click()
   await expect(picture(page, 'The rat is on the mat.')).toContainText('🐀')
   await expect(picture(page, RIGHT)).toContainText('🐈')
+})
+
+test('on a small phone, the pictures and the next sentence open at their top', async ({ page }) => {
+  await giveVoice(page)
+  await openSentence(page)
+  await page.setViewportSize({ width: 375, height: 553 })
+  // Room to scroll, whatever the sentence leaves.
+  await page.evaluate(() => (document.body.style.paddingBottom = '600px'))
+  const top = () => page.evaluate(() => scrollY)
+  await page.evaluate(() => scrollTo(0, 80))
+  await page.getByRole('button', { name: 'I read it!' }).click()
+  await expect(picture(page, RIGHT)).toBeVisible()
+  await expect.poll(top).toBe(0)
+  await arrived(page)
+  // A right answer leaves the picture where the child is looking.
+  await page.evaluate(() => scrollTo(0, 80))
+  // Not with a click of its own, because Playwright scrolls a picture clear by itself.
+  await picture(page, RIGHT).evaluate((one: HTMLElement) => one.click())
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible()
+  expect(await top()).toBe(80)
+  await page.getByRole('button', { name: 'Next', exact: true }).click()
+  // The next one is to read, to build, or starts with a tricky word.
+  await expect(picture(page, RIGHT)).toHaveCount(0)
+  await expect.poll(top).toBe(0)
 })
 
 test('a double tap on "I read it!" picks nothing', async ({ page }) => {
@@ -307,6 +331,72 @@ async function openChest(page: Page) {
   await expect(page.locator('.word-tray .tile')).toHaveCount(8)
   await arrived(page)
 }
+
+test('the first tap after a word is dragged with a finger counts', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Only in this engine can a test move a finger, and only it lost the tap')
+  await giveVoice(page)
+  await openChest(page)
+  const finger = await page.context().newCDPSession(page)
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', at?: { x: number; y: number }) => finger.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [at] : [] })
+  const middle = async (what: Locator) => {
+    const { x, y, width, height } = (await what.boundingBox())!
+    return { x: x + width / 2, y: y + height / 2 }
+  }
+  const [from, to] = [await middle(tile(page, 'unlocked')), await middle(page.locator('.word-board'))]
+  await touch('touchStart', from)
+  // Let go while it still moves, as a child throws a tile.
+  for (const part of [0.3, 0.6, 1]) {
+    await touch('touchMove', { x: from.x + (to.x - from.x) * part, y: from.y + (to.y - from.y) * part })
+    await page.waitForTimeout(30)
+  }
+  await touch('touchEnd')
+  await expect(page.locator('.placed-word')).toHaveText(['unlocked'])
+  const next = await middle(tile(page, 'chest'))
+  await touch('touchStart', next)
+  await page.waitForTimeout(60)
+  await touch('touchEnd')
+  await expect(page.locator('.placed-word')).toHaveText(['unlocked', 'chest'])
+})
+
+test('a word can be chosen with a keyboard after a finger dragged it and let go beside the board', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Only in this engine can a test move a finger')
+  await giveVoice(page)
+  await openChest(page)
+  const word = tile(page, 'unlocked')
+  const { x, y, width, height } = (await word.boundingBox())!
+  const finger = await page.context().newCDPSession(page)
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', by?: number) =>
+    finger.send('Input.dispatchTouchEvent', { type, touchPoints: by === undefined ? [] : [{ x: x + width / 2 + by, y: y + height / 2 }] })
+  await touch('touchStart', 0)
+  for (const by of [10, 20, 30]) await touch('touchMove', by)
+  await expect(word).toHaveAttribute('data-dragging', 'true')
+  await touch('touchEnd')
+  await expect(word).not.toHaveAttribute('data-dragging')
+  await word.press('Enter')
+  await expect(page.locator('.placed-word')).toHaveText(['unlocked'])
+})
+
+test('a long sentence and what is under it stay on an iPad when every word is on the board', async ({ page }) => {
+  await giveVoice(page)
+  const board = page.locator('.word-board')
+  for (const size of [{ width: 1080, height: 810 }, { width: 1180, height: 820 }, { width: 1024, height: 768 }, { width: 1024, height: 672 }, { width: 1080, height: 710 }, { width: 1180, height: 714 }, { width: 1180, height: 730 }, { width: 1366, height: 745 }]) {
+    await page.setViewportSize(size)
+    await page.goto('about:blank')
+    await openChest(page)
+    const own = 'The unlocked chest is in the cave'.split(' ')
+    const extra = (await page.locator('.word-tray .tile').allTextContents()).find((word) => !own.includes(word))!
+    // All on it at once, as for a moment after a wrong order, and then with the extra word in the place of a short one. Only their sizes matter here.
+    for (const words of [own, own.map((word) => (word === 'is' ? extra : word))]) {
+      await board.evaluate((el, words) => {
+        for (const [i, word] of words.entries()) el.children[i]!.replaceWith(Object.assign(document.createElement('button'), { className: 'placed-word reading', textContent: word }))
+      }, words)
+      const rows = await board.locator('.placed-word').evaluateAll((words) => new Set(words.map((one) => Math.round(one.getBoundingClientRect().top))).size)
+      expect(rows, `rows for "${words.join(' ')}" at ${size.width}`).toBe(1)
+    }
+    const silly = (await page.getByRole('button', { name: 'Make a silly sentence' }).boundingBox())!
+    expect(silly.y + silly.height, `at ${size.width}`).toBeLessThanOrEqual(size.height)
+  }
+})
 
 const chest = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.sentences['un-2'])
 

@@ -150,7 +150,7 @@ test('a kid is shown as a baby goat before the first sentence with one, and all 
   await page.getByRole('button', { name: 'Next' }).click()
   await expect.poll(voice.spoken).toContain('A baby goat is called a kid, too.')
   await expect(page.getByRole('button', { name: 'Next' })).toBeVisible()
-  for (const size of [{ width: 1024, height: 672 }, { width: 768, height: 928 }, { width: 390, height: 664 }]) {
+  for (const size of [{ width: 1024, height: 672 }, { width: 768, height: 928 }, { width: 390, height: 664 }, { width: 750, height: 342 }, { width: 667, height: 375 }]) {
     await page.setViewportSize(size)
     await expectAllInView(page, '.word-picture, .tricky-word, .next-place button')
   }

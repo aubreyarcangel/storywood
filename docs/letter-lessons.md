@@ -58,6 +58,7 @@ whether the garden is where the child belongs, and `nextLetterLesson` which less
 
 **The way in**, in `src/children/AddChildForm.tsx`, `src/activities/letter-check/` and `src/activities/starting-check/tooSoon.ts`
 - *Not yet* and *Not sure* turn learning letters on and open the letter check. *Yes* opens the starting check and records nothing.
+- *Skip to the wood* asks neither and does not turn learning letters on.
 - The letter check asks for the eight letters of the first four lessons by sound, among four, and like the starting check never says whether a tap was right.
   It ends after three misses. Letters count once four are right, so luck seldom skips a lesson: about one child in 27 who knows no letters skips one, and without
   the rule one in eight. Of children who know half of the letters, about three in ten skip a lesson with one letter they do not know, and one in 25 a lesson with two. The

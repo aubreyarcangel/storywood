@@ -327,6 +327,23 @@ test('a child who stops partway goes on from there the same day', async ({ page 
   await expect(page.locator('.pair')).toBeVisible()
 })
 
+test('on a small phone, the next step of a lesson opens at its top', async ({ page }) => {
+  await giveVoice(page)
+  await page.setViewportSize({ width: 375, height: 553 })
+  await page.goto('/#/pattern/short-a')
+  await makeWords(page)
+  const words = page.locator('.lesson-words .sounded-word')
+  await expect(words.first()).toBeVisible()
+  for (const word of await words.all()) await word.click()
+  // Room to scroll, whatever the step leaves.
+  await page.evaluate(() => (document.body.style.paddingBottom = '600px'))
+  await button(page, 'Next').hover()
+  await page.evaluate(() => scrollTo(0, 80))
+  await button(page, 'Next').click()
+  await expect(page.locator('.pair')).toBeVisible()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+})
+
 test('a word that does not work with the usual sound is tried with its other one', async ({ page }) => {
   const voice = await giveVoice(page)
   await openAfter(page, 'ou', 6)
@@ -460,6 +477,54 @@ test('every letter for a long word shows at once', async ({ page }) => {
   }
 })
 
+test('on a phone on its side, nobody scrolls to a letter of the longest words or to the way on from a tricky word', async ({ page }) => {
+  await giveVoice(page)
+  await openAfter(page, 'joined', 6)
+  await expect(page.locator('.tile').first()).toBeVisible()
+  const sizes = [{ width: 750, height: 342 }, { width: 667, height: 375 }, { width: 844, height: 390 }]
+  /** As much as an iPhone keeps free at each side for its camera, which the test browsers do not have. */
+  const beside = (px: number) => page.evaluate((px) => {
+    document.querySelector<HTMLElement>('.in-steps')!.style.paddingInline = `${px}px`
+    document.querySelector<HTMLElement>('.tray')!.style.setProperty('--page-sides', `${2 * px}px`)
+  }, px)
+  // As many letters as *happiness* and *telescope* have tiles. Only the size matters here.
+  for (const letters of [8, 9, 10]) {
+    await page.locator('.tray').evaluate((tray, letters) => {
+      while (tray.children.length > letters) tray.lastElementChild!.remove()
+      while (tray.children.length < letters) tray.append(tray.firstElementChild!.cloneNode(true))
+      // The widest letter there is.
+      for (const tile of [...tray.children].slice(0, 2)) tile.textContent = 'm'
+    }, letters)
+    for (const size of sizes) {
+      await page.setViewportSize(size)
+      await beside(size.width === 844 ? 47 : 16)
+      const boxes = await page.locator('.tile').evaluateAll((tiles) => tiles.map((tile) => tile.getBoundingClientRect().toJSON() as DOMRect))
+      for (const { left, right, bottom, width } of boxes) {
+        expect(bottom, `${letters} letters at ${size.width}`).toBeLessThanOrEqual(size.height)
+        expect(left).toBeGreaterThanOrEqual(0)
+        expect(right).toBeLessThanOrEqual(size.width)
+        expect(width).toBeGreaterThanOrEqual(44)
+      }
+    }
+  }
+  await openAfter(page, 'nt', 7)
+  await page.reload()
+  await expect(page.locator('.tricky-word')).toBeVisible()
+  for (const picture of [false, true]) {
+    // A word whose meaning is shown has a picture. Only its size matters here.
+    if (picture) await page.locator('.tricky-word').evaluate((word) => {
+      word.parentElement!.toggleAttribute('data-pictured', true)
+      word.before(Object.assign(new Image(300, 300), { className: 'word-picture', src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="gold"/></svg>' }))
+    })
+    for (const size of sizes) {
+      await page.setViewportSize(size)
+      const next = (await button(page, 'Next').boundingBox())!
+      expect(next.y + next.height, `Next at ${size.width}, picture: ${picture}`).toBeLessThanOrEqual(size.height)
+    }
+    if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/tricky-${picture}.png` })
+  }
+})
+
 test('a child finds where a long word comes apart', async ({ page }) => {
   const voice = await giveVoice(page)
   // The steps before it: pairs, and two chains with their reading.
@@ -543,7 +608,7 @@ test('a tap on a long word that could not be heard asks again, and splits nothin
   await expect(page.locator('.split-place[data-bounced]')).toHaveCount(0)
 })
 
-test('a wrong place to split a word takes the next tap at once, and wobbles each time it is tried', async ({ page }) => {
+test('after a wrong place to split a word another one takes the next tap at once, and each wobbles whenever it is tried', async ({ page }) => {
   await giveVoice(page)
   await openAfter(page, 'joined', 5)
   await expect(page.locator('.split-place[data-hinted]')).toBeVisible()
@@ -551,23 +616,23 @@ test('a wrong place to split a word takes the next tap at once, and wobbles each
   await countWobbles(page)
   const { held, during, after } = await page.evaluate(async () => {
     const { wobbles } = window as unknown as { wobbles: Wobbles }
-    const place = document.querySelector<HTMLElement>('.split-place:not([data-hinted])')!
+    const [place, other] = document.querySelectorAll<HTMLElement>('.split-place:not([data-hinted])')
     const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
     const until = async (done: () => boolean) => {
       for (let i = 0; i < 200 && !done(); i++) await wait(50)
     }
     /** How many wobbles one tap begins. */
-    const wobblesOnTap = async () => {
+    const wobblesOnTap = async (place: HTMLElement) => {
       const before = wobbles.begun
       place.click()
       await until(() => wobbles.begun > before)
       return wobbles.begun - before
     }
-    await wobblesOnTap()
+    await wobblesOnTap(place!)
     const held = document.querySelectorAll('.split-place[data-arriving]').length
-    const during = await wobblesOnTap()
-    await until(() => wobbles.ended > 0)
-    return { held, during, after: await wobblesOnTap() }
+    const during = await wobblesOnTap(other!)
+    await until(() => !document.querySelector('[data-just-missed]'))
+    return { held, during, after: await wobblesOnTap(other!) }
   })
   expect(held).toBe(0)
   expect(during).toBe(1)
@@ -596,6 +661,7 @@ test('the light that helps with one half of a long word goes out for the next', 
   const missTwice = async () => {
     await tile(spare).click()
     await expect(lit).toHaveCount(0)
+    await arrived(page)
     await tile(spare).click()
   }
   await missTwice()
@@ -607,6 +673,37 @@ test('the light that helps with one half of a long word goes out for the next', 
   await expect(lit).toHaveCount(0)
   await missTwice()
   await expect(lit).toHaveText('s')
+})
+
+for (const standStill of [false, true]) test(`a double tap on a wrong letter is one miss${standStill ? ', also when the iPad stands still' : ''}`, async ({ page }) => {
+  const voice = await giveVoice(page)
+  // Always *sunset*, which is asked for in two beats.
+  await page.addInitScript(() => (Math.random = () => 0.999))
+  await openAfter(page, 'joined', 6)
+  await expect.poll(async () => (await voice.spoken()).at(-2)).toBe('First,')
+  await arrived(page)
+  const word = (await voice.spoken()).find((said) => said.startsWith('Spell '))!.slice(6, -1)
+  const wrong = page.locator('.tile').nth((await page.locator('.tile').allTextContents()).findIndex((letter) => !word.includes(letter)))
+  const helped = async () => (await voice.spoken()).filter((said) => said === 'Listen.').length
+  await tapTwice(wrong, { standStill })
+  await expect.poll(helped).toBe(1)
+  await arrived(page)
+  await expect(page.locator('.tile[data-hinted]')).toHaveCount(0)
+  // A tap after that is a new try, and its help comes.
+  await wrong.click()
+  await expect(page.locator('.tile[data-hinted]')).toHaveText(word[0]!)
+  await expect.poll(helped).toBe(2)
+})
+
+test('a double tap on a wrong place to split a word is one miss', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'joined', 5)
+  await expect(page.locator('.split-place[data-hinted]')).toBeVisible()
+  await arrived(page)
+  await tapTwice(button(page, 's unset'))
+  await arrived(page)
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('sunset')
+  expect((await voice.spoken()).filter((said) => said === 'It comes apart between the two short words.')).toHaveLength(1)
 })
 
 /** Opens lesson 74 where it asks for *unzip*, one beat at a time, and waits until that has been heard. */
@@ -636,6 +733,8 @@ test('a wrong letter in a long word gets help with its own beat only', async ({ 
   const lit = page.locator('.tile[data-hinted]')
   await tile('l').click()
   await expect.poll(() => said(3)).toEqual(['Listen.', '/u-n/', 'the beat u n'])
+  // Sooner than this, a tap on the same letter is the second of a double tap.
+  await arrived(page)
   await tile('l').click()
   await expect(lit).toHaveText('u')
   await tile('u').click()
@@ -645,6 +744,7 @@ test('a wrong letter in a long word gets help with its own beat only', async ({ 
   await tile('l').click()
   await expect.poll(() => said(3)).toEqual(['Listen.', '/z-i-p/', 'zip'])
   await expect(lit).toHaveCount(0)
+  await arrived(page)
   await tile('l').click()
   await expect(lit).toHaveText('z')
   for (const letter of 'zip') await tile(letter).click()
@@ -761,7 +861,7 @@ test('a long word spelled by its beats fits the screen, with a gap between them'
 })
 
 // *Umbrella* is as long as they come in the lesson on three beats, and comes apart in two places.
-for (const [id, letters, count, leastWide] of [['joined', 'wm', 9, 28], ['beats', 'mb', 10, 25]] as const) test(`a long word in ${id} fits the screen before and after it comes apart, with room to tap`, async ({ page }) => {
+for (const [id, letters, count] of [['joined', 'wm', 9], ['beats', 'mb', 10]] as const) test(`a long word in ${id} fits the screen before and after it comes apart, with room to tap`, async ({ page }) => {
   await giveVoice(page)
   await openAfter(page, id, 5)
   const board = page.locator('.comes-apart')
@@ -770,21 +870,38 @@ for (const [id, letters, count, leastWide] of [['joined', 'wm', 9, 28], ['beats'
   await board.evaluate((el, [letters, count]) => {
     for (const letter of letters) el.append(Object.assign(el.lastElementChild!.cloneNode(true), { textContent: letter }))
     ;(el as HTMLElement).style.setProperty('--count', String(count))
+    ;(el as HTMLElement).style.setProperty('--letters', String(el.children.length))
   }, [letters, count] as const)
-  for (const size of [...SMALL_SCREENS, { width: 390, height: 664 }]) {
+  // For eight letters. The smallest phone has no room for more, and the others come within two pixels of the 44 that a finger needs.
+  for (const [size, leastWide] of [[SMALL_SCREENS[0]!, 44], [SMALL_SCREENS[1]!, 44], [SMALL_SCREENS[2]!, 34], [{ width: 375, height: 553 }, 42], [{ width: 390, height: 664 }, 43]] as const) {
     await page.setViewportSize(size)
     for (const made of [false, true]) {
       // In *beats* a word opens in two places, and in *joined* in one.
       await board.evaluate((el, [made, places]) => {
         el.toggleAttribute('data-made', made)
         for (const at of [2, 5].slice(0, places)) el.children[at]!.toggleAttribute('data-second', made)
+        ;(el as HTMLElement).style.setProperty('--open', String(made ? places : 0))
       }, [made, id === 'beats' ? 2 : 1] as const)
       await expect.poll(() => board.evaluate((el) => el.getBoundingClientRect().right - innerWidth), `the board at ${size.width}, apart: ${made}`).toBeLessThanOrEqual(0)
       expect(await board.evaluate((el) => el.getBoundingClientRect().left)).toBeGreaterThanOrEqual(0)
     }
+    await board.evaluate((el) => {
+      el.removeAttribute('data-made')
+      for (const letter of el.children) letter.removeAttribute('data-second')
+      ;(el as HTMLElement).style.setProperty('--open', '0')
+    })
+    await expect.poll(() => page.evaluate(() => document.getAnimations().filter((one) => one instanceof CSSTransition).length)).toBe(0)
     const place = (await page.locator('.split-place').first().boundingBox())!
     expect(place.width, `room to tap at ${size.width}`).toBeGreaterThanOrEqual(leastWide)
     expect(place.height).toBeGreaterThanOrEqual(44)
+    if (id !== 'beats') continue
+    // The second place is still to be found when the first is open.
+    await board.evaluate((el) => {
+      el.children[2]!.toggleAttribute('data-second', true)
+      ;(el as HTMLElement).style.setProperty('--open', '1')
+    })
+    await expect.poll(() => page.evaluate(() => document.getAnimations().filter((one) => one instanceof CSSTransition).length)).toBe(0)
+    expect((await page.locator('.split-place').last().boundingBox())!.width, `room to tap the second at ${size.width}`).toBeGreaterThanOrEqual(leastWide - 2)
   }
 })
 
@@ -981,8 +1098,9 @@ test('the lesson makes hopping in two moves, and says what to do first to a chil
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make hopping.')
   await lit.click()
   await expect.poll(voice.spoken).toContain('sit')
-  expect(await voice.spoken()).toEqual([
-    'hop', 'Double the p, then add i, n, g.', 'First, double the last letter.', 'Make hopping.', 'hopping', expect.stringMatching(/^One short vowel/), 'sit', ...((await voice.spoken()).slice(7)),
+  // Only the first seven, because the next line may come at any moment.
+  expect((await voice.spoken()).slice(0, 7)).toEqual([
+    'hop', 'Double the p, then add i, n, g.', 'First, double the last letter.', 'Make hopping.', 'hopping', expect.stringMatching(/^One short vowel/), 'sit',
   ])
 })
 

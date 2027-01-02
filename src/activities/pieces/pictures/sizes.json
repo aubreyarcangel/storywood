@@ -175,6 +175,38 @@
     "width": 450,
     "height": 450
   },
+  "rain": {
+    "width": 842,
+    "height": 923
+  },
+  "snail-shell": {
+    "width": 873,
+    "height": 841
+  },
+  "seahorse-tail": {
+    "width": 450,
+    "height": 450
+  },
+  "seahorse-fin": {
+    "width": 450,
+    "height": 450
+  },
+  "seahorse-pouch": {
+    "width": 450,
+    "height": 450
+  },
+  "seahorse-snout": {
+    "width": 450,
+    "height": 450
+  },
+  "seahorse-eggs": {
+    "width": 854,
+    "height": 780
+  },
+  "jelly-bean": {
+    "width": 880,
+    "height": 505
+  },
   "gold-horn": {
     "width": 329,
     "height": 288

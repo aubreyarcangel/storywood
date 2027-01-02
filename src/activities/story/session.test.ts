@@ -26,6 +26,16 @@ describe('reading a story', () => {
     expect(after([...readAll, ...answerAll, ...lookAll]).stage).toBe('done')
   })
 
+  it('goes straight to reading when more than three new words are skipped', () => {
+    const many = ['said', 'was', 'they', 'who']
+    const begun: StorySession = { ...newSession(story, []), stage: 'tricky-words', toTeach: many }
+    const few: StorySession = { ...begun, toTeach: many.slice(1) }
+    expect(after([{ type: 'skip-words' }], few)).toBe(few)
+    expect(after([{ type: 'skip-words' }], begun)).toMatchObject({ stage: 'reading', toTeach: [], page: 0 })
+    const invited: StorySession = { ...begun, stage: 'invitation' }
+    expect(after([{ type: 'skip-words' }], invited)).toBe(invited)
+  })
+
   it('teaches the tricky words the child has not been taught, one at a time, before reading', () => {
     const fresh = newSession(story, story.trickyWords.slice(2))
     expect(fresh.toTeach).toEqual(story.trickyWords.slice(0, 2))
@@ -115,6 +125,32 @@ describe('a story that also asks why', () => {
     const missed = go([heard, pick(why.wrong[0]!), close, pick(why.answer), next, heard, pick(why.clue.wrong[0]!), close, pick(why.clue.line), next], asked)
     expect(missed.stage).toBe('pictures')
     expect(answersOf(missed)).toEqual(['right', 'right'])
+  })
+})
+
+describe('a story that also asks what a word means', () => {
+  const photo = allStories.find(({ id }) => id === 'the-big-elephant-photo')!
+  const meaning = photo.meaning!
+  const go = (events: StoryEvent[], from = newSession(photo, photo.trickyWords)) => events.reduce((session, event) => advance(photo, session, event), from)
+  const asked = go([{ type: 'begin', readingTo: 'nobody' }, ...photo.pages.map(() => forward), ...photo.questions.flatMap((q) => [heard, pick(q.answer), next])])
+  const close: StoryEvent = { type: 'look-back', open: false }
+
+  it('asks it last, and opens its page after a first miss only', () => {
+    expect(asked).toMatchObject({ stage: 'questions', question: 2 })
+    const once = go([heard, pick(meaning.wrong[0]!)], asked)
+    expect(once).toMatchObject({ lookingBack: true, settled: false })
+    expect(go([close, pick(meaning.wrong[1]!)], once)).toMatchObject({ lookingBack: false, settled: true })
+  })
+
+  it('tells the reading record nothing about it', () => {
+    const missed = go([heard, pick(meaning.wrong[0]!), close, pick(meaning.answer), next], asked)
+    expect(missed.stage).toBe('pictures')
+    expect(answersOf(missed)).toEqual(['right', 'right'])
+  })
+
+  it('starts again when the question has changed', () => {
+    expect(resumed(photo, asked)).not.toBeNull()
+    expect(resumed({ ...photo, meaning: { ...meaning, answer: 'A branch.' } }, asked)).toBeNull()
   })
 })
 

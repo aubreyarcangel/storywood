@@ -813,6 +813,9 @@
     "Yes! gyms.": {"vowel_of": "hˈɪb", "speed": 0.8},
     "gymnast": {"vowel_of": "hˈɪb", "speed": 0.9},
     "gymnasts": {"vowel_of": "hˈɪb", "speed": 0.9},
+    "tips": "after yes 0.8",
+    "stalks": "after yes 0.8",
+    "rests": {"ends": "The word is rests.", "speed": 0.8},
     "Spell gym.": {"vowel_of": "hˈɪb", "speed": 0.85},
     "Tap gym.": {"vowel_of": "hˈɪb", "speed": 0.85},
     "Tap gyms.": {"vowel_of": "hˈɪb", "speed": 0.85},
@@ -861,6 +864,10 @@
     "There is an e, but the o says uh.": "There is an [e](/ˈi/), but the [o](/ˈO/) says [uh](/ˈʌ/).",
     "This is a. It says aaa, as in cat.": "This is [a](/ˈA/). It says {a}, as in cat.",
     "This is the letter s. It says sss, as in snake.": "This is the letter [s](/ˈɛs/). It says {s}, as in snake.",
+    "What does limb mean in this story?": "What [does](/dˈʌz/) limb mean in this story?",
+    "What does leap mean in this story?": "What [does](/dˈʌz/) leap mean in this story?",
+    "What does huge mean in this story?": "What [does](/dˈʌz/) huge mean in this story?",
+    "What does swamp mean in this story?": "What [does](/dˈʌz/) swamp mean in this story?",
     "What sound does sock start with? Tap the letter.": "What sound [does](/dˈʌz/) sock start with? Tap the letter.",
     "What sound does pig start with? Tap the letter.": "What sound [does](/dˈʌz/) pig start with? Tap the letter.",
     "What sound does tent start with? Tap the letter.": "What sound [does](/dˈʌz/) tent start with? Tap the letter.",
@@ -3986,6 +3993,7 @@
     "t-er-n-d": {"slow": 0.55},
     "n-ay-m": {"slow": 0.55},
     "b-l-a-ng-k-uh-t": {"slow": 0.65, "uh": "ᵻ"},
-    "p-o-m-p-o-m": {"slow": 0.75}
+    "p-o-m-p-o-m": {"slow": 0.75},
+    "r-e-s-t-s": {"slow": 0.65}
   }
 }

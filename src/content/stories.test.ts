@@ -98,8 +98,8 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
   })
 
   it('stays happy', () => {
-    const { why } = story
-    const asked = [...story.questions.map((question) => question.ask), ...(why ? [why.ask, why.answer, ...why.wrong, why.because] : [])]
+    const { why, meaning } = story
+    const asked = [...story.questions.map((question) => question.ask), ...(why ? [why.ask, why.answer, ...why.wrong, why.because] : []), ...(meaning ? [meaning.ask.replace(/^(What does \S+) mean /, '$1 '), meaning.answer, ...meaning.wrong, meaning.because] : [])]
     const words = [story.title, ...story.pages.map((page) => page.text), ...asked].join(' ').toLowerCase().match(/[a-z]+/g) ?? []
     expect(words.filter((word) => NOT_HAPPY.has(word))).toEqual([])
   })
@@ -120,7 +120,7 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
   })
 
   it('asks three questions, those with pictures each with four different ones that exist', () => {
-    expect(story.questions).toHaveLength(story.why ? 2 : 3)
+    expect(story.questions).toHaveLength(story.why || story.meaning ? 2 : 3)
     for (const { answer, wrong } of story.questions) {
       expect(new Set([answer, ...wrong]).size).toBe(4)
       expect([answer, ...wrong].filter((name) => !pictureNames.includes(name))).toEqual([])
@@ -152,6 +152,42 @@ describe.each(allStories.flatMap((story) => (story.why ? [[story.title, story, s
     const orderOf = (id: string) => patterns.find((one) => one.id === id)!.order
     const last = Math.max(...story.patterns.map(orderOf))
     for (const word of [why.answer, ...why.wrong].flatMap(wordsOf)) {
+      if (!story.trickyWords.includes(word)) expect(patternsIn(word).filter((id) => orderOf(id) > last), word).toEqual([])
+    }
+  })
+})
+
+describe.each(allStories.flatMap((story) => (story.meaning ? [[story.title, story, story.meaning] as const] : [])))('%s, asking what a word means', (_title, story, meaning) => {
+  const wordsOf = (line: string) => tokens(line).flatMap(({ word }) => word ?? [])
+  const answers = [meaning.answer, ...meaning.wrong]
+
+  it('shows a line of the page that opens after a miss, word for word, with the word in it', () => {
+    expect(story.pages[meaning.page - 1]!.text).toContain(meaning.line)
+    expect(wordsOf(meaning.line)).toContain(meaning.word)
+    expect(wordsOf(meaning.ask)).toContain(meaning.word)
+  })
+
+  it('does not ask why too, so the questions stay three', () => {
+    expect(story.why).toBeUndefined()
+  })
+
+  it('has three answers of one length, none of which gives itself away with a word from the story', () => {
+    expect(new Set(answers).size).toBe(3)
+    expect(new Set(answers.map((line) => wordsOf(line).length)).size).toBe(1)
+    const told = new Set(wordsOf(meaning.line))
+    // Little words such as *a* are in every answer.
+    const shared = wordsOf(meaning.answer).filter((word) => meaning.wrong.every((line) => wordsOf(line).includes(word)))
+    for (const word of answers.flatMap(wordsOf)) if (!shared.includes(word)) expect(told, word).not.toContain(word)
+  })
+
+  it('never says the meaning in the story', () => {
+    expect(wordsIn(story).join(' ')).not.toContain(wordsOf(meaning.answer).at(-1))
+  })
+
+  it('offers answers a child can read by then', () => {
+    const orderOf = (id: string) => patterns.find((one) => one.id === id)!.order
+    const last = Math.max(...story.patterns.map(orderOf))
+    for (const word of answers.flatMap(wordsOf)) {
       if (!story.trickyWords.includes(word)) expect(patternsIn(word).filter((id) => orderOf(id) > last), word).toEqual([])
     }
   })

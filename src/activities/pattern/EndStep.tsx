@@ -7,6 +7,7 @@ import type { ReadingRecord } from '../../record'
 import { WordCount } from '../../ui/WordCount'
 import { AgainIcon, BookIcon, SpeechIcon } from '../../ui/icons'
 import { usePrompt } from '../../ui/usePrompt'
+import { useTop } from '../../ui/useTop'
 import { sayLine } from '../../voice/speech'
 import { ReadToSomeone } from './ReadToSomeone'
 
@@ -21,6 +22,7 @@ interface Props {
 /** The end of a sitting. The creature hatches where the child goes next, in the clearing. */
 export function EndStep(props: Props) {
   const [reading, setReading] = useState(false)
+  useTop(reading)
   const words = wordsToReadTo(props.pattern.id)
   if (reading) return <ReadToSomeone words={words} onLeave={props.onLeave} />
   return <End {...props} onRead={words.length > 0 ? () => setReading(true) : undefined} />

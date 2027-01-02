@@ -35,6 +35,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `letter-start-lines.json`: the question that a grown-up answers about a new child, and the letter check. Its four letters stand in a row on an iPad and two by two
   on a phone, so read them across, down and corner to corner. Without it, a new child has the Start button.
 - `letter-aloud.json`: where a letter lesson asks the child to say something out loud, and shows the capital. While it is a draft the live site has none of those steps.
+- `skip-lines.json`: the buttons that pass over the starting check (and the letter check) and the cards before a story. While it is a draft, the live site has neither.
 - `mix-lines.json` holds what a mix says, and the letters on its tiles in the wood. While it is a draft, the live site has no mix.
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
 - `writing.json` holds what writing a page says, and which animals and places there can be (`docs/activities/writing.md`). `every-page-to-write.md` lists every page. While it is a draft, the live site has no *My book*.
@@ -111,7 +112,7 @@ use one for both.
 ## Stories
 
 `stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says. A story has three questions with pictures, or
-two and a `why`, whose answer the story never says. The clue is kept beside it: the page and the exact line, for whoever reviews it. Item 6 of `docs/content-review.md` says how.
+two and a `why`, whose answer the story never says, or two and a `meaning`, which asks what a word means from the line around it. The clue is kept beside it: the page and the exact line, for whoever reviews it. Item 6 of `docs/content-review.md` says how.
 
 **A true book** is a story file with a `trueLine`, which the child is told before reading it, and which turns its cover blue. Every page also lists its `facts`: the source, from
 `sources`, and the words there that the page rests on. `stories.test.ts` fails on a page without one. Only people read these. Write one from what the sources say, keep it to animals, and

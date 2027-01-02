@@ -3,6 +3,7 @@ import { BackToWood } from './BackToWood'
 import { ClearingBehind, type Place } from './ClearingBehind'
 import './steps.css'
 import { Trail } from './Trail'
+import { useTop } from './useTop'
 
 interface Props {
   clearing: Place
@@ -18,6 +19,7 @@ interface Props {
 
 /** A pattern or a later check: one thing at a time in the pattern's own clearing, with the trail on top. */
 export function StepsScreen({ clearing, done, of, name, onLeave, back, children }: Props) {
+  useTop(done)
   return (
     <main className="in-steps">
       <ClearingBehind clearing={clearing} />
