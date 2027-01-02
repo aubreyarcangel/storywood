@@ -75,6 +75,9 @@ The first run downloads the model (about 340 MB).
   2. Listen to a whole line, not only its new word: letters named in a row ("s and h") have turned rude.
   3. A stretch or a beat that changed: `listen.py` does not play these. The beat "ath" of *athlete* was heard as a rude word. Play each to Whisper `small.en` and `medium.en`, once and twice in a row.
      *Cook* was right to the first and rude to the second.
+     Search what both wrote for rude words, too: "Make precook" was right once and rude twice in a row.
+     What mends most: for a stretch, `"slow": 0.65` or `0.85`, not `0.55`; for a word or a short line, the take "after yes"; for "It has"
+     heard as "It is", `[has](/hˈæz/)`. A word part in a line, such as *mis* or *re*, is written out, or it is read as "meez" or "ray".
      Being heard right is not enough: keep the word's own vowel (the oo of *book* is `ʊ`, never `u`), and play a take that was hard
      to get to a person. Listen hardest to a short e and a short u, which can drift toward the a of *hat* and the o of *hot*:
      *gyms* was heard as "gems", *jet* was heard as "jat" and *hut* as "hot", and the owner heard them that way too. A word that starts with a held *uh* can split in two:
@@ -82,6 +85,8 @@ The first run downloads the model (about 340 MB).
      A recognizer writes *gym* whether the vowel is right or not, so measure it too: this voice's first formant is near 600 Hz in a good *gym*
      and near 800 in one that sounds like "gem". When a short e drifts (*chef* as "shaff"), write the word without its stress mark
      first (`[chef](/ʃɛf/)`). `e` in its place mends some lines and turns others into "shave" or "shift", so check each line by itself.
+     A sounded-out word can be heard right and still sound odd: the owner called *speck* weird. Measure its vowel. It should last about a
+     fifth of a second or more, and its pitch should not jump up. Hold the word (`speed` and `held_vowel`) if it does.
   4. A lone sound that changed: check it as above, and look at where it was cut. An f and a th once came from the s of "Yes."
      Software cannot hear that a sound is robotic, so play it to a person, twice in a row and then in a word.
      The letter name s after "is" was heard as a rude word. Write it `[s](/ˈɛss/)` there, and play the line twice in a row.

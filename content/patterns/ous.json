@@ -1,0 +1,735 @@
+{
+  "id": "ous",
+  "approval": "approved",
+  "order": 114,
+  "grade": "2",
+  "label": "-ous",
+  "spokenName": "o, u, s at the end.",
+  "clearing": "word-parts",
+  "example": "famous",
+  "graphemes": [
+    "+ou +s"
+  ],
+  "source": "New for Storywood, not in Spell Book. https://www.merriam-webster.com/dictionary/-ous",
+  "lesson": {
+    "lines": [
+      "o, u, s at the end can say full of: joy, joyous.",
+      "It sounds like the word us, said quickly.",
+      "If the word ends in e, drop the e first: fame, famous.",
+      "In some words, there is no word left when you take o, u, s off: enormous, delicious."
+    ],
+    "words": [
+      "joyous",
+      "famous",
+      "humorous"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "joy",
+        "word": "joyous",
+        "put": "Drag o, u, s to the end.",
+        "away": "Take o, u, s away."
+      },
+      {
+        "from": "mountain",
+        "word": "mountainous",
+        "put": "Drag o, u, s to the end."
+      }
+    ],
+    "hint": "Look for o, u, s at the end.",
+    "why": {
+      "joyous": "It has o, u, s at the end.",
+      "joyful": "It has f, u, l at the end.",
+      "famous": "It has o, u, s at the end.",
+      "fame": "Nothing is added at the end.",
+      "humorous": "It has o, u, s at the end.",
+      "humor": "Nothing is added at the end.",
+      "mountainous": "It has o, u, s at the end.",
+      "mountain": "Nothing is added at the end."
+    },
+    "breakers": null
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split after the a. It says its name.",
+        "words": [
+          "famous",
+          "spacious"
+        ]
+      },
+      {
+        "hint": "Split before the part at the end.",
+        "words": [
+          "joyous"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "uh",
+    "s"
+  ],
+  "words": [
+    "famous",
+    "joyous",
+    "humorous",
+    "adventurous",
+    "mountainous",
+    "enormous",
+    "marvelous",
+    "generous",
+    "delicious",
+    "spacious"
+  ],
+  "pairs": [
+    {
+      "word": "joyous",
+      "other": "joyful"
+    },
+    {
+      "word": "famous",
+      "other": "fame"
+    },
+    {
+      "word": "humorous",
+      "other": "humor"
+    },
+    {
+      "word": "mountainous",
+      "other": "mountain"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "famous",
+        "others": [
+          "fame",
+          "farmer"
+        ]
+      },
+      {
+        "word": "joyous",
+        "others": [
+          "joy",
+          "joyful"
+        ]
+      },
+      {
+        "word": "mountainous",
+        "others": [
+          "mountain",
+          "mountains"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "joy",
+      "steps": [
+        {
+          "word": "joyous",
+          "decoy": "ness"
+        }
+      ]
+    },
+    {
+      "start": "mountain",
+      "steps": [
+        {
+          "word": "mountainous",
+          "decoy": "ness"
+        }
+      ]
+    },
+    {
+      "start": "humor",
+      "steps": [
+        {
+          "word": "humorous",
+          "decoy": "ness"
+        }
+      ]
+    },
+    {
+      "start": "marvel",
+      "steps": [
+        {
+          "word": "marvelous",
+          "decoy": "ness"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "famous",
+      "tiles": [
+        "s",
+        "u",
+        "f",
+        "m",
+        "h",
+        "o",
+        "a"
+      ]
+    },
+    {
+      "word": "joyous",
+      "tiles": [
+        "j",
+        "s",
+        "b",
+        "u",
+        "o",
+        "y",
+        "o"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ous-1",
+      "approval": "approved",
+      "text": "The enormous cake is on the wagon.",
+      "pattern": "ous",
+      "patternWords": [
+        "enormous"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "or",
+        "tiger",
+        "beats",
+        "ous"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "enormous-cake-on-wagon"
+      },
+      "wrong": [
+        {
+          "from": "enormous",
+          "to": "tiny",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiny-cake-on-wagon"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "drum",
+          "picture": {
+            "kind": "drawn",
+            "id": "enormous-drum-on-wagon"
+          }
+        },
+        {
+          "from": "wagon",
+          "to": "table",
+          "picture": {
+            "kind": "drawn",
+            "id": "enormous-cake-on-table"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ous-2",
+      "approval": "approved",
+      "text": "The famous cat is on the stage.",
+      "pattern": "ous",
+      "patternWords": [
+        "famous"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "soft_g",
+        "tiger",
+        "ous"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "famous-cat-on-stage"
+      },
+      "wrong": [
+        {
+          "from": "famous",
+          "to": "wooden",
+          "picture": {
+            "kind": "drawn",
+            "id": "wooden-cat-on-stage"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "famous-pig-on-stage"
+          }
+        },
+        {
+          "from": "stage",
+          "to": "bench",
+          "picture": {
+            "kind": "drawn",
+            "id": "famous-cat-on-bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ous-3",
+      "approval": "approved",
+      "text": "The joyous sheep are in the rain.",
+      "pattern": "ous",
+      "patternWords": [
+        "joyous"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ee",
+        "ai",
+        "oi",
+        "tiger",
+        "ous"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "joyous-sheep-in-rain"
+      },
+      "wrong": [
+        {
+          "from": "joyous",
+          "to": "sleepy",
+          "picture": {
+            "kind": "drawn",
+            "id": "sleepy-sheep-in-rain"
+          }
+        },
+        {
+          "from": "sheep",
+          "to": "goats",
+          "picture": {
+            "kind": "drawn",
+            "id": "joyous-goats-in-rain"
+          }
+        },
+        {
+          "from": "rain",
+          "to": "snow",
+          "picture": {
+            "kind": "drawn",
+            "id": "joyous-sheep-in-snow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ous-4",
+      "approval": "approved",
+      "text": "The duck has a humorous hat.",
+      "pattern": "ous",
+      "patternWords": [
+        "humorous"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "tiger",
+        "er_end",
+        "beats",
+        "ous"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-has-humorous-hat"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "owl",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-has-humorous-hat"
+          }
+        },
+        {
+          "from": "humorous",
+          "to": "plain",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-plain-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "bag",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-humorous-bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ous-5",
+      "approval": "approved",
+      "text": "The adventurous mouse is on a raft.",
+      "pattern": "ous",
+      "patternWords": [
+        "adventurous"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "end-blends",
+        "tiger",
+        "beats",
+        "ous"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "adventurous-mouse-on-raft"
+      },
+      "wrong": [
+        {
+          "from": "adventurous",
+          "to": "wooden",
+          "picture": {
+            "kind": "drawn",
+            "id": "wooden-mouse-on-raft"
+          }
+        },
+        {
+          "from": "mouse",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "adventurous-hen-on-raft"
+          }
+        },
+        {
+          "from": "raft",
+          "to": "leaf",
+          "picture": {
+            "kind": "drawn",
+            "id": "adventurous-mouse-on-leaf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ous-6",
+      "approval": "approved",
+      "text": "The delicious pie is on the bench.",
+      "pattern": "ous",
+      "patternWords": [
+        "delicious"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "ie",
+        "tiger",
+        "beats",
+        "ci_ti",
+        "ous"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "delicious-pie-on-bench"
+      },
+      "wrong": [
+        {
+          "from": "delicious",
+          "to": "wooden",
+          "picture": {
+            "kind": "drawn",
+            "id": "wooden-pie-on-bench"
+          }
+        },
+        {
+          "from": "pie",
+          "to": "melon",
+          "picture": {
+            "kind": "drawn",
+            "id": "delicious-melon-on-bench"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "log",
+          "picture": {
+            "kind": "drawn",
+            "id": "delicious-pie-on-log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ous-7",
+      "approval": "approved",
+      "text": "The spacious tent has two beds.",
+      "pattern": "ous",
+      "patternWords": [
+        "spacious"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "s_end",
+        "tiger",
+        "ci_ti",
+        "ous"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "two"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "spacious-tent-has-two-beds"
+      },
+      "wrong": [
+        {
+          "from": "spacious",
+          "to": "tiny",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiny-tent-has-two-beds"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "cave",
+          "picture": {
+            "kind": "drawn",
+            "id": "spacious-cave-has-two-beds"
+          }
+        },
+        {
+          "from": "beds",
+          "to": "chairs",
+          "picture": {
+            "kind": "drawn",
+            "id": "spacious-tent-has-two-chairs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ous-8",
+      "approval": "approved",
+      "text": "The goat lives in a mountainous place.",
+      "pattern": "ous",
+      "patternWords": [
+        "mountainous"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ou",
+        "start-blends",
+        "s_end",
+        "oa",
+        "soft_c",
+        "tiger",
+        "ve",
+        "beats",
+        "ain",
+        "ous"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-lives-in-mountainous-place"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "yak",
+          "picture": {
+            "kind": "drawn",
+            "id": "yak-lives-in-mountainous-place"
+          }
+        },
+        {
+          "from": "goat",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-lives-in-mountainous-place"
+          }
+        },
+        {
+          "from": "mountainous",
+          "to": "flat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-lives-in-flat-place"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ous-9",
+      "approval": "approved",
+      "text": "The cub has a generous slice of pie.",
+      "pattern": "ous",
+      "patternWords": [
+        "generous"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "er",
+        "ie",
+        "soft_c",
+        "soft_g",
+        "tiger",
+        "beats",
+        "ous"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-has-generous-slice-of-pie"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-has-generous-slice-of-pie"
+          }
+        },
+        {
+          "from": "generous",
+          "to": "tiny",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-has-tiny-slice-of-pie"
+          }
+        },
+        {
+          "from": "pie",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-has-generous-slice-of-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ous-10",
+      "approval": "approved",
+      "text": "The marvelous machine makes bubbles.",
+      "pattern": "ous",
+      "patternWords": [
+        "marvelous"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "s_end",
+        "ar",
+        "rabbit",
+        "le",
+        "tiger",
+        "beats",
+        "ous"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "marvelous-machine-makes-bubbles"
+      },
+      "wrong": [
+        {
+          "from": "marvelous",
+          "to": "plain",
+          "picture": {
+            "kind": "drawn",
+            "id": "plain-machine-makes-bubbles"
+          }
+        },
+        {
+          "from": "machine",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "marvelous-hat-makes-bubbles"
+          }
+        },
+        {
+          "from": "bubbles",
+          "to": "socks",
+          "picture": {
+            "kind": "drawn",
+            "id": "marvelous-machine-makes-socks"
+          }
+        }
+      ]
+    }
+  ]
+}

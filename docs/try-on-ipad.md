@@ -37,6 +37,8 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | On the homepage, tap the *h* with the sound on, and tap it again after a moment | The *h* goes in, a ship sails in and the voice says the rule. Then it comes out again | Never |
 | Open Storywood from its icon on the home screen, where a child is already added | Open where that child reads, and not at the homepage | Never |
 | At the end of the page for grown-ups, tap *About Storywood*, then *Back to the wood*. Go back there and tap *Privacy policy*, then *Back to Storywood* | Each opens at its top, and both lead back to the child's wood | Never |
+| Open the lesson on mis-, and when the voice asks for *mismatch*, drag *mis* to the start | *mis* follows the finger and goes in front of *match*, and the whole word is said | Never |
+| Open the wood, tap the mint green clearing with three wooden tiles, and tap its nests | The clearing opens at the first tap, and so does each lesson. No neighbor opens instead | Never |
 | Open the lesson on un-, go to its pond, and build *The chest is unlocked in the cave* when the picture of the chest comes | Say that sentence, show it, and go on to Next | Never |
 | In the letter garden, open the lesson on s and t with the sound on, and play it to the end without touching the screen while the voice talks | Leave time to say each sound before the arrow shows, sound out *sat* twice with a pause before each, and wait while *am* and *at* are read | Never |
 | In the treehouse, open the blue book *What Can a Trunk Do?* with the sound on, read it to the end, and find it on the shelf | Say that it is all true, show four pictures with each question, and stay blue on the shelf | Never |

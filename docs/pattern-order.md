@@ -3,9 +3,9 @@
 **82 patterns, and each is one lesson. The owner approved this list on 2026-12-24**, in place of an earlier one of 55. It goes from short
 words to the end of second grade. Why 82, and what it asks of the app, is in `docs/research/how-many-lessons.md`. On 2026-12-30 the owner approved
 12 more, 79 to 90, for a child who has finished those. Their words and sentences are approved and in `content/patterns/`. They are live. On 2026-12-31 the owner
-approved 12 more, 91 to 102, which are being built. The rest of what could follow is in issue 76, not approved.
+approved 12 more, 91 to 102. They are live. On 2027-01-01 the owner said yes to starting 103 to 114, with the list and one example first. They agreed to that list the same day.
 
-Patterns 1 to 102 are in `content/patterns/`, and `npm run drafts` says which are live. They keep their numbers. 2a to 2d come before 2, which mixes them, and are 1.2 to 1.8 in their files' `order`.
+Patterns 1 to 114 are in `content/patterns/`, and `npm run drafts` says which are live. They keep their numbers. 2a to 2d come before 2, which mixes them, and are 1.2 to 1.8 in their files' `order`.
 
 **The rule for a new one:** a lesson teaches one new thing, and has enough words to practice it. Spellings share a lesson only when the
 place in the word says which to use, when the move is the same, or when one is rare and has a partner with the same sound.
@@ -120,6 +120,18 @@ The order only decides what the pointer suggests and which words a sentence may 
 | 100 | gu, rh | guitar, rhino | Second grade | new | The u or the h is quiet |
 | 101 | ch as in chef | machine, parachute | Second grade | new | At 71 these were rule breakers |
 | 102 | words that sound the same | sea and see | Second grade | new | Asks which spelling fits a sentence. |
+| 103 | -en | wooden, sharpen | Second grade | new | One example for the owner to try. Made of, or to make |
+| 104 | pre- | preheat, preschool | Second grade | new | Before |
+| 105 | mis- | mismatch, misread | Second grade | new | Not the right way |
+| 106 | over- under- | overflow, overhead | Second grade | new | Above and below |
+| 107 | non- | nonstop, nonsense | Second grade | new | Not |
+| 108 | -ment | payment, movement | Second grade | new | A naming word from a doing word |
+| 109 | -or -ist | actor, artist | Second grade | new | Someone who does it |
+| 110 | -able -ible | foldable, washable | Second grade | new | What you can do with it |
+| 111 | in- im- | invisible, incomplete | Second grade | new | Not, again |
+| 112 | uni- bi- tri- | unicycle, bicycle | Second grade | new | One, two, three |
+| 113 | -ic | magnetic, poetic | Second grade | new | Like, or about |
+| 114 | -ous | joyous, famous | Second grade | new | Full of |
 
 "Around" is a rough guide to when schools teach it, not a rule. Every page in the Spell Book game is in the table once, and none after 78. Its plan also has a page 20, magic e with e (*these*), which was never built.
 It waits for lesson 92, because few short words use it.
@@ -141,7 +153,7 @@ It waits for lesson 92, because few short words use it.
 
 ## What the wood needs
 
-Eight clearings of up to 16 nests. Which pattern goes in which is in `docs/wood.md`.
+Nine clearings of up to 16 nests. Which pattern goes in which is in `docs/wood.md`.
 
 ## Sources
 

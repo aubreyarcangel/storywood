@@ -20,7 +20,8 @@ type Creature =
   | 'chimp' | 'dog' | 'cub' | 'hen'
   | 'beetle' | 'otter' | 'glider' | 'ostrich' | 'ponies' | 'beaver' | 'grasshopper' | 'hare' | 'reindeer' | 'swan' | 'gnu' | 'wren'
   | 'hermit-crab' | 'pheasant' | 'honey-possum' | 'dove' | 'warbler' | 'roller' | 'crocodile' | 'lion' | 'caracal' | 'axolotl' | 'bowerbird' | 'chipmunk'
-  | 'bush-baby' | 'emu' | 'oyster' | 'wolf' | 'yak' | 'polar-bear' | 'okapi' | 'lynx' | 'guinea-pig' | 'chamois' | 'catbird'
+  | 'bush-baby' | 'emu' | 'oyster' | 'wolf' | 'yak' | 'polar-bear' | 'okapi' | 'lynx' | 'guinea-pig' | 'chamois' | 'catbird' | 'golden-eagle'
+  | 'robin' | 'decorator-crab' | 'aardvark' | 'albatross' | 'cheetah' | 'puffer-fish' | 'tapir' | 'leaf-insect' | 'triceratops' | 'manta-ray' | 'toucan'
   | 'meerkat' | 'seahorse' | 'pelican' | 'narwhal' | 'hamster' | 'dinosaur' | 'rhino' | 'ladybug' | 'buffalo' | 'jellyfish' | 'kiwi' | 'zebra'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
@@ -189,6 +190,18 @@ export const CREATURES: Record<PatternId, Creature> = {
   gu_rh: 'guinea-pig',
   ch_sh: 'chamois',
   same: 'catbird',
+  en: 'golden-eagle',
+  pre: 'robin',
+  mis: 'decorator-crab',
+  over_under: 'aardvark',
+  non: 'albatross',
+  ment: 'cheetah',
+  or_ist: 'puffer-fish',
+  able: 'tapir',
+  in_im: 'leaf-insect',
+  uni_bi_tri: 'triceratops',
+  ic: 'manta-ray',
+  ous: 'toucan',
   start3: 'springbok',
   igh: 'nightingale',
   y_eye: 'butterfly',
@@ -332,7 +345,7 @@ const TILE_END = 22
  *  keeps its corners round. */
 export function TileArt({ label, picture }: { label: string; picture?: string | undefined }) {
   const piece = picture === undefined ? undefined : pieceNamed(picture)
-  const { width, scale, pictureAt, lettersAt, room } = signFor(label, piece !== undefined)
+  const { width, scale, pictureAt, lettersAt, room, lines } = signFor(label, piece !== undefined)
   const share = (sizes.tile.width * TILE_END) / TILE
   const end = (from: number, x: number) => (
     <svg x={x} width={TILE_END} height={TILE} viewBox={`${from} 0 ${share} ${sizes.tile.height}`} preserveAspectRatio="none">
@@ -347,9 +360,11 @@ export function TileArt({ label, picture }: { label: string; picture?: string | 
       <rect className="ring" x={-width / 2} width={width} height={TILE} rx="12" fill="transparent" />
       <g transform={`translate(0 ${TILE / 2}) scale(${scale}) translate(0 ${-TILE / 2})`}>
         {piece && <SignPicture piece={piece} x={pictureAt} room={room} />}
-        <text className="tile-label" x={lettersAt} y="56">
-          {label}
-        </text>
+        {lines.map((line, i) => (
+          <text key={line} className="tile-label" x={lettersAt} y={56 + (i - (lines.length - 1) / 2) * 46}>
+            {line}
+          </text>
+        ))}
       </g>
     </>
   )

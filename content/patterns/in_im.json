@@ -1,0 +1,742 @@
+{
+  "id": "in_im",
+  "approval": "approved",
+  "order": 111,
+  "grade": "2",
+  "label": "in- im-",
+  "spokenName": "i, n and i, m at the start.",
+  "clearing": "word-parts",
+  "example": "invisible",
+  "graphemes": [
+    "i n",
+    "i m"
+  ],
+  "where": "start",
+  "source": "New for Storywood, not in Spell Book. https://www.merriam-webster.com/dictionary/in- and https://www.merriam-webster.com/dictionary/im-",
+  "lesson": {
+    "lines": [
+      "i, n at the start can say not: visible, invisible.",
+      "Before m or p, it turns into i, m: possible, impossible.",
+      "Some words start with the word in: inside, indoors."
+    ],
+    "words": [
+      "invisible",
+      "incomplete",
+      "impossible"
+    ]
+  },
+  "ruleBreakers": [
+    "insect"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "visible",
+        "word": "invisible",
+        "put": "Drag i, n to the start.",
+        "away": "Take i, n away."
+      },
+      {
+        "from": "possible",
+        "word": "impossible",
+        "put": "Drag i, m to the start."
+      }
+    ],
+    "hint": "Look at the start. Is it i, n? Or is it i, m?",
+    "why": {
+      "invisible": "It has i, n at the start.",
+      "visible": "Nothing is added at the start.",
+      "incomplete": "It has i, n at the start.",
+      "complete": "Nothing is added at the start.",
+      "impossible": "It has i, m at the start.",
+      "possible": "Nothing is added at the start.",
+      "inactive": "It has i, n at the start.",
+      "active": "Nothing is added at the start."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In insect, i, n does not say not. Tap it to hear it.",
+      "words": {
+        "insect": [
+          "in"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "i",
+    "n",
+    "m"
+  ],
+  "words": [
+    "invisible",
+    "incomplete",
+    "incorrect",
+    "inactive",
+    "indirect",
+    "impossible",
+    "imperfect"
+  ],
+  "pairs": [
+    {
+      "word": "invisible",
+      "other": "visible"
+    },
+    {
+      "word": "incomplete",
+      "other": "complete"
+    },
+    {
+      "word": "impossible",
+      "other": "possible"
+    },
+    {
+      "word": "inactive",
+      "other": "active"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "invisible",
+        "others": [
+          "visible",
+          "vision"
+        ]
+      },
+      {
+        "word": "incomplete",
+        "others": [
+          "complete",
+          "compete"
+        ]
+      },
+      {
+        "word": "inactive",
+        "others": [
+          "active",
+          "action"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "visible",
+      "steps": [
+        {
+          "word": "invisible",
+          "decoy": "re"
+        }
+      ]
+    },
+    {
+      "start": "complete",
+      "steps": [
+        {
+          "word": "incomplete",
+          "decoy": "re"
+        }
+      ]
+    },
+    {
+      "start": "possible",
+      "steps": [
+        {
+          "word": "impossible",
+          "decoy": "re"
+        }
+      ]
+    },
+    {
+      "start": "active",
+      "steps": [
+        {
+          "word": "inactive",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "correct",
+      "steps": [
+        {
+          "word": "incorrect",
+          "decoy": "re"
+        }
+      ]
+    },
+    {
+      "start": "perfect",
+      "steps": [
+        {
+          "word": "imperfect",
+          "decoy": "re"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "invisible",
+      "tiles": [
+        "n",
+        "i",
+        "i",
+        "m",
+        "v",
+        "s",
+        "i",
+        "e",
+        "l",
+        "b"
+      ]
+    },
+    {
+      "word": "inactive",
+      "tiles": [
+        "e",
+        "b",
+        "a",
+        "i",
+        "t",
+        "n",
+        "i",
+        "v",
+        "c"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "in_im-1",
+      "approval": "approved",
+      "text": "The invisible cat has a hat.",
+      "pattern": "in_im",
+      "patternWords": [
+        "invisible"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "le",
+        "beats",
+        "in_im"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "invisible-cat-has-hat"
+      },
+      "wrong": [
+        {
+          "from": "invisible",
+          "to": "orange",
+          "picture": {
+            "kind": "drawn",
+            "id": "orange-cat-has-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "invisible-cat-has-bell"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "scarf",
+          "picture": {
+            "kind": "drawn",
+            "id": "invisible-cat-has-scarf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "in_im-2",
+      "approval": "approved",
+      "text": "The puzzle is incomplete.",
+      "pattern": "in_im",
+      "patternWords": [
+        "incomplete"
+      ],
+      "needs": [
+        "short-vowels",
+        "rabbit",
+        "le",
+        "beats",
+        "e_e",
+        "in_im"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "puzzle-incomplete"
+      },
+      "wrong": [
+        {
+          "from": "puzzle",
+          "to": "quilt",
+          "picture": {
+            "kind": "drawn",
+            "id": "quilt-incomplete"
+          }
+        },
+        {
+          "from": "puzzle",
+          "to": "fence",
+          "picture": {
+            "kind": "drawn",
+            "id": "fence-incomplete"
+          }
+        },
+        {
+          "from": "incomplete",
+          "to": "round",
+          "picture": {
+            "kind": "drawn",
+            "id": "puzzle-round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "in_im-3",
+      "approval": "approved",
+      "text": "The invisible robot has red boots.",
+      "pattern": "in_im",
+      "patternWords": [
+        "invisible"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "oo",
+        "tiger",
+        "le",
+        "beats",
+        "in_im"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "invisible-robot-has-red-boots"
+      },
+      "wrong": [
+        {
+          "from": "invisible",
+          "to": "yellow",
+          "picture": {
+            "kind": "drawn",
+            "id": "yellow-robot-has-red-boots"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "drawn",
+            "id": "invisible-robot-has-green-boots"
+          }
+        },
+        {
+          "from": "boots",
+          "to": "gloves",
+          "picture": {
+            "kind": "drawn",
+            "id": "invisible-robot-has-red-gloves"
+          }
+        }
+      ]
+    },
+    {
+      "id": "in_im-4",
+      "approval": "approved",
+      "text": "The incomplete bridge is over the river.",
+      "pattern": "in_im",
+      "patternWords": [
+        "incomplete"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "er",
+        "dge",
+        "rabbit",
+        "tiger",
+        "beats",
+        "e_e",
+        "in_im"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "incomplete-bridge-over-river"
+      },
+      "wrong": [
+        {
+          "from": "incomplete",
+          "to": "stone",
+          "picture": {
+            "kind": "drawn",
+            "id": "stone-bridge-over-river"
+          }
+        },
+        {
+          "from": "bridge",
+          "to": "rainbow",
+          "picture": {
+            "kind": "drawn",
+            "id": "incomplete-rainbow-over-river"
+          }
+        },
+        {
+          "from": "river",
+          "to": "road",
+          "picture": {
+            "kind": "drawn",
+            "id": "incomplete-bridge-over-road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "in_im-5",
+      "approval": "approved",
+      "text": "The bees are inactive at night.",
+      "pattern": "in_im",
+      "patternWords": [
+        "inactive"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "s_end",
+        "ee",
+        "igh",
+        "rabbit",
+        "ve",
+        "beats",
+        "in_im"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bees-inactive-at-night"
+      },
+      "wrong": [
+        {
+          "from": "bees",
+          "to": "ants",
+          "picture": {
+            "kind": "drawn",
+            "id": "ants-inactive-at-night"
+          }
+        },
+        {
+          "from": "inactive",
+          "to": "active",
+          "picture": {
+            "kind": "drawn",
+            "id": "bees-active-at-night"
+          }
+        },
+        {
+          "from": "night",
+          "to": "noon",
+          "picture": {
+            "kind": "drawn",
+            "id": "bees-inactive-at-noon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "in_im-6",
+      "approval": "approved",
+      "text": "The boat is incomplete.",
+      "pattern": "in_im",
+      "patternWords": [
+        "incomplete"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa",
+        "rabbit",
+        "beats",
+        "e_e",
+        "in_im"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "boat-incomplete"
+      },
+      "wrong": [
+        {
+          "from": "boat",
+          "to": "chair",
+          "picture": {
+            "kind": "drawn",
+            "id": "chair-incomplete"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "bed-incomplete"
+          }
+        },
+        {
+          "from": "incomplete",
+          "to": "orange",
+          "picture": {
+            "kind": "drawn",
+            "id": "boat-orange"
+          }
+        }
+      ]
+    },
+    {
+      "id": "in_im-7",
+      "approval": "approved",
+      "text": "The fox drew an impossible bike.",
+      "pattern": "in_im",
+      "patternWords": [
+        "impossible"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "ff",
+        "ew",
+        "le",
+        "beats",
+        "in_im"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-drew-impossible-bike"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-drew-impossible-bike"
+          }
+        },
+        {
+          "from": "impossible",
+          "to": "orange",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-drew-orange-bike"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "cup",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-drew-impossible-cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "in_im-8",
+      "approval": "approved",
+      "text": "The duck has an impossible stack of cups.",
+      "pattern": "in_im",
+      "patternWords": [
+        "impossible"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "ff",
+        "s_end",
+        "le",
+        "beats",
+        "in_im"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-has-impossible-stack-of-cups"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-impossible-stack-of-cups"
+          }
+        },
+        {
+          "from": "impossible",
+          "to": "orange",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-orange-stack-of-cups"
+          }
+        },
+        {
+          "from": "cups",
+          "to": "books",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-impossible-stack-of-books"
+          }
+        }
+      ]
+    },
+    {
+      "id": "in_im-9",
+      "approval": "approved",
+      "text": "The goat drew an imperfect circle.",
+      "pattern": "in_im",
+      "patternWords": [
+        "imperfect"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "oa",
+        "er",
+        "ew",
+        "soft_c",
+        "tiger",
+        "le",
+        "beats",
+        "in_im"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-drew-imperfect-circle"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-drew-imperfect-circle"
+          }
+        },
+        {
+          "from": "imperfect",
+          "to": "orange",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-drew-orange-circle"
+          }
+        },
+        {
+          "from": "circle",
+          "to": "star",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-drew-imperfect-star"
+          }
+        }
+      ]
+    },
+    {
+      "id": "in_im-10",
+      "approval": "approved",
+      "text": "The frog has an invisible umbrella.",
+      "pattern": "in_im",
+      "patternWords": [
+        "invisible"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "rabbit",
+        "le",
+        "beats",
+        "in_im"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-has-invisible-umbrella"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-has-invisible-umbrella"
+          }
+        },
+        {
+          "from": "invisible",
+          "to": "orange",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-has-orange-umbrella"
+          }
+        },
+        {
+          "from": "umbrella",
+          "to": "airplane",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-has-invisible-airplane"
+          }
+        }
+      ]
+    }
+  ]
+}

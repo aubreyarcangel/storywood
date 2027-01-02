@@ -372,6 +372,8 @@ test('a word can be chosen with a keyboard after a finger dragged it and let go 
   await expect(word).toHaveAttribute('data-dragging', 'true')
   await touch('touchEnd')
   await expect(word).not.toHaveAttribute('data-dragging')
+  // The tile forgets the drag in a timer of its own. Chrome can hand over a key before a timer that is due, sooner than anyone could press one.
+  await page.evaluate(() => new Promise((done) => setTimeout(done)))
   await word.press('Enter')
   await expect(page.locator('.placed-word')).toHaveText(['unlocked'])
 })

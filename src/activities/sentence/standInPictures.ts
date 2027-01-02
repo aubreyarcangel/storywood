@@ -83,8 +83,13 @@ const EMOJI: Readonly<Record<string, string>> = {
   pony: '🎠', ponies: '🎠🎠', puppies: '🐶🐶', bunnies: '🐇🐇', candies: '🍬🍬',
   letter: '✉️', dollar: '💵', collar: '⭕', hammer: '🔨', ladder: '🪜', doctor: '🪿', sailor: '⚓', tractor: '🚜', silver: '⬜', dinner: '🍝',
   teacher: '🦉', farmer: '🐐', painter: '🦊', baker: '🐖', swimmer: '🦦',
+  golden: '🏆', wooden: '🪵', woolen: '🧶', sharpen: '✏️', tighten: '🔧', sweeten: '🍯', brighten: '🔦', flatten: '🫓', drop: '⬇️',
   hare: '🐇', square: '🟧', chair: '🪑', stairs: '🪜', airplane: '✈️', share: '🤝', hair: '🪮',
   bear: '🐻', panda: '🐼', polar: '❄️', deer: '🦌', earmuffs: '🎧', beard: '🐐', ears: '👂', hear: '👂', cheer: '🎉', swan: '🦢', worm: '🪱', watch: '⌚', wand: '🪄', waffle: '🧇', wallet: '👝', wash: '🧼',
+  presoak: '🫧', prewash: '🧼', fold: '🔽', mismatched: '🎨', matching: '☑️', yellow: '🟨', misread: '❓', underground: '🕳️', underwater: '🫧', undersea: '🌊', overhead: '🌤️', outside: '🌳', inside: '🏠', overflow: '🌋', push: '➡️', underline: '➖', circle: '⭕', overlap: '🔗', match: '☑️',
+  nonstop: '🔁', nonskid: '🛑', round: '⭕', equipment: '🧰', hay: '🌾', jumped: '🐇', danced: '🪩', cyclist: '🚲', inventor: '⚙️', actor: '🎭', guitarist: '🎸', artist: '🎨', inspector: '🔎', florist: '💐',
+  flexible: '〰️', short: '🔹', arms: '💪', legs: '🦿', bendable: '↪️', fixable: '🔧', new: '✨', stretchable: '↔️', incomplete: '🧩', invisible: '🫥', inactive: '💤', active: '⚡', unicycle: '1️⃣', bicycle: '🚲', tricycle: '3️⃣', triangle: '🔺',
+  fantastic: '🎆', plain: '⬜', artistic: '🎨', athletic: '🏅', humorous: '🤪', mountainous: '⛰️', flat: '➖', marvelous: '🎆',
   gnat: '🦟', sign: '🪧', knit: '🧶', knock: '✊', wren: '🐦', wrench: '🔧', wreath: '💐', wrap: '🎀', write: '✍️',
 }
 

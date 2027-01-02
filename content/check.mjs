@@ -83,15 +83,15 @@ const between = { t: 'd', tt: 'd', d: 't', dd: 't' };
 // In *c or k* the spare is always the other letter, so this one cannot change.
 // The owner chose the l for *ready*.
 const mayBuild = { cub: 'buck', ready: 'lard' };
-const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', 'ion', 'al', 'ture', 'ure', 'ive', 'age', 'fly', 'ain', 'ian', 'ves', "n't", "'m", "'s", "'re", "'ll"];
+const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', 'ion', 'al', 'ture', 'ure', 'ive', 'age', 'fly', 'ain', 'ian', 'ves', 'en', 'ment', 'or', 'ist', 'able', 'ible', 'ic', 'ous', "n't", "'m", "'s", "'re", "'ll"];
 // Parts that go on the front as one move.
-const beginnings = ['un', 'dis', 're', 'an', 'di', 'tele'];
+const beginnings = ['un', 'dis', 're', 'an', 'di', 'tele', 'pre', 'mis', 'over', 'under', 'non', 'in', 'im', 'uni', 'bi', 'tri'];
 // Letters that say something else in just a few words, so they have no pattern of their own. Only these words may use them.
 const rareParts = {
   'au:a': ['laugh', 'laughs', 'laughing'], 'ou:u': ['rough', 'tough', 'enough'], 'ou:oo': ["you'll"], 'ou:uu': ["you're"], 'ar:air': ['character'],
   'a:u': ["wasn't"], 'oe:u': ["doesn't"], 'oul:uu': ["couldn't", "wouldn't"], 'are:ar': ["aren't"], 'ey:e': ["they're"], 'ey:ay': ["they'll"],
   'irr:er': ['squirrel'], 'i:ee': ['lollipop'], 'rr:r': ['strawberry', 'blueberry'], 'u:oo': ['duet'], 'z:s': ['pretzel', 'pizza'],
-  'o:u': ['colorful', 'stomach'], 'u:uu': ['full'], 's:sh': ['sugar'], 'o:uu': ['wolf', 'wolves'], 'z:t': ['pizza'], 'i_e:ee': ['machine', 'machines'], 'y_e:igh': ['rhyme', 'rhymes'], 'u_e:oo': ['parachute','parachutes'], 'I:igh': ["I'm", "I'll"], 've:v': ["haven't", 'sleeveless'],
+  'o:u': ['colorful', 'stomach'], 'u:uu': ['full'], 'iew:you': ['view', 'preview'], 'tur:cher': ['adventurous'], 's:sh': ['sugar'], 'o:uu': ['wolf', 'wolves'], 'z:t': ['pizza'], 'i_e:ee': ['machine', 'machines'], 'y_e:igh': ['rhyme', 'rhymes'], 'u_e:oo': ['parachute','parachutes'], 'I:igh': ["I'm", "I'll"], 've:v': ["haven't", 'sleeveless'],
 };
 const isRare = (word, part) => Boolean(rareParts[part]?.includes(word));
 // *Aren't* is built on *are*, which a child already knows how to spell.
@@ -203,6 +203,8 @@ for (const p of patterns) {
       expect(p.splitsWords === 'banana' ? halves.length > 2 : halves.length === 2, `${p.id}: ${word} does not come apart in ${p.splitsWords === 'banana' ? 'two places or more' : 'one place'}`);
       // A child sees each half by itself for a moment.
       for (const half of halves) {
+        // The lesson on *mis* shows and says what its own part means. Nowhere else may a half be one that *miss* is too near.
+        if (p.id === 'mis' && half === 'mis') continue;
         const wrong = wrongWithTry(half, (made) => made in words);
         expect(!wrong, `${p.id}: ${word} comes apart into ${half} (${wrong})`);
       }

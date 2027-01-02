@@ -389,7 +389,9 @@ test('when the arrow asks for a story again, a finished book opens to be read, o
   const besideTreehouse = async () => {
     await page.goto('/#/')
     const [arrow, treehouse] = await Promise.all([page.getByTestId('pointer').boundingBox(), page.getByRole('button', { name: 'Treehouse' }).boundingBox()])
-    return Math.abs(arrow!.x + arrow!.width / 2 - treehouse!.x - treehouse!.width / 2) < treehouse!.width / 2 + arrow!.width
+    // On a phone there are clearings straight under the treehouse, so both directions count.
+    const apart = (from: 'x' | 'y', size: 'width' | 'height') => Math.abs(arrow![from] + arrow![size] / 2 - treehouse![from] - treehouse![size] / 2)
+    return apart('x', 'width') < treehouse!.width / 2 + arrow!.width && apart('y', 'height') < treehouse!.height / 2 + arrow!.height
   }
   await page.goto('/#/')
   await expect.poll(besideTreehouse).toBe(true)

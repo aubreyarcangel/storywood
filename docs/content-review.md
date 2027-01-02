@@ -16,6 +16,11 @@ not check. `npm run check` catches part of this and proves none of it.
    answer also fits the story: whoever helped did it too, and a plum drawn beside a purple grape looks like it. Look at what is drawn on each thing as well: a cup with a flower on it was offered for what a snail can eat. The right answer does not stand out by its length, its capital letter or its shape,
    and it is offered at other times too, when it is wrong. No question asks a child to
    hear *pen* from *pin* or *ten* from *tin*, which many Americans say the same.
+   A wrong word that describes, such as *tiny* or *sleepy*, must clash with the right one: a tiny hen who gives a scarf is still generous, and
+   whoever stands at the door is a visitor. Swap it for its opposite, or for a thing that cannot be it, such as *wooden* or *package*.
+   A nest animal is linked to its lesson by something it does, never by a body that seems put together wrong: no platypus for *mis-*.
+   A word part is heard, not seen: say its letters (*o, r*, *t, r, i*), because *or*, *in*, *tri* and *bi* sound like other words. A line about a part
+   holds for every word of its lesson, and says so where no word is left when the part comes off, as in *music* and *enormous*.
 3. **Taught by then.** Every spelling and tricky word comes earlier in `docs/pattern-order.md`, starting check choices included. No word is
    called a rule breaker when a later lesson teaches its rule.
 4. **True lines.** "That did not make a word" follows only a try that is not a word. *Head* read with a long *e* is *heed*. A line is true at the
@@ -23,7 +28,11 @@ not check. `npm run check` catches part of this and proves none of it.
 5. **Pictures match the words**: color, number, and who is where. Someone who has not seen the word can name the picture: a lamp was once
    drawn as a light bulb. *In* shows the thing itself inside: juice was once a carton standing in a glass. The picture on a nest's sign is small, so look at it at phone size. Colors can change what a thing seems to be: a straw
    with red and white stripes looked like a candy cane. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
-   A creature is the same animal at every age and in every card of a set, with no white ring round its eyes: put hatching, baby and grown side by side, and match its colors, markings and stitching.
+   **The picture shows the word, not near it.** *Sits* is drawn sitting, and *wears* is on the body. Anything *in* a boat, a wagon or a box has the near side drawn
+   in front of it. When only a feeling or a manner changes, as in *nonstop* and *with enjoyment*, the wrong picture has none of the signs of the right one: no hearts, no row of hops.
+   A tall hat has no point, which looks like a witch's. Two round paws that meet, and a bent spoon or handle, have no rude outline.
+   No white paper is left inside a tail's loop, a car's window or the gap under an arm.
+   A creature is the same animal at every age and in every card of a set, with no white ring round its eyes: put hatching, baby and grown side by side, and match its colors, markings and stitching. In its shell it has a neck and shoulders, not a head alone.
    Look at each one at four times its size: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. A dark, short face under a hat
    or hair can read as a person, so what makes it that animal, such as its antlers or its long muzzle, shows clearly at a child's size. An
    animal doing a chore stands up: a dark brown moose was once drawn on its knees, scrubbing a floor. Whoever sleeps in a car is parked on grass, not on a road. Read picture notes too: write *round*, not *fat*.
@@ -48,6 +57,8 @@ not check. `npm run check` catches part of this and proves none of it.
    bird's head like a crown.
    Look at every face enlarged, too: no eyes a child could find creepy, such as stitched buttons, empty black circles, staring rings, or eyes with no face.
    - **Every cut-out on a bright green, enlarged.** A hole in an eye, a scrap of the old background between two handles and a pale fringe all hide on cream. Two round things of one color side by side, each with a knob in the middle, look rude: overlap them, or show one.
+   - **Shiny, white or pale things lose the most in a cut.** Look for missing shine on gold, a missing white forehead, teapot or mitten, and a pale picture on a pale wooden sign.
+   - **A tool touches what it works on, and someone holds it.** The wrench is around the bolt, the brush reaches the paint, and the honey stick is in a paw.
 6. **The story holds together.** Each picture shows what its words claim, above all the last line, where the joke is: a straw hawk had no grin on
    the page that says it has one. What is there at the end is there on every earlier page that shows the same thing.
    Lay all ten pages side by side: count the stack, the boxes or the photos on each, and check that a rug keeps its color.

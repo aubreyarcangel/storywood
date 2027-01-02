@@ -60,7 +60,7 @@ export function Wood({ childId, patterns, all, catalog, record, pondIn, today, p
   function pointsAt() {
     const wood = { radius, spots, width }
     if (!pointer) return undefined
-    if (pointer.in === 'letter-garden') return archAt && pointAtArch(archAt, wood)
+    if (pointer.in === 'letter-garden') return archAt && pointAtArch(archAt, wood, buttonsEnd(innerHeight))
     if (!spots.has(pointer.in)) return undefined
     if (pointer.in === 'treehouse') return pointAtTreehouse(wood)
     if (pointer.in === 'mix') return pointAtMix(wood)

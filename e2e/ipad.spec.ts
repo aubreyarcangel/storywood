@@ -64,7 +64,7 @@ const layoutProblems = async (page: Page) => {
 
 const PLACES = [
   '#/', '#/children', '#/grown-ups', '#/starting-check', '#/letter-check', '#/letters/d-u', '#/clearing/short-vowels', '#/clearing/gliding-vowels', '#/clearing/two-letters-one-sound', '#/clearing/magic-e',
-  '#/clearing/long-vowels', '#/clearing/word-endings',
+  '#/clearing/long-vowels', '#/clearing/word-endings', '#/clearing/word-parts',
   '#/pattern/short-a', '#/pattern/a_e', '#/pattern/ing_end', '#/sentences/short-a', '#/treehouse', '#/story/the-cake', '#/story/the-loud-cave',
   '#/story/the-last-bed-on-the-train', '#/story/the-last-bed-on-the-train-2',
 ]
@@ -150,15 +150,17 @@ test('every lesson name fits its sign, and the longest fits the lesson', async (
       const problems = () => page.evaluate(() => {
         const signs = [...document.querySelectorAll('.tile-label')].map((label) => ({
           name: label.textContent!,
+          // A long name has two lines on one sign.
+          on: label.parentElement!.parentElement!,
           words: label.getBoundingClientRect(),
           picture: label.parentElement!.querySelector('image')?.getBoundingClientRect(),
           sign: label.parentElement!.parentElement!.querySelector(':scope > .ring:has(+ g > .tile-label)')!.getBoundingClientRect(),
         }))
-        return signs.flatMap(({ name, words, picture, sign }, i) => [
+        return signs.flatMap(({ name, on, words, picture, sign }, i) => [
           ...(sign.left < 0 || sign.right > innerWidth ? [`${name} runs off the screen`] : []),
           ...(words.left < sign.left || words.right > sign.right ? [`${name} runs off its sign`] : []),
           ...(picture && (picture.left < sign.left || picture.right > words.left) ? [`${name} touches its picture`] : []),
-          ...signs.slice(i + 1).filter((other) => sign.left < other.sign.right && other.sign.left < sign.right && sign.top < other.sign.bottom && other.sign.top < sign.bottom).map((other) => `${name} touches ${other.name}`),
+          ...signs.slice(i + 1).filter((other) => other.on !== on && sign.left < other.sign.right && other.sign.left < sign.right && sign.top < other.sign.bottom && other.sign.top < sign.bottom).map((other) => `${name} touches ${other.name}`),
         ])
       })
       // The wood is drawn again after the screen changes size.
@@ -177,6 +179,37 @@ test('every lesson name fits its sign, and the longest fits the lesson', async (
       return box.left >= 0 && box.right <= innerWidth && lines.length === 1 && lines[0]!.left >= box.left && lines[0]!.right <= box.right
     })
     expect(fits, name).toBe(true)
+  }
+})
+
+test('every word to tell apart by ear fits its card', async ({ page }, info) => {
+  test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
+  await firstQuestion(page, await giveVoice(page))
+  await expect(page.locator('.question .word-card')).toHaveCount(2)
+  const pairs = readdirSync('content/patterns').flatMap((file) => (JSON.parse(readFileSync(`content/patterns/${file}`, 'utf8')) as { pairs?: { word: string; other: string }[] }).pairs ?? [])
+  // The longest comes last, to be looked at.
+  pairs.sort((a, b) => Math.max(a.word.length, a.other.length) - Math.max(b.word.length, b.other.length))
+  expect(pairs.some(({ word, other }) => `${word} ${other}`.includes('underground'))).toBe(true)
+  for (const { name, width, height } of [...SCREENS, { name: 'iPad, on its side', width: 1080, height: 810 }, { name: 'iPad, upright', width: 810, height: 1080 }]) {
+    await page.setViewportSize({ width, height })
+    const problems = await page.evaluate((pairs) => {
+      const words = [...document.querySelectorAll('.question .word-card .letters')]
+      const letter = words[0]!.firstElementChild!
+      return pairs.flatMap(({ word, other }) => {
+        ;[word, other].forEach((text, i) => words[i]!.replaceChildren(...[...text].map((one) => Object.assign(letter.cloneNode() as HTMLElement, { textContent: one }))))
+        const question = document.querySelector('.question')!
+        return [
+          ...words.flatMap((on) => {
+            const card = on.closest('.word-card')!.getBoundingClientRect()
+            const [first, last] = [on.firstElementChild!.getBoundingClientRect(), on.lastElementChild!.getBoundingClientRect()]
+            return first.left < card.left + 4 || last.right > card.right - 4 ? [`${on.textContent} runs out of its card`] : []
+          }),
+          ...(question.scrollHeight > question.clientHeight + 1 || document.documentElement.scrollHeight > innerHeight + 1 ? [`${word} and ${other} run off the screen`] : []),
+        ]
+      })
+    }, pairs)
+    if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name} ${width} long words.png` })
+    expect.soft(problems, name).toEqual([])
   }
 })
 

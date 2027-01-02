@@ -84,10 +84,12 @@ describe.each(Object.entries(screens))('on %s, the arrow', (_name, [across, down
     expect(mix.y).toBeLessThanOrEqual(mixAt.y - 30 * tiles)
     for (const [name, one] of [['with the mix', wood], ['without it', noMix]] as const) {
       const at = archIn(one)
-      const pointer = pointAtArch(at, one)
+      const pointer = pointAtArch(at, one, buttonsEnd(down))
       expectSeen(pointer, `arch ${name}`)
       // Down at its tip it is narrow, and beside a nest there on a phone.
       const room = pointerRoom(pointer)
+      // The button with the child's name is over the arch on a wide screen, and hides what is under it.
+      if (!tall) expect(Math.min(room.top, boxOfArch(at).top), `arch ${name}, under the buttons`).toBeGreaterThanOrEqual(buttonsEnd(down) - 1e-6)
       const besideTip = pointer.turn === 0 ? { ...room, bottom: room.bottom - 43 * pointer.size } : room
       // With the tiles there too, the narrowest screens have no room at all, and the side of its head lies over the rim of the last nest.
       const squeezed = one === wood && width < 400

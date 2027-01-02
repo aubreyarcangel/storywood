@@ -38,31 +38,33 @@ const TALL: Places = {
   mix: { x: 0.74, y: 0.9 },
 }
 
-/** Room for all eight clearings. The first four stay as near as they can to where a child knows them. */
+/** Room for all nine clearings. The first four stay as near as they can to where a child knows them. */
 const WIDE_FULL: Record<Spot, Point> = {
-  'short-vowels': { x: 0.15, y: 0.875 },
-  'long-vowels': { x: 0.16, y: 0.595 },
-  'two-letters-one-sound': { x: 0.17, y: 0.315 },
-  'gliding-vowels': { x: 0.5, y: 0.3 },
-  'vowels-with-r': { x: 0.5, y: 0.578 },
-  'magic-e': { x: 0.5, y: 0.855 },
-  treehouse: { x: 0.85, y: 0.87 },
-  'long-words': { x: 0.84, y: 0.555 },
-  'word-endings': { x: 0.84, y: 0.3 },
-  mix: { x: 0.325, y: 0.945 },
+  'short-vowels': { x: 0.13, y: 0.875 },
+  'long-vowels': { x: 0.13, y: 0.595 },
+  'two-letters-one-sound': { x: 0.13, y: 0.315 },
+  'gliding-vowels': { x: 0.378, y: 0.3 },
+  'vowels-with-r': { x: 0.378, y: 0.578 },
+  'magic-e': { x: 0.378, y: 0.855 },
+  'word-parts': { x: 0.626, y: 0.875 },
+  'long-words': { x: 0.626, y: 0.595 },
+  'word-endings': { x: 0.626, y: 0.315 },
+  treehouse: { x: 0.872, y: 0.87 },
+  mix: { x: 0.872, y: 0.5 },
 }
 
 const TALL_FULL: Record<Spot, Point> = {
   'short-vowels': { x: 0.26, y: 0.9 },
   'two-letters-one-sound': { x: 0.74, y: 0.815 },
-  'long-vowels': { x: 0.26, y: 0.73 },
-  'vowels-with-r': { x: 0.74, y: 0.645 },
-  'magic-e': { x: 0.26, y: 0.56 },
-  'gliding-vowels': { x: 0.74, y: 0.475 },
-  'long-words': { x: 0.26, y: 0.39 },
-  'word-endings': { x: 0.74, y: 0.305 },
-  treehouse: { x: 0.27, y: 0.235 },
-  mix: { x: 0.74, y: 0.945 },
+  'long-vowels': { x: 0.26, y: 0.745 },
+  'vowels-with-r': { x: 0.74, y: 0.668 },
+  'magic-e': { x: 0.26, y: 0.597 },
+  'gliding-vowels': { x: 0.74, y: 0.521 },
+  'long-words': { x: 0.26, y: 0.449 },
+  'word-endings': { x: 0.74, y: 0.374 },
+  'word-parts': { x: 0.26, y: 0.301 },
+  treehouse: { x: 0.74, y: 0.232 },
+  mix: { x: 0.74, y: 0.955 },
 }
 
 /** Every spot there is room for, on the first wood or the full one. */
@@ -86,7 +88,7 @@ export interface WholeWood {
   path: string
   trees: readonly Tree[]
   width: number
-  /** Whether it has room for all eight clearings. */
+  /** Whether it has room for all nine clearings. */
   full: boolean
 }
 
@@ -97,7 +99,7 @@ export interface WholeWood {
 export function wholeWood(width: number, shown: readonly Spot[], full = false): WholeWood {
   const tall = isTall(width)
   let radius = tall ? width * 0.235 : Math.min(190, width * 0.135)
-  if (full) radius = tall ? Math.min(118, width * 0.22) : Math.min(165, width * 0.115)
+  if (full) radius = tall ? Math.min(106, width * 0.22) : Math.min(165, width * 0.115)
   const places = tall ? (full ? TALL_FULL : TALL) : full ? WIDE_FULL : WIDE
   const all = new Map(Object.entries(places).map(([spot, { x, y }]) => [spot as Spot, { x: x * width, y: y * HEIGHT }]))
   const spots = new Map([...all].filter(([spot]) => shown.includes(spot)))
@@ -140,19 +142,17 @@ export interface Arch extends Point {
 const SMALLEST_ARCH = 0.285
 
 /**
- * Where the arch stands in the wood, once the wood has room for all eight clearings: in the gap to the right of the first clearing.
- * Nothing else moves for it, so it is as big as that gap. On a wide screen the arrow at the mix has room below it. On a phone it is small and stands lower, past the widest part of the clearing.
+ * Where the arch stands in the wood, once the wood has room for all nine clearings. Nothing else moves for it. On a wide screen it stands at the top
+ * right, above the tiles of the mix and the treehouse. On a phone it is small and stands in the gap to the right of the first clearing, past that clearing's widest part.
  */
 export function archIn({ radius, spots, width }: Pick<WholeWood, 'radius' | 'spots' | 'width'>): Arch {
-  const tall = isTall(width)
-  const places = tall ? TALL_FULL : WIDE_FULL
-  const left = places['short-vowels'].x * width + radius * NESTS_REACH
+  if (!isTall(width)) return { x: WIDE_FULL.mix.x * width, y: 325, size: 0.62 }
+  const left = TALL_FULL['short-vowels'].x * width + radius * NESTS_REACH
   const mix = spots.get('mix')
-  // Beside the tiles of the mix on a tall screen, and above them on a wide one.
-  const right = tall ? (mix ? mix.x - (MIX.width / 2) * mixSize(radius, tall) : width) : places['magic-e'].x * width - radius * NESTS_REACH
-  const size = Math.max(SMALLEST_ARCH, Math.min(tall ? 0.5 : 0.62, ((right - left) * 0.94) / ARCH.width))
+  const right = mix ? mix.x - (MIX.width / 2) * mixSize(radius, true) : width
+  const size = Math.max(SMALLEST_ARCH, Math.min(0.4, ((right - left) * 0.94) / ARCH.width))
   const x = Math.min((left + right) / 2, left + ARCH.width * size, right - (ARCH.width / 2) * size)
-  return { x, y: tall ? HEIGHT - 96 * size : 700, size }
+  return { x, y: HEIGHT - 96 * size, size }
 }
 
 /** The least a finger needs, in the screen's own pixels. */
@@ -183,6 +183,7 @@ export const LANDS = {
   'vowels-with-r': 'sand',
   'word-endings': 'fir',
   'long-words': 'puff',
+  'word-parts': 'parts',
 } as const satisfies Record<ClearingId, string>
 
 /** A tree's height at size 1. Its place is the foot of its trunk. */
@@ -336,15 +337,31 @@ export interface Sign {
   pictureAt: number
   lettersAt: number
   room: number
+  /** The label, on two lines when it would be too small on one: *over-* above *under-*. */
+  lines: readonly string[]
 }
+
+/** Smaller than this on one line, a label goes on two. */
+const SMALLEST_ON_ONE_LINE = 0.6
+/** Two lines of letters fit on a sign at this size. */
+const ON_TWO_LINES = 0.72
+const wideAs = (label: string) => [...label].reduce((sum, letter) => sum + (LETTERS[letter] ?? LETTER), 0)
 
 /** A sign with its letters, and a picture beside them if it has one. */
 export function signFor(label: string, hasPicture: boolean): Sign {
-  const letters = [...label].reduce((sum, letter) => sum + (LETTERS[letter] ?? LETTER), 0)
+  const letters = wideAs(label)
   const beside = hasPicture ? 12 + SIGN_PICTURE + 10 : 14
   const natural = Math.max(hasPicture ? 0 : 92, beside + letters + 14)
   const scale = Math.min(1, WIDEST_SIGN / natural)
+  const last = label.lastIndexOf(' ')
+  if (!hasPicture && last > 0 && scale < SMALLEST_ON_ONE_LINE) {
+    const lines = [label.slice(0, last), label.slice(last + 1)]
+    const across = Math.max(...lines.map(wideAs)) + 28
+    const size = Math.min(ON_TWO_LINES, WIDEST_SIGN / across)
+    return { width: across * size, scale: size, pictureAt: 0, lettersAt: 0, room: SIGN_PICTURE, lines }
+  }
   return {
+    lines: [label],
     width: natural * scale,
     scale,
     pictureAt: -natural / 2 + 12 + SIGN_PICTURE / 2,

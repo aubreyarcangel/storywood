@@ -1,0 +1,735 @@
+{
+  "id": "able",
+  "approval": "approved",
+  "order": 110,
+  "grade": "2",
+  "label": "-able -ible",
+  "spokenName": "a, b, l, e and i, b, l, e at the end.",
+  "clearing": "word-parts",
+  "example": "foldable",
+  "graphemes": [
+    "+a +b +le",
+    "+i +b +le"
+  ],
+  "source": "New for Storywood, not in Spell Book. https://www.merriam-webster.com/dictionary/-able",
+  "lesson": {
+    "lines": [
+      "a, b, l, e at the end often says what you can do with a thing: you can fold a foldable map.",
+      "Some words end in i, b, l, e, and it sounds just the same: flexible. Often there is no word left when you take it off: possible.",
+      "You know the word able. At the end of a long word, it goes quick: washable."
+    ],
+    "words": [
+      "foldable",
+      "washable",
+      "flexible"
+    ]
+  },
+  "ruleBreakers": [
+    "table"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "wash",
+        "word": "washable",
+        "put": "Drag a, b, l, e to the end.",
+        "away": "Take a, b, l, e away."
+      },
+      {
+        "from": "fold",
+        "word": "foldable",
+        "put": "Drag a, b, l, e to the end."
+      }
+    ],
+    "hint": "Look at the end. Is it a, b, l, e? Or is it i, b, l, e?",
+    "why": {
+      "washable": "It has a, b, l, e at the end.",
+      "wash": "Nothing is added at the end.",
+      "foldable": "It has a, b, l, e at the end.",
+      "folded": "It has e, d at the end.",
+      "breakable": "It has a, b, l, e at the end.",
+      "break": "Nothing is added at the end.",
+      "fixable": "It has a, b, l, e at the end.",
+      "fixed": "It has e, d at the end."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In table, the a says its name, and there is no part to take off. Tap it to hear it.",
+      "words": {
+        "table": [
+          "able"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "uh",
+    "b",
+    "ul"
+  ],
+  "words": [
+    "foldable",
+    "washable",
+    "breakable",
+    "bendable",
+    "stretchable",
+    "stackable",
+    "fixable",
+    "huggable",
+    "enjoyable",
+    "flexible",
+    "possible",
+    "visible",
+    "edible"
+  ],
+  "pairs": [
+    {
+      "word": "washable",
+      "other": "wash"
+    },
+    {
+      "word": "foldable",
+      "other": "folded"
+    },
+    {
+      "word": "breakable",
+      "other": "break"
+    },
+    {
+      "word": "fixable",
+      "other": "fixed"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "washable",
+        "others": [
+          "wash",
+          "washing"
+        ]
+      },
+      {
+        "word": "foldable",
+        "others": [
+          "fold",
+          "folded"
+        ]
+      },
+      {
+        "word": "bendable",
+        "others": [
+          "bend",
+          "bench"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "wash",
+      "steps": [
+        {
+          "word": "washable",
+          "decoy": "ness"
+        }
+      ]
+    },
+    {
+      "start": "fold",
+      "steps": [
+        {
+          "word": "foldable",
+          "decoy": "ness"
+        }
+      ]
+    },
+    {
+      "start": "bend",
+      "steps": [
+        {
+          "word": "bendable",
+          "decoy": "ness"
+        }
+      ]
+    },
+    {
+      "start": "stack",
+      "steps": [
+        {
+          "word": "stackable",
+          "decoy": "ness"
+        }
+      ]
+    },
+    {
+      "start": "fix",
+      "steps": [
+        {
+          "word": "fixable",
+          "decoy": "ness"
+        }
+      ]
+    },
+    {
+      "start": "enjoy",
+      "steps": [
+        {
+          "word": "enjoyable",
+          "decoy": "ness"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "washable",
+      "tiles": [
+        "y",
+        "h",
+        "a",
+        "s",
+        "e",
+        "a",
+        "w",
+        "l",
+        "b"
+      ]
+    },
+    {
+      "word": "fixable",
+      "tiles": [
+        "i",
+        "n",
+        "a",
+        "l",
+        "f",
+        "b",
+        "e",
+        "x"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "able-1",
+      "approval": "approved",
+      "text": "The fox has a foldable chair.",
+      "pattern": "able",
+      "patternWords": [
+        "foldable"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "old",
+        "air",
+        "beats",
+        "able"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-has-foldable-chair"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-has-foldable-chair"
+          }
+        },
+        {
+          "from": "foldable",
+          "to": "wooden",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-has-wooden-chair"
+          }
+        },
+        {
+          "from": "chair",
+          "to": "map",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-has-foldable-map"
+          }
+        }
+      ]
+    },
+    {
+      "id": "able-2",
+      "approval": "approved",
+      "text": "The stackable cups are on the rug.",
+      "pattern": "able",
+      "patternWords": [
+        "stackable"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "s_end",
+        "beats",
+        "able"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "stackable-cups-on-rug"
+      },
+      "wrong": [
+        {
+          "from": "stackable",
+          "to": "tiny",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiny-cups-on-rug"
+          }
+        },
+        {
+          "from": "cups",
+          "to": "chairs",
+          "picture": {
+            "kind": "drawn",
+            "id": "stackable-chairs-on-rug"
+          }
+        },
+        {
+          "from": "rug",
+          "to": "table",
+          "picture": {
+            "kind": "drawn",
+            "id": "stackable-cups-on-table"
+          }
+        }
+      ]
+    },
+    {
+      "id": "able-3",
+      "approval": "approved",
+      "text": "The robot has flexible legs.",
+      "pattern": "able",
+      "patternWords": [
+        "flexible"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "tiger",
+        "beats",
+        "able"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-has-flexible-legs"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-flexible-legs"
+          }
+        },
+        {
+          "from": "flexible",
+          "to": "short",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-has-short-legs"
+          }
+        },
+        {
+          "from": "legs",
+          "to": "arms",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-has-flexible-arms"
+          }
+        }
+      ]
+    },
+    {
+      "id": "able-4",
+      "approval": "approved",
+      "text": "The cub has a huggable pillow.",
+      "pattern": "able",
+      "patternWords": [
+        "huggable"
+      ],
+      "needs": [
+        "short-vowels",
+        "ow",
+        "rabbit",
+        "dbl",
+        "beats",
+        "able"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-has-huggable-pillow"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-huggable-pillow"
+          }
+        },
+        {
+          "from": "huggable",
+          "to": "wooden",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-has-wooden-pillow"
+          }
+        },
+        {
+          "from": "pillow",
+          "to": "robot",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-has-huggable-robot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "able-5",
+      "approval": "approved",
+      "text": "The washable hat is in the tub.",
+      "pattern": "able",
+      "patternWords": [
+        "washable"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "wa",
+        "beats",
+        "able"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "washable-hat-in-tub"
+      },
+      "wrong": [
+        {
+          "from": "washable",
+          "to": "straw",
+          "picture": {
+            "kind": "drawn",
+            "id": "straw-hat-in-tub"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "rug",
+          "picture": {
+            "kind": "drawn",
+            "id": "washable-rug-in-tub"
+          }
+        },
+        {
+          "from": "tub",
+          "to": "bag",
+          "picture": {
+            "kind": "drawn",
+            "id": "washable-hat-in-bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "able-6",
+      "approval": "approved",
+      "text": "The bendable straw is in the cup.",
+      "pattern": "able",
+      "patternWords": [
+        "bendable"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "start3",
+        "aw",
+        "beats",
+        "able"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bendable-straw-in-cup"
+      },
+      "wrong": [
+        {
+          "from": "bendable",
+          "to": "short",
+          "picture": {
+            "kind": "drawn",
+            "id": "short-straw-in-cup"
+          }
+        },
+        {
+          "from": "straw",
+          "to": "spoon",
+          "picture": {
+            "kind": "drawn",
+            "id": "bendable-spoon-in-cup"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "jar",
+          "picture": {
+            "kind": "drawn",
+            "id": "bendable-straw-in-jar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "able-7",
+      "approval": "approved",
+      "text": "The breakable plates are in the box.",
+      "pattern": "able",
+      "patternWords": [
+        "breakable"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "s_end",
+        "beats",
+        "able"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "breakable-plates-in-box"
+      },
+      "wrong": [
+        {
+          "from": "breakable",
+          "to": "wooden",
+          "picture": {
+            "kind": "drawn",
+            "id": "wooden-plates-in-box"
+          }
+        },
+        {
+          "from": "plates",
+          "to": "cups",
+          "picture": {
+            "kind": "drawn",
+            "id": "breakable-cups-in-box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "basket",
+          "picture": {
+            "kind": "drawn",
+            "id": "breakable-plates-in-basket"
+          }
+        }
+      ]
+    },
+    {
+      "id": "able-8",
+      "approval": "approved",
+      "text": "The fixable bike is by the gate.",
+      "pattern": "able",
+      "patternWords": [
+        "fixable"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "i_e",
+        "y_eye",
+        "beats",
+        "able"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fixable-bike-by-gate"
+      },
+      "wrong": [
+        {
+          "from": "fixable",
+          "to": "new",
+          "picture": {
+            "kind": "drawn",
+            "id": "new-bike-by-gate"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "clock",
+          "picture": {
+            "kind": "drawn",
+            "id": "fixable-clock-by-gate"
+          }
+        },
+        {
+          "from": "gate",
+          "to": "tree",
+          "picture": {
+            "kind": "drawn",
+            "id": "fixable-bike-by-tree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "able-9",
+      "approval": "approved",
+      "text": "The edible boat is on the plate.",
+      "pattern": "able",
+      "patternWords": [
+        "edible"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "oa",
+        "beats",
+        "able"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "edible-boat-on-plate"
+      },
+      "wrong": [
+        {
+          "from": "edible",
+          "to": "paper",
+          "picture": {
+            "kind": "drawn",
+            "id": "paper-boat-on-plate"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "edible-hat-on-plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "leaf",
+          "picture": {
+            "kind": "drawn",
+            "id": "edible-boat-on-leaf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "able-10",
+      "approval": "approved",
+      "text": "The tiger has a stretchable scarf.",
+      "pattern": "able",
+      "patternWords": [
+        "stretchable"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "start3",
+        "ar",
+        "er",
+        "tch",
+        "tiger",
+        "beats",
+        "able"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "tiger-has-stretchable-scarf"
+      },
+      "wrong": [
+        {
+          "from": "tiger",
+          "to": "giraffe",
+          "picture": {
+            "kind": "drawn",
+            "id": "giraffe-has-stretchable-scarf"
+          }
+        },
+        {
+          "from": "stretchable",
+          "to": "short",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiger-has-short-scarf"
+          }
+        },
+        {
+          "from": "scarf",
+          "to": "sweater",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiger-has-stretchable-sweater"
+          }
+        }
+      ]
+    }
+  ]
+}

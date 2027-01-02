@@ -45,6 +45,8 @@ with a grown-up. It is never locked, and the report says a grown-up was there.
 for the next. A sentence for reading with a grown-up, or one whose picture is not made, is never built.
 
 **The extra word** is one that the sentence's wrong pictures already use (*hat* for *mat*), and only one the child can read.
+A describing word that could be true of something else in the picture is never offered, because a true sentence would then be wrong: *plain* with
+*The marvelous machine makes bubbles*. They are under `describesOthers` in `content/build-sentences.json`.
 
 **More than one right order.** *The unlocked chest is in the cave* can also be *The chest is unlocked in the cave* or *The chest in the cave is
 unlocked*. Each is good English and true of the picture, so each is right, even where one sounds a little odd (*The leaf is gold on the path*, *The

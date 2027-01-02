@@ -2271,6 +2271,54 @@
     "width": 442,
     "height": 283
   },
+  "golden-bell": {
+    "width": 288,
+    "height": 435
+  },
+  "wooden-bell": {
+    "width": 290,
+    "height": 438
+  },
+  "golden-spoon": {
+    "width": 120,
+    "height": 435
+  },
+  "wooden-bowl": {
+    "width": 423,
+    "height": 341
+  },
+  "woolen-hat": {
+    "width": 400,
+    "height": 432
+  },
+  "wooden-hat": {
+    "width": 427,
+    "height": 304
+  },
+  "woolen-scarf": {
+    "width": 431,
+    "height": 387
+  },
+  "golden-boots": {
+    "width": 434,
+    "height": 413
+  },
+  "golden-mittens": {
+    "width": 431,
+    "height": 271
+  },
+  "wooden-train": {
+    "width": 435,
+    "height": 302
+  },
+  "golden-train": {
+    "width": 436,
+    "height": 302
+  },
+  "wooden-truck": {
+    "width": 436,
+    "height": 251
+  },
   "bush": {
     "width": 400,
     "height": 259
@@ -2422,6 +2470,10 @@
   "cups": {
     "width": 620,
     "height": 265
+  },
+  "purple-boots": {
+    "width": 1030,
+    "height": 558
   },
   "dresses": {
     "width": 702,

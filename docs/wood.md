@@ -24,7 +24,7 @@ long wood dragged sideways, where far places are off screen.
 | Three jumbled **tiles**, *m i x* | mixed questions (`docs/reading-record.md`) | They lie beside the path once three hatched patterns show |
 | The **pointer** | nothing; it marks the suggestion | A gold felt arrow. In the whole wood it points at the clearing, which has a gold ring, and once inside, at the exact nest or pond. It also points at the treehouse, the arch or the *mix* tiles. If the suggestion is elsewhere, it points at the way out. It goes away once its nest is chosen, which then shows its own arrow |
 
-- For a child who learns letters, an arch to the letter garden stands to the right of the first clearing (`docs/letter-lessons.md`).
+- For a child who learns letters, an arch to the letter garden stands at the top right, above the *mix* tiles, and on a phone to the right of the first clearing (`docs/letter-lessons.md`).
 - When the wood or a clearing opens, the pointer dips twice and is then still. When the suggestion has changed, it travels to its new place first. That is the only thing in the wood that moves by itself, and it stays still for a child whose device asks for less motion.
 - The pointer was a small lantern until the owner found it too subtle, and chose the arrow and ring from four mock-ups (2026-12-25). The others were dimming everything else, a card with
   the next lesson, and an animal holding the lantern. `src/wood/pointing.ts` decides where it points and how big it is, and inside a clearing it never covers the eyes, nose or mouth of a creature.
@@ -132,6 +132,9 @@ approved which animals these are, and how all twelve look, on 2026-12-31.
 For lessons 91 to 102, whose animals and drawings the owner approved on 2026-12-31: *bush baby*, *emu*, *oyster* with a pearl, *wolf*,
 *chipmunk*, *yak*, *polar bear*, *okapi*, *lynx*, *guinea pig*, *chamois* (a mountain animal a bit like a goat) and *gray catbird*.
 
+For *-en*, not approved yet: *golden eagle*. For lessons 104 to 114, which animals the owner agreed to on 2027-01-01: *robin*, *decorator crab*, *aardvark*, *albatross*, *cheetah*,
+*puffer fish*, *tapir*, *leaf insect*, *triceratops*, *manta ray* and *toucan*.
+
 ## Pictures
 
 **The letter garden** has a creature of its own in each nest, and its name starts with one of the nest's two sounds, by itself: *seahorse* for *s t*. A name that
@@ -161,7 +164,8 @@ Since then a nest's first tap says its name, which makes it three.
 `prototypes/wood-growth/` shows it with any number of patterns.
 
 - A clearing holds up to 16 nests, since *Long words* came to have 16 with patterns 79 to 90. Inside, up to four stand as they always have, and more stand in rows as big as the screen allows, below the way out.
-- The first four clearings keep their places until a pattern opens a fifth. Then the wood is laid out once for all eight, each of the first four as near as it can be to where it was.
+- The first four clearings keep their places until a pattern opens a fifth. Then the wood is laid out once for all of them, each of the first four as near as it can be to where it was.
+- The owner agreed to a ninth clearing, *Word parts*, from a mock-up on 2027-01-01, because *Word endings* had room for one more nest. The others move a little for it, and are about a tenth smaller on a phone. On a wide screen the *mix* tiles moved above the treehouse, and the arch above them.
 - Once any clearing has more than four nests, the whole wood shows creatures without their tiles or ponds, which would be too small. A child sees them after walking in.
 - All of that goes by the patterns there are, not by the grades that are on, so no clearing jumps when a grade is turned off. The nests inside one do close up.
 - A tile grows with its letters up to a widest size. Longer signs, such as *old ild ind*, are drawn smaller to fit. `signs.test.ts` holds how small, and `layout.test.ts` holds the 16.
@@ -178,8 +182,9 @@ Since then a nest's first tap says its name, which makes it three.
 | Long vowels | Blossom | 23 to 28, 32, 33, 34, 39, 47, 72, 80, 84 | 14 |
 | Other vowel sounds | Autumn | 6, 20, 41 to 46, 73 | 9 |
 | Vowels with r | Sand | 35 to 38, 60, 62, 63, 64, 83 | 9 |
-| Word endings | Fir | 21, 22, 29, 30, 56 to 59, 61, 76, 77, 78 | 12 |
+| Word endings | Fir | 21, 22, 29, 30, 56 to 59, 61, 76, 77, 78, 94, 95, 103 | 15 |
 | Long words | Puff: mint trees of three stacked puffs, apricot ground, acorns | 40, 52 to 55, 67, 68, 74, 75, 79, 85 to 90 | 16 |
+| Word parts | Parts: mint green, with trees of brown trunks and round leaves | 104 to 114 | 11 |
 
 - *c or k*, *dge*, soft *c* and soft *g* are with magic e because the letter after the c or g, often an e, decides its sound. *tch* is with the short vowels, like *ck*.
 - *Magic e, c and g* was called *Magic e*, and *Other vowel sounds* was *Gliding vowels*, until they had to hold more. Their ids are still `magic-e` and `gliding-vowels`. Only a screen reader says these names now.

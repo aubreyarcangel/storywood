@@ -38,13 +38,31 @@ describe('which sentences can be built', () => {
   })
 
   it('never offers a word that is right once two things change places: the plate is under the bagel', () => {
-    const turned = [['on', 'under'], ['above', 'under'], ['above', 'below'], ['over', 'under'], ['in', 'behind']]
+    const turned = [['on', 'under'], ['above', 'under'], ['above', 'below'], ['over', 'under'], ['in', 'behind'], ['in', 'under']]
     const tried = turned.flatMap(([one, other]) => [[one!, other!], [other!, one!]] as const).map(([from, to]) => {
       const having = allSentences.filter(({ wrong }) => wrong.some((change) => change.from === from && change.to === to))
       for (const sentence of having) expect(extraWords(sentence), sentence.text).not.toContainEqual({ from, to })
       return having.length > 0 && `${from} ${to}`
     })
-    expect(tried).toEqual(expect.arrayContaining(['on under', 'under on', 'in behind', 'behind in']))
+    expect(tried).toEqual(expect.arrayContaining(['on under', 'under on', 'in behind', 'behind in', 'in under']))
+  })
+
+  // "The delicious pie is on the bench" was offered with "wooden", and "The pie is on the wooden bench" is true.
+  it('never offers a word that could describe something else there: the pie is on the wooden bench, the machine makes plain bubbles', () => {
+    const fitsMore = ['wooden', 'wood', 'paper', 'short', 'plain', 'round']
+    const having = allSentences.filter(({ wrong }) => wrong.some(({ to }) => fitsMore.includes(to)))
+    expect(having.length).toBeGreaterThan(8)
+    for (const sentence of having) for (const { to } of extraWords(sentence)) expect(fitsMore, sentence.text).not.toContain(to)
+  })
+
+  // "The florist has a yellow flower" could be built as "The yellow florist has a flower". Those colors are also said of people's skin,
+  // so none of them may go in front of who does a job.
+  it('has no color said of skin that could go in front of who does a job', () => {
+    const color = /\b(red|yellow|brown|black|white)\b/
+    const job = /^(The|A) (\w+(or|er|ist|cian|ian|ete)|pilot|captain|chef|guide|guard) (is|has|can|will|looks|made|drew)\b/
+    expect(['The florist has a yellow flower.', 'The baker has a hat.', 'The electrician can fix a lamp.'].every((text) => job.test(text))).toBe(true)
+    const built = allSentences.filter((sentence) => job.test(sentence.text) && extraWords(sentence).length > 0)
+    expect(built.filter((sentence) => color.test(sentence.text) || extraWords(sentence).some(({ to }) => color.test(to))).map(({ text }) => text)).toEqual([])
   })
 
   // "The dog can dig in the sun" and "The dog in the sun can dig" are both right.
@@ -57,7 +75,7 @@ describe('which sentences can be built', () => {
   // "The spotless plate is on the desk" and "The plate is on the spotless desk" can both be true of one picture. The words listed
   // here were looked at in each sentence that has them. The next test asks for the same in every new sentence, whatever its words.
   it('has no describing word that would fit somewhere else', () => {
-    const staysPut = new Set(['blue', 'yellow', 'gold', 'purple', 'silver', 'unzipped', 'unlocked', 'unwrapped', 'unfolded', 'unplugged', 'unrolled', 'sleeveless', 'colorful', 'fitness', 'two', 'three', 'eight', 'this', 'that', 'my', 'daughter', 'polar', "isn't", "wasn't", 'asleep', 'awake', "we'll", 'go', 'down', 'brought', 'got', 'into'])
+    const staysPut = new Set(['blue', 'yellow', 'gold', 'purple', 'silver', 'golden', 'wooden', 'woolen', 'unzipped', 'unlocked', 'unwrapped', 'unfolded', 'unplugged', 'unrolled', 'sleeveless', 'colorful', 'fitness', 'two', 'three', 'eight', 'this', 'that', 'my', 'daughter', 'polar', "isn't", "wasn't", 'asleep', 'awake', "we'll", 'go', 'down', 'brought', 'got', 'into'])
     const describing = allSentences.filter((sentence) => extraWords(sentence).length > 0).flatMap(({ id, text, picture }) => {
       if (picture.kind !== 'scene') return []
       const little = new Set(['the', 'a', 'an', 'is', 'are', 'in', 'on', 'has', 'have'])

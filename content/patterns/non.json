@@ -1,0 +1,720 @@
+{
+  "id": "non",
+  "approval": "approved",
+  "order": 107,
+  "grade": "2",
+  "label": "non-",
+  "spokenName": "n, o, n at the start.",
+  "clearing": "word-parts",
+  "example": "nonstop",
+  "graphemes": [
+    "n o n"
+  ],
+  "where": "start",
+  "source": "New for Storywood, not in Spell Book. https://www.merriam-webster.com/dictionary/non-",
+  "lesson": {
+    "lines": [
+      "non at the start says not: nonstop, nonstick.",
+      "Nonsense is something silly that does not make sense.",
+      "Fiction is a made-up story. A nonfiction book tells you about real things."
+    ],
+    "words": [
+      "nonstop",
+      "nonsense",
+      "nonfiction"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "stop",
+        "word": "nonstop",
+        "put": "Drag n, o, n to the start.",
+        "away": "Take n, o, n away."
+      },
+      {
+        "from": "stick",
+        "word": "nonstick",
+        "put": "Drag n, o, n to the start."
+      }
+    ],
+    "hint": "Look for n, o, n at the start.",
+    "why": {
+      "nonstop": "It has non at the start.",
+      "stop": "Nothing is added at the start.",
+      "nonstick": "It has non at the start.",
+      "stick": "Nothing is added at the start.",
+      "nonskid": "It has non at the start.",
+      "skid": "Nothing is added at the start.",
+      "nonfiction": "It has non at the start.",
+      "fiction": "Nothing is added at the start."
+    },
+    "breakers": null
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split after the part at the start.",
+        "words": [
+          "nonstop",
+          "nonsense",
+          "nonstick",
+          "nonskid"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "n",
+    "o"
+  ],
+  "words": [
+    "nonstop",
+    "nonsense",
+    "nonfiction",
+    "nonstick",
+    "nonskid",
+    "nonliving",
+    "nonmetal",
+    "nondairy"
+  ],
+  "pairs": [
+    {
+      "word": "nonstop",
+      "other": "stop"
+    },
+    {
+      "word": "nonstick",
+      "other": "stick"
+    },
+    {
+      "word": "nonskid",
+      "other": "skid"
+    },
+    {
+      "word": "nonfiction",
+      "other": "fiction"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "nonstop",
+        "others": [
+          "stop",
+          "step"
+        ]
+      },
+      {
+        "word": "nonstick",
+        "others": [
+          "stick",
+          "sticky"
+        ]
+      },
+      {
+        "word": "nonfiction",
+        "others": [
+          "fiction",
+          "fixture"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "stop",
+      "steps": [
+        {
+          "word": "nonstop",
+          "decoy": "dis"
+        }
+      ]
+    },
+    {
+      "start": "stick",
+      "steps": [
+        {
+          "word": "nonstick",
+          "decoy": "re"
+        }
+      ]
+    },
+    {
+      "start": "skid",
+      "steps": [
+        {
+          "word": "nonskid",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "fiction",
+      "steps": [
+        {
+          "word": "nonfiction",
+          "decoy": "re"
+        }
+      ]
+    },
+    {
+      "start": "metal",
+      "steps": [
+        {
+          "word": "nonmetal",
+          "decoy": "un"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "nonsense",
+      "tiles": [
+        "s",
+        "v",
+        "n",
+        "n",
+        "s",
+        "n",
+        "e",
+        "e",
+        "o"
+      ]
+    },
+    {
+      "word": "nonmetal",
+      "tiles": [
+        "n",
+        "j",
+        "t",
+        "o",
+        "m",
+        "a",
+        "e",
+        "n",
+        "l"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "non-1",
+      "approval": "approved",
+      "text": "The kangaroo will jump nonstop.",
+      "pattern": "non",
+      "patternWords": [
+        "nonstop"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "ff",
+        "oo",
+        "rabbit",
+        "non"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kangaroo-will-jump-nonstop"
+      },
+      "wrong": [
+        {
+          "from": "kangaroo",
+          "to": "sheep",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-will-jump-nonstop"
+          }
+        },
+        {
+          "from": "jump",
+          "to": "skate",
+          "picture": {
+            "kind": "drawn",
+            "id": "kangaroo-will-skate-nonstop"
+          }
+        },
+        {
+          "from": "nonstop",
+          "to": "inside",
+          "picture": {
+            "kind": "drawn",
+            "id": "kangaroo-will-jump-inside"
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-2",
+      "approval": "approved",
+      "text": "The robot can dance nonstop.",
+      "pattern": "non",
+      "patternWords": [
+        "nonstop"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "soft_c",
+        "rabbit",
+        "tiger",
+        "non"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-can-dance-nonstop"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-dance-nonstop"
+          }
+        },
+        {
+          "from": "dance",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-can-sing-nonstop"
+          }
+        },
+        {
+          "from": "nonstop",
+          "to": "outside",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-can-dance-outside"
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-3",
+      "approval": "approved",
+      "text": "The frog has a nonskid mat.",
+      "pattern": "non",
+      "patternWords": [
+        "nonskid"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "rabbit",
+        "non"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-has-nonskid-mat"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-nonskid-mat"
+          }
+        },
+        {
+          "from": "nonskid",
+          "to": "round",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-has-round-mat"
+          }
+        },
+        {
+          "from": "mat",
+          "to": "ladder",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-has-nonskid-ladder"
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-4",
+      "approval": "approved",
+      "text": "The pig has a nonstick pan.",
+      "pattern": "non",
+      "patternWords": [
+        "nonstick"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "rabbit",
+        "non"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-has-nonstick-pan"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "cub",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-has-nonstick-pan"
+          }
+        },
+        {
+          "from": "nonstick",
+          "to": "little",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-little-pan"
+          }
+        },
+        {
+          "from": "pan",
+          "to": "spoon",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-nonstick-spoon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-5",
+      "approval": "approved",
+      "text": "The nonfiction book is about frogs.",
+      "pattern": "non",
+      "patternWords": [
+        "nonfiction"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "s_end",
+        "oobook",
+        "rabbit",
+        "a_start",
+        "beats",
+        "tion",
+        "non"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "nonfiction-book-about-frogs"
+      },
+      "wrong": [
+        {
+          "from": "nonfiction",
+          "to": "silly",
+          "picture": {
+            "kind": "drawn",
+            "id": "silly-book-about-frogs"
+          }
+        },
+        {
+          "from": "book",
+          "to": "show",
+          "picture": {
+            "kind": "drawn",
+            "id": "nonfiction-show-about-frogs"
+          }
+        },
+        {
+          "from": "frogs",
+          "to": "owls",
+          "picture": {
+            "kind": "drawn",
+            "id": "nonfiction-book-about-owls"
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-6",
+      "approval": "approved",
+      "text": "The fox made a nonsense machine.",
+      "pattern": "non",
+      "patternWords": [
+        "nonsense"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "rabbit",
+        "non"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-made-nonsense-machine"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-made-nonsense-machine"
+          }
+        },
+        {
+          "from": "nonsense",
+          "to": "popcorn",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-made-popcorn-machine"
+          }
+        },
+        {
+          "from": "machine",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-made-nonsense-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-7",
+      "approval": "approved",
+      "text": "The cat has nonskid socks.",
+      "pattern": "non",
+      "patternWords": [
+        "nonskid"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "s_end",
+        "rabbit",
+        "non"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-has-nonskid-socks"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-has-nonskid-socks"
+          }
+        },
+        {
+          "from": "nonskid",
+          "to": "long",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-has-long-socks"
+          }
+        },
+        {
+          "from": "socks",
+          "to": "gloves",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-has-nonskid-gloves"
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-8",
+      "approval": "approved",
+      "text": "The nonfiction book is about the moon.",
+      "pattern": "non",
+      "patternWords": [
+        "nonfiction"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "oo",
+        "oobook",
+        "rabbit",
+        "a_start",
+        "beats",
+        "tion",
+        "non"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "nonfiction-book-about-moon"
+      },
+      "wrong": [
+        {
+          "from": "nonfiction",
+          "to": "silly",
+          "picture": {
+            "kind": "drawn",
+            "id": "silly-book-about-moon"
+          }
+        },
+        {
+          "from": "book",
+          "to": "show",
+          "picture": {
+            "kind": "drawn",
+            "id": "nonfiction-show-about-moon"
+          }
+        },
+        {
+          "from": "moon",
+          "to": "sun",
+          "picture": {
+            "kind": "drawn",
+            "id": "nonfiction-book-about-sun"
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-9",
+      "approval": "approved",
+      "text": "The nonskid steps are blue.",
+      "pattern": "non",
+      "patternWords": [
+        "nonskid"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "ew",
+        "rabbit",
+        "non"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "nonskid-steps-blue"
+      },
+      "wrong": [
+        {
+          "from": "nonskid",
+          "to": "tiny",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiny-steps-blue"
+          }
+        },
+        {
+          "from": "steps",
+          "to": "boots",
+          "picture": {
+            "kind": "drawn",
+            "id": "nonskid-boots-blue"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "green",
+          "picture": {
+            "kind": "drawn",
+            "id": "nonskid-steps-green"
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-10",
+      "approval": "approved",
+      "text": "The bees hum nonstop.",
+      "pattern": "non",
+      "patternWords": [
+        "nonstop"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "ee",
+        "rabbit",
+        "non"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bees-hum-nonstop"
+      },
+      "wrong": [
+        {
+          "from": "bees",
+          "to": "owls",
+          "picture": {
+            "kind": "drawn",
+            "id": "owls-hum-nonstop"
+          }
+        },
+        {
+          "from": "hum",
+          "to": "sleep",
+          "picture": {
+            "kind": "drawn",
+            "id": "bees-sleep-nonstop"
+          }
+        },
+        {
+          "from": "nonstop",
+          "to": "inside",
+          "picture": {
+            "kind": "drawn",
+            "id": "bees-hum-inside"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -22,3 +22,8 @@ it('keeps an ending that comes off in one move together', () => {
   expect(letters('picking', 'pick')).toEqual(['p', 'i', 'c', 'k', 'ing'])
   expect(letters('meet', 'met')).toEqual(['m', 'e', 'e', 't'])
 })
+
+it('puts a part on in front whole, and takes it off whole, where both start with the same letter', () => {
+  expect(chainMove(spelled('match'), spelled('mismatch'))).toEqual({ at: 0, out: 0, letters: 'mis' })
+  expect(chainMove(spelled('mismatch'), spelled('match'))).toEqual({ at: 0, out: 3, letters: '' })
+})

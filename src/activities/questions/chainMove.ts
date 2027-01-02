@@ -27,6 +27,9 @@ export function chainMove(from: Word, to: Word): ChainMove {
 
 /** The same for any letters on the board, which need not be a word: *hop* to *hopp*. */
 export function textMove(from: string, to: string): ChainMove {
+  // A part that goes in front stays whole: *mis* before *match*, which starts with the same m.
+  if (to.length > from.length && to.endsWith(from)) return { at: 0, out: 0, letters: to.slice(0, to.length - from.length) }
+  if (from.length > to.length && from.endsWith(to)) return { at: 0, out: from.length - to.length, letters: '' }
   let start = 0
   while (start < from.length && from[start] === to[start]) start++
   let end = 0

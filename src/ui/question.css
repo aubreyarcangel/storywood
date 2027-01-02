@@ -176,6 +176,46 @@
   font-size: clamp(1.65rem, 7.2vw, 4.4rem);
 }
 
+.pair:has(.letters > :nth-child(9)) .word-card {
+  font-size: clamp(1.5rem, 6.7vw, 4.1rem);
+}
+
+@media (max-width: 22rem) {
+  .pair:has(.letters > :nth-child(7)) .word-card {
+    font-size: 1.55rem;
+  }
+
+  .pair:has(.letters > :nth-child(8)) .word-card {
+    font-size: 1.35rem;
+  }
+
+  .pair:has(.letters > :nth-child(9)) .word-card {
+    font-size: 1.25rem;
+  }
+}
+
+/* Words as long as *strawberry* and *underground* go one above the other, where there is room, so that their letters stay big. */
+.pair:has(.letters > :nth-child(10)) .word-card {
+  font-size: clamp(1.2rem, 6vw, 3.3rem);
+}
+
+.pair:has(.letters > :nth-child(11)) .word-card {
+  font-size: clamp(1rem, 5vw, 2.75rem);
+}
+
+@media (min-height: 35rem) {
+  .pair:not([data-count='4']):has(.letters > :nth-child(10)) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 3vh, 1.75rem);
+    width: min(100%, 38rem);
+  }
+
+  .pair:not([data-count='4']):has(.letters > :nth-child(10)) .word-card {
+    min-height: 17vh;
+    font-size: clamp(1.9rem, 10.5vw, 4.4rem);
+  }
+}
+
 .word-card {
   min-height: clamp(9rem, 32vh, 16rem);
   padding: 0 0.5rem;

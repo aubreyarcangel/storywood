@@ -25,6 +25,7 @@ const SAME_AS: Readonly<Record<string, string>> = {
   light: 'red-light', mitten: 'red-mitten', quilt: 'pink-quilt', skirt: 'red-skirt', string: 'green-string', suit: 'blue-suit', tie: 'red-tie',
   ear: 'photo-of-ear', egg: 'one-egg', eggs: 'three-eggs', knee: 'photo-of-knee', nose: 'photo-of-nose', tail: 'photo-of-tail', thumb: 'photo-of-thumb',
   'gold-bell': 'bell', 'gold-coin': 'coin', 'gold-loaf': 'loaf', 'gold-ring': 'ring', 'green-lime': 'lime', 'red-bike': 'bike', 'red-robe': 'robe',
+  'wooden-spoon': 'spoon',
   'small-ball': 'red-ball', 'small-bell': 'bell', 'small-drum': 'drum', 'small-hat': 'hat',
   'large-hat': 'hat', 'large-horn': 'horn', 'tiny-hat': 'hat', 'tiny-horn': 'horn',
   'awake-cook': 'cook', 'awake-cub': 'cub', 'awake-duck': 'duck', 'awake-fox': 'fox', 'awake-frog': 'frog', 'awake-kitten': 'kitten', 'awake-owl': 'owl',

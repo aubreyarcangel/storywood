@@ -1,0 +1,732 @@
+{
+  "id": "uni_bi_tri",
+  "approval": "approved",
+  "order": 112,
+  "grade": "2",
+  "label": "uni- bi- tri-",
+  "spokenName": "u, n, i and b, i and t, r, i at the start.",
+  "clearing": "word-parts",
+  "example": "tricycle",
+  "graphemes": [
+    "u n i",
+    "b i",
+    "t r i"
+  ],
+  "where": "start",
+  "source": "New for Storywood, not in Spell Book. https://www.merriam-webster.com/dictionary/uni- and https://www.merriam-webster.com/dictionary/bi- and https://www.merriam-webster.com/dictionary/tri-",
+  "lesson": {
+    "lines": [
+      "u, n, i at the start can say one. A unicycle has one wheel.",
+      "b, i can say two. A bicycle has two wheels, and a biplane has two sets of wings.",
+      "t, r, i can say three. A tricycle has three wheels, and a triangle has three angles.",
+      "In bicycle and tricycle, the y says ih. In unicycle, it says eye, as in my."
+    ],
+    "words": [
+      "unicycle",
+      "bicycle",
+      "tricycle"
+    ]
+  },
+  "ruleBreakers": [
+    "trip"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "plane",
+        "word": "biplane",
+        "put": "Drag b, i to the start.",
+        "away": "Take b, i away."
+      },
+      {
+        "from": "angle",
+        "word": "triangle",
+        "put": "Drag t, r, i to the start."
+      }
+    ],
+    "hint": "Look at the start. u, n, i is one. b, i is two. t, r, i is three.",
+    "why": {
+      "unicycle": "It has u, n, i at the start, for one.",
+      "bicycle": "It has b, i at the start, for two.",
+      "triangle": "It has t, r, i at the start, for three.",
+      "biplane": "It has b, i at the start, for two.",
+      "angle": "Nothing is added at the start.",
+      "plane": "Nothing is added at the start.",
+      "tripod": "It has t, r, i at the start, for three legs.",
+      "trip": "Its i is short."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In trip, t, r, i does not say three. Tap it to hear it.",
+      "words": {
+        "trip": [
+          "tri"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "you",
+    "n",
+    "uh",
+    "b",
+    "igh",
+    "t",
+    "r"
+  ],
+  "words": [
+    "tricycle",
+    "bicycle",
+    "unicycle",
+    "triangle",
+    "biplane",
+    "tripod",
+    "triceratops",
+    "uniform",
+    "triangles"
+  ],
+  "pairs": [
+    {
+      "word": "unicycle",
+      "other": "bicycle"
+    },
+    {
+      "word": "triangle",
+      "other": "angle"
+    },
+    {
+      "word": "biplane",
+      "other": "plane"
+    },
+    {
+      "word": "tripod",
+      "other": "trip"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "unicycle",
+        "others": [
+          "bicycle",
+          "tricycle"
+        ]
+      },
+      {
+        "word": "biplane",
+        "others": [
+          "plane",
+          "plan"
+        ]
+      },
+      {
+        "word": "tripod",
+        "others": [
+          "trip",
+          "drip"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "plane",
+      "steps": [
+        {
+          "word": "biplane",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "angle",
+      "steps": [
+        {
+          "word": "triangle",
+          "decoy": "un"
+        },
+        {
+          "word": "triangles",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "pod",
+      "steps": [
+        {
+          "word": "tripod",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "form",
+      "steps": [
+        {
+          "word": "uniform",
+          "decoy": "dis"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "tripod",
+      "tiles": [
+        "r",
+        "d",
+        "o",
+        "i",
+        "b",
+        "p",
+        "t"
+      ]
+    },
+    {
+      "word": "uniform",
+      "tiles": [
+        "i",
+        "o",
+        "r",
+        "n",
+        "u",
+        "b",
+        "f",
+        "m"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "uni_bi_tri-1",
+      "approval": "approved",
+      "text": "The koala is on a unicycle.",
+      "pattern": "uni_bi_tri",
+      "patternWords": [
+        "unicycle"
+      ],
+      "needs": [
+        "short-vowels",
+        "y_eye",
+        "soft_c",
+        "tiger",
+        "le",
+        "beats",
+        "uni_bi_tri"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "koala-on-unicycle"
+      },
+      "wrong": [
+        {
+          "from": "koala",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-on-unicycle"
+          }
+        },
+        {
+          "from": "koala",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-on-unicycle"
+          }
+        },
+        {
+          "from": "unicycle",
+          "to": "tricycle",
+          "picture": {
+            "kind": "drawn",
+            "id": "koala-on-tricycle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_bi_tri-2",
+      "approval": "approved",
+      "text": "The hen has a red tricycle.",
+      "pattern": "uni_bi_tri",
+      "patternWords": [
+        "tricycle"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "soft_c",
+        "tiger",
+        "le",
+        "beats",
+        "y_i",
+        "uni_bi_tri"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "hen-has-red-tricycle"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-has-red-tricycle"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-has-green-tricycle"
+          }
+        },
+        {
+          "from": "tricycle",
+          "to": "bicycle",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-has-red-bicycle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_bi_tri-3",
+      "approval": "approved",
+      "text": "The triangle is on the box.",
+      "pattern": "uni_bi_tri",
+      "patternWords": [
+        "triangle"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "rabbit",
+        "le",
+        "beats",
+        "vowels2",
+        "uni_bi_tri"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "triangle-on-box"
+      },
+      "wrong": [
+        {
+          "from": "triangle",
+          "to": "star",
+          "picture": {
+            "kind": "drawn",
+            "id": "star-on-box"
+          }
+        },
+        {
+          "from": "on",
+          "to": "in",
+          "picture": {
+            "kind": "drawn",
+            "id": "triangle-in-box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "cup",
+          "picture": {
+            "kind": "drawn",
+            "id": "triangle-on-cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_bi_tri-4",
+      "approval": "approved",
+      "text": "The biplane is over the barn.",
+      "pattern": "uni_bi_tri",
+      "patternWords": [
+        "biplane"
+      ],
+      "needs": [
+        "a_e",
+        "ar",
+        "er",
+        "tiger",
+        "uni_bi_tri"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "biplane-over-barn"
+      },
+      "wrong": [
+        {
+          "from": "biplane",
+          "to": "bird",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-over-barn"
+          }
+        },
+        {
+          "from": "biplane",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "kite-over-barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "lake",
+          "picture": {
+            "kind": "drawn",
+            "id": "biplane-over-lake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_bi_tri-5",
+      "approval": "approved",
+      "text": "The triceratops has a scarf.",
+      "pattern": "uni_bi_tri",
+      "patternWords": [
+        "triceratops"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ar",
+        "soft_c",
+        "beats",
+        "uni_bi_tri"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "triceratops-has-scarf"
+      },
+      "wrong": [
+        {
+          "from": "triceratops",
+          "to": "elephant",
+          "picture": {
+            "kind": "drawn",
+            "id": "elephant-has-scarf"
+          }
+        },
+        {
+          "from": "triceratops",
+          "to": "giraffe",
+          "picture": {
+            "kind": "drawn",
+            "id": "giraffe-has-scarf"
+          }
+        },
+        {
+          "from": "scarf",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "triceratops-has-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_bi_tri-6",
+      "approval": "approved",
+      "text": "The telescope is on a tripod.",
+      "pattern": "uni_bi_tri",
+      "patternWords": [
+        "tripod"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "start-blends",
+        "tiger",
+        "beats",
+        "uni_bi_tri"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "telescope-on-tripod"
+      },
+      "wrong": [
+        {
+          "from": "telescope",
+          "to": "lamp",
+          "picture": {
+            "kind": "drawn",
+            "id": "lamp-on-tripod"
+          }
+        },
+        {
+          "from": "telescope",
+          "to": "drum",
+          "picture": {
+            "kind": "drawn",
+            "id": "drum-on-tripod"
+          }
+        },
+        {
+          "from": "tripod",
+          "to": "table",
+          "picture": {
+            "kind": "drawn",
+            "id": "telescope-on-table"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_bi_tri-7",
+      "approval": "approved",
+      "text": "The two frogs are on a bicycle.",
+      "pattern": "uni_bi_tri",
+      "patternWords": [
+        "bicycle"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "soft_c",
+        "tiger",
+        "le",
+        "beats",
+        "y_i",
+        "uni_bi_tri"
+      ],
+      "trickyWords": [
+        "the",
+        "two",
+        "are",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "two-frogs-on-bicycle"
+      },
+      "wrong": [
+        {
+          "from": "two",
+          "to": "three",
+          "picture": {
+            "kind": "drawn",
+            "id": "three-frogs-on-bicycle"
+          }
+        },
+        {
+          "from": "frogs",
+          "to": "mice",
+          "picture": {
+            "kind": "drawn",
+            "id": "two-mice-on-bicycle"
+          }
+        },
+        {
+          "from": "bicycle",
+          "to": "tricycle",
+          "picture": {
+            "kind": "drawn",
+            "id": "two-frogs-on-tricycle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_bi_tri-8",
+      "approval": "approved",
+      "text": "The triangle has blue spots.",
+      "pattern": "uni_bi_tri",
+      "patternWords": [
+        "triangle"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "ew",
+        "rabbit",
+        "le",
+        "beats",
+        "vowels2",
+        "uni_bi_tri"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "triangle-has-blue-spots"
+      },
+      "wrong": [
+        {
+          "from": "triangle",
+          "to": "circle",
+          "picture": {
+            "kind": "drawn",
+            "id": "circle-has-blue-spots"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "triangle-has-red-spots"
+          }
+        },
+        {
+          "from": "spots",
+          "to": "stars",
+          "picture": {
+            "kind": "drawn",
+            "id": "triangle-has-blue-stars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_bi_tri-9",
+      "approval": "approved",
+      "text": "The crow is in the biplane.",
+      "pattern": "uni_bi_tri",
+      "patternWords": [
+        "biplane"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "ow",
+        "tiger",
+        "uni_bi_tri"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "crow-in-biplane"
+      },
+      "wrong": [
+        {
+          "from": "crow",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-in-biplane"
+          }
+        },
+        {
+          "from": "crow",
+          "to": "sheep",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-in-biplane"
+          }
+        },
+        {
+          "from": "biplane",
+          "to": "wagon",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-in-wagon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uni_bi_tri-10",
+      "approval": "approved",
+      "text": "The dog has a yellow uniform.",
+      "pattern": "uni_bi_tri",
+      "patternWords": [
+        "uniform"
+      ],
+      "needs": [
+        "short-vowels",
+        "ow",
+        "or",
+        "rabbit",
+        "beats",
+        "uni_bi_tri"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-has-yellow-uniform"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "walrus",
+          "picture": {
+            "kind": "drawn",
+            "id": "walrus-has-yellow-uniform"
+          }
+        },
+        {
+          "from": "yellow",
+          "to": "purple",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-has-purple-uniform"
+          }
+        },
+        {
+          "from": "uniform",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-has-yellow-hat"
+          }
+        }
+      ]
+    }
+  ]
+}

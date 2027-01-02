@@ -55,7 +55,8 @@ const nestsOver = (over: number, under: number, size: number, { radius, spots }:
 export function pointAtClearing(spot: Spot, at: number, nests: readonly SeatedNest[], { radius, spots, width }: Wood, top: number, arch?: Arch): Pointer {
   const { x, y } = spots.get(spot)!
   const scale = radius / 190
-  const usual = isTall(width) ? 0.72 : 0.95
+  // On a nearly square screen the clearings are small and close together, and a bigger one would reach over the nests next door.
+  const usual = isTall(width) ? 0.72 : Math.min(0.95, radius * 0.0057)
   const over = x + at * scale
   // The arrow's head is this wide, so a creature this near would be under it.
   const near = nests.filter((nest) => Math.abs(nest.x - at) * scale < (POINTER.width * usual) / 2)
@@ -83,7 +84,8 @@ export function pointAtClearing(spot: Spot, at: number, nests: readonly SeatedNe
 export function pointAtTreehouse(wood: Wood): Pointer {
   const { radius, spots, width } = wood
   const { x, y } = spots.get('treehouse')!
-  if (isTall(width)) return { x: x + radius * 0.5, y: y - radius * 0.12, size: 0.62, turn: 90 }
+  const side = x < width / 2 ? 1 : -1
+  if (isTall(width)) return { x: x + side * radius * 0.5, y: y - radius * 0.12, size: 0.62, turn: side * 90 }
   const tip = y - radius * 0.95
   return { x, y: tip, size: Math.min(0.9, (tip - nestsOver(x, y - radius * 0.7, 0.9, wood)) / POINTER.length), turn: 0 }
 }
@@ -99,10 +101,17 @@ export function pointAtMix(wood: Wood): Pointer {
 
 /**
  * Points at the arch to the letter garden from above. On a tall screen a clearing may be close above it. Then it points from the side, or, where
- * the tiles of the mix or the edge of the screen are too near for that, its tip reaches over the arch's flowers.
+ * the tiles of the mix or the edge of the screen are too near for that, its tip reaches over the arch's flowers. On a wide screen the button
+ * with the child's name is above the arch and reaches down to `top`, so the arrow is smaller there, or points from the open ground on the left.
  */
-export function pointAtArch({ x, y, size }: Arch, wood: Wood): Pointer {
-  const above = { x, y: y - ARCH.top * size - 10, size: isTall(wood.width) ? SMALLEST : 0.8, turn: 0 }
+export function pointAtArch({ x, y, size }: Arch, wood: Wood, top: number): Pointer {
+  if (!isTall(wood.width)) {
+    const tip = y - ARCH.top * size - 10
+    const fits = Math.min(0.8, (tip - top) / POINTER.length)
+    if (fits >= SMALLEST) return { x, y: tip, size: fits, turn: 0 }
+    return { x: x - (ARCH.width / 2) * size - 6, y, size: 0.62, turn: -90 }
+  }
+  const above = { x, y: y - ARCH.top * size - 10, size: SMALLEST, turn: 0 }
   const lowest = nestsOver(x, above.y - wood.radius * 0.35, above.size, wood) + POINTER.length * above.size
   if (above.y >= lowest) return above
   const beside = x + (ARCH.width / 2) * size + 6
@@ -130,7 +139,7 @@ export function pointAtNest(nests: readonly Point[], at: number, size: number, c
   const roof = Math.max(inCorner ? top : 0, ...signs)
   const highest = y - creature * size
   // In a full clearing on a phone the nests are small, and the arrow has to stay big enough to notice.
-  const [least, beside] = size < 0.6 ? [0.72, 0.72] : [0.6, 0.68]
+  const [least, beside] = size < 0.6 ? [0.73, 0.73] : [0.6, 0.68]
   const arrow = Math.min(size * 0.85, Math.max(size * least, (highest - roof) / POINTER.length))
   const tip = Math.max(highest, roof + arrow * POINTER.length)
   if (tip <= highest + OVER_EARS * size) return { x, y: tip, size: arrow, turn: 0 }

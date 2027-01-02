@@ -20,7 +20,7 @@ for (const id of ['short-a', 'ing_end', 'joined', 'dbl', 'drop_e', 'y_to_i', 'er
 
 // Between them these have every kind of step: a second sound to try, endings that go on and come off, long words, and words to take apart.
 // Lesson 88 has the longest words so far and a part said as one beat. Lesson 67 has the little mark in every word it asks for, lesson 56 makes a word in two moves, lesson 57 takes a letter off in the first of them, lessons 58, 59 and 78 double a letter or turn a y into i, lesson 61 has all but the last of these at once, and lesson 74 asks for long words one beat at a time.
-for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt', 'dbl', 'drop_e', 'er_est', 'y_to_i', 'er_who', 'ness', 'un', 'tion', 'beats', 'vowels2', 'same']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
+for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt', 'dbl', 'drop_e', 'er_est', 'y_to_i', 'er_who', 'ness', 'un', 'tion', 'beats', 'vowels2', 'mis', 'same']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))

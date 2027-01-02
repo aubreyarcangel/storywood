@@ -48,7 +48,7 @@ only as its sound comes. The question comes back once, after the others, but not
 - With *abc* on and every grade off, the garden is all there is: no wood, no arch and no treehouse. The stories are for the child to read, and one who is still
   learning letters cannot yet. Any grade button brings the wood and the stories back. Once no lesson is left the arch appears, and going through it
   turns every grade on, as for a new child, so nobody is stuck. Turning the letters off in another place, such as *Move on to words*, does the same. This is judgement.
-- Nothing in the wood moves for the arch. A few trees that would stand in its way are left out while it shows, and on a phone it is small when the *mix* tiles are there. A finger still has 44
+- Nothing in the wood moves for the arch. On an iPad it stands at the top right, above the *mix* tiles. A few trees that would stand in its way are left out while it shows, and on a phone it is small when the *mix* tiles are there. A finger still has 44
   pixels to tap, some of them beside its picture.
 
 The growing, and one lesson a day, are judgement.

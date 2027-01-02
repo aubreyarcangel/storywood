@@ -81,7 +81,7 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
       }
     })
 
-    // The arch came when the wood already had room for all eight.
+    // The arch came when the wood already had room for all nine.
     if (full) test.each([[true], [false]])('the arch stands on nothing and is big enough for a finger, with the tiles of the mix there: %s', (hasMix) => {
       const wood = wholeWood(width, spotsOf(full).filter((spot) => hasMix || spot !== 'mix'), full)
       const arch = archIn(wood)

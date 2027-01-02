@@ -24,7 +24,7 @@ export const COLUMNS = 4
 /** For patterns whose words are nearly all long, such as words made of two. In four columns *snowball* and *lunchbox* look like one word. */
 const COLUMNS_FOR_LONG = 3
 /** The others whose words are nearly all long, such as *swimming*, *kindness* and *kangaroo*. */
-const LONG_WORDS: readonly PatternId[] = ['dbl', 'ness', 'beats', 'sion', 'f_to_v', 'ch_sh', 'e_e', 'ear_er']
+const LONG_WORDS: readonly PatternId[] = ['dbl', 'ness', 'beats', 'sion', 'f_to_v', 'ch_sh', 'e_e', 'ear_er', 'mis', 'over_under', 'non', 'ment', 'able', 'in_im', 'ous']
 /** Patterns that teach the *er* of *taller* and *happier*, which is spelled like the one of *teacher*, taught later. */
 const TEACH_ER: readonly PatternId[] = ['er_est', 'y_to_i']
 /** A word with more letters, such as *stagecoach*, crowds the words beside it. A sentence can still have it. */
@@ -32,6 +32,8 @@ const MOST_LETTERS = 8
 /** Unless the pattern has too few shorter ones, and there are three columns: *bookshelves*. */
 const MOST_LETTERS_FOR_LONG = 11
 const MOST_ROWS = 4
+/** A label with more letters, such as *uni- bi- tri-*, would run into the example, so its last spelling goes on a second line. */
+const LONGEST_LABEL = 11
 /** With fewer words than this that a child can read by now, the harder ones come too. */
 const FEWEST_WORDS = 7
 /** Rows of words and sentences together, so that a pattern with few words has more sentences. */
@@ -54,6 +56,7 @@ export function sheetFor(pattern: Pattern): ReadingSheet {
   const chosen = chooseSentences(own, LINES - rows.length, readable)
   return {
     label: pattern.label,
+    labelLines: pattern.label.length > LONGEST_LABEL ? pattern.label.split(/ (?=\S+$)/) : [pattern.label],
     example: pattern.example.text,
     columns,
     rows,

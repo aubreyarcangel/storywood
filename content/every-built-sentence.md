@@ -475,7 +475,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The bread is in the basket. | bell, bag, on |  |
 | The duck can spread the jam. | smell, glue |  |
 | The cow is in the meadow. | barn, pond |  |
-| The monkey is in the tree. | boat, under |  |
+| The monkey is in the tree. | boat |  |
 | The pig has a jar of honey. | jam |  |
 | The bread is in the oven. | cake, box, on |  |
 | The frog can touch the cloud. | draw, moon | The cloud can touch the frog. |
@@ -496,7 +496,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The mouse can sweep the floor. | paint, path |  |
 | The mouse rang the doorbell. | bell |  |
 | The colt is in the barn. | field |  |
-| The hen has a roll of tape. | paper, box |  |
+| The hen has a roll of tape. | box |  |
 | The poster is on the wall. | clock, door, hat |  |
 | The robot has a gold bolt. | blue, bell |  |
 | The postcard is in the mailbox. | apple, backpack, on |  |
@@ -536,7 +536,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The mouse has the treasure map. | chest, weather |  |
 | The baker can measure the milk. | drink, rope |  |
 | The sheep measured the door. | painted, bed |  |
-| The treasure is under the tree. | banana, in, bridge |  |
+| The treasure is under the tree. | banana, bridge |  |
 | The frog is behind the bush. | on, rock |  |
 | The moose can push the cart. | paint, sled |  |
 | The goat has a bowl of pudding. | popcorn, cup |  |
@@ -546,9 +546,9 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The athlete has a blue ball. | bell |  |
 | The trapeze is in the barn. | tractor, tent, train |  |
 | The owl can complete the puzzle. | paint, quilt |  |
-| The path is made of concrete. | bench, wood, shells |  |
+| The path is made of concrete. | bench, shells |  |
 | The centipede has many socks. | hats, two |  |
-| The pearl is in the shell. | bell, cup, under |  |
+| The pearl is in the shell. | bell, cup |  |
 | The earthworm is under the leaf. | log |  |
 | The seeds are in the earth. | shells, bag, cup |  |
 | The mouse searched for the pearl. | map, hat |  |
@@ -581,7 +581,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The boat is by the glacier. | sled, barn, tree | The glacier is by the boat. |
 | The pizza is on the plate. | cupcake, box |  |
 | The taxi is yellow. | sled, blue, train |  |
-| The kiwi is in the bowl. | lemon, hat, under |  |
+| The kiwi is in the bowl. | lemon, hat |  |
 | The frog has a slice of pizza. | cake, melon |  |
 | The taxi is by the school. | tractor, lake, bike | The school is by the taxi. |
 | The confetti is on the floor. | pencil, bed |  |
@@ -614,3 +614,78 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The snail won the race. | watched, game |  |
 | The bees are on the flower. | leaf |  |
 | The frog can hear the drum. | lift, bell |  |
+| The golden bell is on the box. | spoon, bed | The bell on the box is golden. The bell is golden on the box. |
+| The tiger has a wooden spoon. | golden, bowl |  |
+| The rabbit has a woolen hat. | scarf |  |
+| The pig has golden boots. | purple, mittens |  |
+| The wooden train is on the rug. | golden, truck, bed | The train on the rug is wooden. The train is wooden on the rug. |
+| The chicks are at the preschool. | pond |  |
+| The otter can presoak the socks. | fold, cups |  |
+| The goose can prewash the towel. | fold, hat |  |
+| The fox can premix the paint. | pour, batter |  |
+| The precut paper is on the desk. | rolled, chair | The paper on the desk is precut. The paper is precut on the desk. |
+| The bus is at the preschool. | truck, bike, farm |  |
+| The fox has mismatched socks. | matching, mittens |  |
+| The mouse has mismatched boots. | yellow, skates |  |
+| The poster has a misprint. | book, star, card |  |
+| The dog misplaced the hat. | painted, drum |  |
+| The robot will misread the map. | fold, book |  |
+| The hen will miscount the eggs. | wash, plums |  |
+| The mismatched cups are on the table. | blue, bowls, shelf | The cups on the table are mismatched. The cups are mismatched on the table. |
+| The crab has mismatched mittens. | skates |  |
+| The pig will miscount the plates. | paint, cups |  |
+| The rabbits play underground. | sleep, outside | The underground rabbits play. |
+| The bus is on the overpass. | truck, hill |  |
+| The kites are overhead. | planes, inside |  |
+| The popcorn will overflow the bowl. | grapes, push, hat |  |
+| The goat can underline the star. | circle, square |  |
+| The duck is in the underpass. | barn |  |
+| The two rugs overlap. | maps, leaves, match |  |
+| The undersea cave has a blue light. | underground, house | The cave has a blue undersea light. |
+| The kangaroo will jump nonstop. | skate, inside |  |
+| The robot can dance nonstop. | sing, outside |  |
+| The frog has a nonskid mat. | ladder |  |
+| The nonfiction book is about frogs. | silly, show | The book about frogs is nonfiction. The book is nonfiction about frogs. |
+| The fox made a nonsense machine. | popcorn, hat |  |
+| The cat has nonskid socks. | gloves |  |
+| The nonfiction book is about the moon. | silly, show, sun | The book about the moon is nonfiction. The book is nonfiction about the moon. |
+| The nonskid steps are blue. | boots | The blue steps are nonskid. |
+| The bees hum nonstop. | sleep, inside |  |
+| The lamp is in the basement. | drum, chair, barn |  |
+| The equipment is in the wagon. | hay, barn |  |
+| The chalk star is on the pavement. | moon, wall | The star on the pavement is chalk. The star is chalk on the pavement. |
+| The visitor is at the door. | package, gate, tent |  |
+| The collector has a box of shells. | truck, buttons, jar |  |
+| The inspector looks at the bridge. | boat, wheel |  |
+| The fox has a foldable chair. | map |  |
+| The stackable cups are on the rug. | chairs, table | The cups on the rug are stackable. The cups are stackable on the rug. |
+| The robot has flexible legs. | arms | The flexible robot has legs. |
+| The bendable straw is in the cup. | spoon, jar | The straw in the cup is bendable. The straw is bendable in the cup. |
+| The edible boat is on the plate. | hat, leaf | The boat on the plate is edible. The boat is edible on the plate. |
+| The tiger has a stretchable scarf. | sweater |  |
+| The invisible cat has a hat. | orange, bell, scarf |  |
+| The puzzle is incomplete. | quilt, fence |  |
+| The incomplete bridge is over the river. | stone, rainbow, road | The bridge over the river is incomplete. The bridge is incomplete over the river. |
+| The bees are inactive at night. | active, noon | The bees at night are inactive. |
+| The boat is incomplete. | chair, bed, orange |  |
+| The fox drew an impossible bike. | orange, cup |  |
+| The goat drew an imperfect circle. | orange, star |  |
+| The frog has an invisible umbrella. | orange, airplane |  |
+| The triangle is on the box. | star, in, cup |  |
+| The biplane is over the barn. | kite, lake |  |
+| The triceratops has a scarf. | hat |  |
+| The telescope is on a tripod. | lamp, drum, table |  |
+| The triangle has blue spots. | circle, stars |  |
+| The crow is in the biplane. | wagon |  |
+| The dog has a yellow uniform. | purple, hat |  |
+| The athletic goat has a ball. | sleepy, book |  |
+| The electric car is by the barn. | bike, tree | The barn is by the electric car. The car by the barn is electric. The car is electric by the barn. |
+| The fantastic hat has wheels. | boat, bells | The hat has fantastic wheels. |
+| The acrobatic mouse is on a ball. | box | The mouse on a ball is acrobatic. The mouse is acrobatic on a ball. |
+| The comic book is on the bed. | music, chair, rug |  |
+| The cat has a plastic umbrella. | bowl |  |
+| The joyous sheep are in the rain. | sleepy, snow | The sheep in the rain are joyous. The sheep are joyous in the rain. |
+| The duck has a humorous hat. | bag | The humorous duck has a hat. |
+| The adventurous mouse is on a raft. | leaf | The mouse on a raft is adventurous. The mouse is adventurous on a raft. |
+| The delicious pie is on the bench. | melon, log | The pie on the bench is delicious. The pie is delicious on the bench. |
+| The marvelous machine makes bubbles. | hat, socks | The machine makes marvelous bubbles. |
