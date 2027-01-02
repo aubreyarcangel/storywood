@@ -18,6 +18,7 @@ not check. `npm run check` catches part of this and proves none of it.
    hear *pen* from *pin* or *ten* from *tin*, which many Americans say the same.
    A wrong word that describes, such as *tiny* or *sleepy*, must clash with the right one: a tiny hen who gives a scarf is still generous, and
    whoever stands at the door is a visitor. Swap it for its opposite, or for a thing that cannot be it, such as *wooden* or *package*.
+   A nest animal is linked to its lesson by something it does, never by a body that seems put together wrong: no platypus for *mis-*.
    A word part is heard, not seen: say its letters (*o, r*, *t, r, i*), because *or*, *in*, *tri* and *bi* sound like other words. A line about a part
    holds for every word of its lesson, and says so where no word is left when the part comes off, as in *music* and *enormous*.
 3. **Taught by then.** Every spelling and tricky word comes earlier in `docs/pattern-order.md`, starting check choices included. No word is
