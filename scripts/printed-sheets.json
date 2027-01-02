@@ -107,7 +107,7 @@
   "same": "sea road flour blew / son here hare tale / write hair tail hear / ate rode see eight",
   "en": "wooden sweeten freshen brighten / tighten sharpen flatten shorten / woolen ripen golden widen",
   "pre": "preheat precut precook prefix / presoak preview premix prewash",
-  "mis": "mismatch miscount misplace mistake / misspell misread mishear misprint",
+  "mis": "mismatch miscount misplace / mistake misspell misread / mishear misprint",
   "over_under": "overflow overlap overcoat / undersea overheat overhead / overgrow overpass",
   "non": "nonstop nonliving nonfiction / nondairy nonskid nonsense / nonmetal nonstick",
   "ment": "shipment agreement apartment / excitement basement enjoyment / pavement movement equipment / payment amazement",
@@ -137,5 +137,8 @@
   "mixed sheet mixed-big-words": "lion picture dog's station / banana quiet treasure towel / action telescope tunnel hen's / vision nature poem butterfly",
   "mixed sheet mixed-bush-and-leaves": "bush these pearl wolves / early leaves pudding theme / put athlete learn scarves / heard loaves full complete",
   "mixed sheet mixed-mountain-and-pizza": "cabbage curtain special ski / initial taxi message captain / village mountain social radio / glacier kiwi package certain",
-  "mixed sheet mixed-gym-and-chef": "gym rhino chef road / mustache eight mystery guess / system guitar machine flower / guide parachute sea lynx"
+  "mixed sheet mixed-gym-and-chef": "gym rhino chef road / mustache eight mystery guess / system guitar machine flower / guide parachute sea lynx",
+  "mixed sheet mixed-golden-and-prefix": "prefix overhead widen mishear / overlap mistake preheat flatten / misread golden overflow precut / ripen overheat premix misprint",
+  "mixed sheet mixed-nonstop-and-sailor": "possible nonstop visitor payment / nonsense visible pavement florist / fixable basement sailor nonstick / cyclist nonskid flexible shipment",
+  "mixed sheet mixed-tricycle-and-famous": "joyous indirect plastic triangle / artistic spacious tricycle invisible / delicious cosmic incorrect bicycle / electric inactive biplane famous"
 }

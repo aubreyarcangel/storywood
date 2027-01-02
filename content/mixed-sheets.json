@@ -171,6 +171,27 @@
       "patterns": ["y_i", "gu_rh", "ch_sh", "same"],
       "words": "gym rhino chef road mustache eight mystery guess system guitar machine flower guide parachute sea lynx",
       "sentences": ["y_i-5", "gu_rh-4", "ch_sh-7", "same-7"]
+    },
+    {
+      "id": "mixed-golden-and-prefix",
+      "approval": "draft",
+      "patterns": ["en", "pre", "mis", "over_under"],
+      "words": "prefix overhead widen mishear overlap mistake preheat flatten misread golden overflow precut ripen overheat premix misprint",
+      "sentences": ["en-4", "pre-2", "mis-1", "over_under-7"]
+    },
+    {
+      "id": "mixed-nonstop-and-sailor",
+      "approval": "draft",
+      "patterns": ["non", "ment", "or_ist", "able"],
+      "words": "possible nonstop visitor payment nonsense visible pavement florist fixable basement sailor nonstick cyclist nonskid flexible shipment",
+      "sentences": ["non-1", "ment-8", "or_ist-5", "able-2"]
+    },
+    {
+      "id": "mixed-tricycle-and-famous",
+      "approval": "draft",
+      "patterns": ["in_im", "uni_bi_tri", "ic", "ous"],
+      "words": "joyous indirect plastic triangle artistic spacious tricycle invisible delicious cosmic incorrect bicycle electric inactive biplane famous",
+      "sentences": ["in_im-1", "uni_bi_tri-7", "ic-7", "ous-10"]
     }
   ]
 }
