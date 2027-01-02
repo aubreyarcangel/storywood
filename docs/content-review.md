@@ -16,6 +16,10 @@ not check. `npm run check` catches part of this and proves none of it.
    answer also fits the story: whoever helped did it too, and a plum drawn beside a purple grape looks like it. Look at what is drawn on each thing as well: a cup with a flower on it was offered for what a snail can eat. The right answer does not stand out by its length, its capital letter or its shape,
    and it is offered at other times too, when it is wrong. No question asks a child to
    hear *pen* from *pin* or *ten* from *tin*, which many Americans say the same.
+   A wrong word that describes, such as *tiny* or *sleepy*, must clash with the right one: a tiny hen who gives a scarf is still generous, and
+   whoever stands at the door is a visitor. Swap it for its opposite, or for a thing that cannot be it, such as *wooden* or *package*.
+   A word part is heard, not seen: say its letters (*o, r*, *t, r, i*), because *or*, *in*, *tri* and *bi* sound like other words. A line about a part
+   holds for every word of its lesson, and says so where no word is left when the part comes off, as in *music* and *enormous*.
 3. **Taught by then.** Every spelling and tricky word comes earlier in `docs/pattern-order.md`, starting check choices included. No word is
    called a rule breaker when a later lesson teaches its rule.
 4. **True lines.** "That did not make a word" follows only a try that is not a word. *Head* read with a long *e* is *heed*. A line is true at the
