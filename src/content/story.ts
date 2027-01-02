@@ -18,9 +18,10 @@ export interface Story {
   /** Words taught by themselves before the story is read. */
   trickyWords: string[]
   pages: StoryPage[]
-  /** With picture answers. Three, or two in a story that also asks why. */
+  /** With picture answers. Three, or two in a story that also asks why or what a word means. */
   questions: StoryQuestion[]
   why?: WhyQuestion
+  meaning?: MeaningQuestion
   /** The book in chapters that this is one chapter of. */
   book?: string
   /** What only a chapter has (`chapter-books.ts`). */
@@ -83,6 +84,22 @@ export interface WhyQuestion {
     wrong: string[]
   }
   /** Said at the end to a child who missed: how the clue leads to the answer. */
+  because: string
+}
+
+/** Asked last. The child works out what a word means from the words around it, which stay in sight. */
+export interface MeaningQuestion {
+  ask: string
+  /** As it is written in `line`. */
+  word: string
+  /** The page that opens again after a miss, counting from 1. */
+  page: number
+  /** From that page, word for word, with the word and its clue. */
+  line: string
+  /** Short lines to read or hear. Each would fit in place of the word, if not for the clue. */
+  answer: string
+  wrong: string[]
+  /** Said at the end to every child, because a right answer may be a guess: how the clue leads to the meaning. */
   because: string
 }
 

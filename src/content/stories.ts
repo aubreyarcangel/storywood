@@ -43,6 +43,7 @@ import theTurtlePuzzle from '../../content/stories/the-turtle-puzzle.json'
 import threeSheep from '../../content/stories/three-sheep.json'
 import unpackRobot from '../../content/stories/unpack-robot.json'
 import whatCanATrunkDo from '../../content/stories/what-can-a-trunk-do.json'
+import whatIsInThePouch from '../../content/stories/what-is-in-the-pouch.json'
 import { onLiveSite } from './live'
 import { allPatterns, allSentences } from './patterns'
 import { allPieces } from './pieces'
@@ -76,6 +77,7 @@ export const allStories = [
   aMatchForTheSock,
   judgeHedgehog,
   theMagicHat,
+  whatIsInThePouch,
   theTinyMusic,
   theTurtlePuzzle,
   theTallestStack,

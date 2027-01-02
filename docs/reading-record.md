@@ -15,7 +15,7 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
   is offered again the next day.
 - **Reading counts too.** Once a check is due, three different sentences, stories or mixes (below) stand in for it. Reading
   alone cannot make a pattern known. At least one real check must be passed, because a picture can be guessed.
-- A story is one reading when two of its three questions are right, or both in a story that also asks why. The questions test understanding, so that shows only
+- A story is one reading when two of its three questions are right, or both in a story that also asks why or what a word means. The questions test understanding, so that shows only
   that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
   is worth nothing. A step the story had already completed stays, because nothing earned is taken away.
 - **Two or three questions with pictures missed after a story** bring its patterns back for practice, as two missed sentences do. See "Questions missed after a story" below.
@@ -103,10 +103,10 @@ The owner asked for this on 2026-12-31. Before it, a child who missed every ques
 - **The listener's mark decides.** Smooth ends the practice the story brought back (`broughtBack` on the story), because the child read the words. The last mark tapped is the one that counts.
 - Nothing earned is taken away, the story stays on the shelf, and the child sees nothing about it but where the arrow points. A grown-up sees the patterns under *Good to practice*.
 
-**A story that asks why** has two questions with pictures in place of three (`why` in its file). Then:
+**A story that asks why, or what a word means,** has two questions with pictures in place of three (`why` or `meaning` in its file). Then:
 
 - Both missed bring practice, as above. One missed is half of them, too little to go on, so it adds no reading and costs nothing. Where there are three, one miss still leaves a good reading.
-- *Why* and its clue are not reported at all. A miss there shows that a child did not work something out, not that they could not read a word.
+- *Why*, its clue and the meaning of a word are not reported at all. A miss there shows that a child did not work something out, not that they could not read a word.
 
 **Its limit:** the questions test understanding. A child who reads every word and does not follow the story gets practice of sounds as well, unless someone listens and marks it. Two lessons at a time is the most that costs. No study
 tested this: it is design judgement.
@@ -227,12 +227,14 @@ The first of these that applies:
    missing the first patterns, with nothing remembered yet, gets none.
    While a pattern rests, something easier comes here.
 4. A sentence for the newest pattern, until three have been read right.
-5. A ready story not read yet.
+5. A ready story not read yet, but none on a day when a chapter of a book in chapters has been read. One chapter a day, so that the book does not hold back the next lesson (the owner,
+   2027-01-01): five in a row were about 1,300 words, and this rule was made for stories of up to 232. The child can still choose the next chapter. This is design judgement.
 6. The next new pattern, up to two a day.
 7. Any other ready sentence.
 8. The next new pattern, even after two.
 9. The story read longest ago, if none has been read that day, then a mix if there has been none for a week, then the pattern left alone the longest, for practice. One whose check is due comes only when they all
    are, and then its nest opens the lesson, not the check.
+10. When every pattern is resting, the next chapter of a book in chapters, even after one that day.
 
 Four checks a day suit the 82 patterns best. This is a simulation with these rules, for a child who plays 15 minutes every day, passes
 about nine checks in ten and also reads. How long each thing takes is our guess:

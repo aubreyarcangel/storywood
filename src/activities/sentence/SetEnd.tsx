@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { buttons, line } from '../../content/lines'
 import { AgainIcon } from '../../ui/icons'
 import { usePrompt } from '../../ui/usePrompt'
@@ -16,8 +15,6 @@ interface Props {
 /** The end of a set of sentences, like the end of a lesson. The set's water lily opens on the pond, until the pond is full. */
 export function SetEnd({ lilies, before, onAgain, onLeave }: Props) {
   usePrompt([sayLine(line('done'))])
-  // On a small phone the child may have scrolled down to Next.
-  useEffect(() => void scrollTo(0, 0), [])
   return (
     <div className="question">
       <h1 className="sign done">{line('done')}</h1>

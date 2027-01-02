@@ -19,7 +19,15 @@
   ],
   "questions": [
     { "ask": "Who was in bed?", "answer": "bee", "wrong": ["sheep", "seal", "duck"] },
-    { "ask": "What did the sheep leap over?", "answer": "gate", "wrong": ["bus", "boat", "bed"] },
     { "ask": "Who went to sleep first?", "answer": "sheep", "wrong": ["bee", "snail", "cat"] }
-  ]
+  ],
+  "meaning": {
+    "ask": "What does leap mean in this story?",
+    "word": "leap",
+    "page": 8,
+    "line": "Leap! Leap! Leap! Up and down went Bee.",
+    "answer": "To jump.",
+    "wrong": ["To sing.", "To eat."],
+    "because": "Up and down went Bee. You go up and down when you jump! To leap is to jump."
+  }
 }

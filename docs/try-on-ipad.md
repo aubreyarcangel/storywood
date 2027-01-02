@@ -24,6 +24,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | On the page of reading sheets, leave only K on, open a sheet, and go back | Show only the kindergarten sheets, also after going back | Never |
 | Play Mix it up with the sound on | Say every word clearly, one at a time | Never |
 | Read *The Colorful Boat* to its last question, *Why did the boat have orange spots?*, tap a small speaker, and then a wrong answer | The speaker reads its line and chooses nothing. The wrong answer opens the page with the clue, and says to look for it | Never |
+| Read *The Big Elephant Photo* to its last question, *What does limb mean in this story?*, tap *limb* in the sentence, then a wrong answer, and then the right one | The word is sounded out and nothing is chosen. The wrong answer opens its page again, and after the right one the voice says what a limb is | Never |
 | Finish a lesson, close Storywood, and open it again | Show that lesson as done | Never |
 | On the grown-ups page, save a backup and restore it | Bring back the same children and progress | Never |
 | On the grown-ups page, print one reading sheet | Fit on the page, with nothing cut off | Never |
@@ -40,6 +41,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | In the letter garden, open the lesson on s and t with the sound on, and play it to the end without touching the screen while the voice talks | Leave time to say each sound before the arrow shows, sound out *sat* twice with a pause before each, and wait while *am* and *at* are read | Never |
 | In the treehouse, open the blue book *What Can a Trunk Do?* with the sound on, read it to the end, and find it on the shelf | Say that it is all true, show four pictures with each question, and stay blue on the shelf | Never |
 | In the treehouse, open the blue book *A Snail Has One Foot* with the sound on, tap *stalks* and *rests*, and answer its three questions | Say each word clearly, and show a snail's shell and a rain cloud among the pictures | Never |
+| In the treehouse, open the blue book *What Is in the Pouch?* with the sound on, tap *seahorse* and *pouch*, and answer its three questions | Say each word clearly, and show parts of a real seahorse, its orange eggs and a jelly bean among the pictures | Never |
 | With a child who has met every lesson, open *The Last Bed on the Train* in the treehouse, read two screens of chapter 1, close Storywood from the app switcher, and open the chapter again | Open on the same page, with the words on both sides easy to read at arm's length | Never |
 | Turn the iPad upright and back while reading a chapter | Keep the same words on the screen, with nothing cut off | Never |
 | Answer the last question of a chapter by tapping a small speaker and then an answer, look at the three pictures, and tap *Read chapter 2* | The speaker reads its line and chooses nothing. The voice says *You read chapter 1!*, and chapter 2 opens without asking who is listening | Never |

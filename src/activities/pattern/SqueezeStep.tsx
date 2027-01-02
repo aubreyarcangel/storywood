@@ -5,6 +5,7 @@ import { HearButton } from '../../ui/HearButton'
 import { OffPlace } from '../../ui/OffPlace'
 import { usePrompt } from '../../ui/usePrompt'
 import { useReady } from '../../ui/useReady'
+import { useTop } from '../../ui/useTop'
 import { sayLine, sayWord, type Speech } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { SqueezeBoard } from '../questions/SqueezeBoard'
@@ -20,6 +21,7 @@ interface Props {
 export function SqueezeStep({ pattern, squeezing: { lesson }, onMade, onDone }: Props) {
   const [at, setAt] = useState(0)
   const squeezed = lesson[at]
+  useTop(at)
   if (!squeezed) return null
   return (
     <SqueezeTurn

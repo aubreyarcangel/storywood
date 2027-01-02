@@ -7,6 +7,7 @@ import { gradeOf, type Story } from '../../content/story'
 import type { Grade } from '../../content/types'
 import { BackToWood } from '../../ui/BackToWood'
 import { BookIcon, PencilIcon } from '../../ui/icons'
+import { useTop } from '../../ui/useTop'
 import { GradeButtons } from '../../wood/GradeButtons'
 import { gradesOn } from '../../wood/grades'
 import { arrange } from './arrange'
@@ -46,6 +47,8 @@ interface Props {
 
 /** Where stories live: a few to choose from, the shelf of ones already read, and all the others. Nothing is locked. */
 export function Treehouse({ stories, books, finished, toRead, isReady, grades, onGrades, onOpen, wordsMade, onWords, onOwnBook, onLeave }: Props) {
+  // The book the child comes from may have been scrolled.
+  useTop()
   const isReadyBook = (book: Story | BookOnShelf) => ('chapters' in book ? book.ready : isReady(book))
   const { first, choices, onShelf, more } = arrange<Story | BookOnShelf>([...stories, ...books], finished, toRead, isReadyBook)
   const graded = [...stories, ...books].map((story) => ({ id: story.id, grade: gradeOf(story, patterns) }))
