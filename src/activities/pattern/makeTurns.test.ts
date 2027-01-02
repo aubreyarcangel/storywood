@@ -55,8 +55,11 @@ it('fills a gap, and says the rule once when there are two words', () => {
 })
 
 it.each(allPatterns.flatMap(({ id, teaching }) => (teaching ? [[id, teaching.makes] as const] : [])))('puts the right letters in the right place in %s', (_, makes) => {
-  for (const { word, from, letters, at } of makes) {
+  for (const { word, from, letters, at, put } of makes) {
     expect(word.text.slice(at, at + letters.length)).toBe(letters)
     if (from) expect(from.text).toBe(word.text.slice(0, at) + word.text.slice(at + letters.length))
+    // That alone lets *ism* go into *match*. So they also go where the voice says, and are the letters it names.
+    if (from && put.endsWith('to the start.')) expect([at, put.slice('Drag '.length, -' to the start.'.length).replace(/^the |, /g, '')], word.text).toEqual([0, letters])
+    if (from && put.endsWith('to the end.')) expect(at, word.text).toBe(from.text.length)
   }
 })

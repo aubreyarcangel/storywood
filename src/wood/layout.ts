@@ -146,7 +146,7 @@ const SMALLEST_ARCH = 0.285
  * right, above the tiles of the mix and the treehouse. On a phone it is small and stands in the gap to the right of the first clearing, past that clearing's widest part.
  */
 export function archIn({ radius, spots, width }: Pick<WholeWood, 'radius' | 'spots' | 'width'>): Arch {
-  if (!isTall(width)) return { x: WIDE_FULL.mix.x * width, y: 308, size: 0.62 }
+  if (!isTall(width)) return { x: WIDE_FULL.mix.x * width, y: 325, size: 0.62 }
   const left = TALL_FULL['short-vowels'].x * width + radius * NESTS_REACH
   const mix = spots.get('mix')
   const right = mix ? mix.x - (MIX.width / 2) * mixSize(radius, true) : width

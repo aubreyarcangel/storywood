@@ -80,7 +80,8 @@ function makeOf({ from, word, letters, put, away }: WrittenTeaching['makes'][num
   if (from) {
     const more = word.length - from.length
     // From the end, so that the second e of *feed* is the new one: "in, after the e".
-    let place = from.length
+    // A part in front stays whole: *mis* and *match*, which starts with an m too, are not *m*, *ism* and *atch*.
+    let place = word.endsWith(from) ? 0 : from.length
     while (place >= 0 && word.slice(0, place) + word.slice(place + more) !== from) place--
     if (more < 1 || place < 0) throw new Error(`"${from}" does not turn into "${word}" by putting letters in`)
     return { word: made, from: spelled(from), letters: word.slice(place, place + more), at: place, put, away }
