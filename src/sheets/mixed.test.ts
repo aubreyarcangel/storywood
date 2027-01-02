@@ -28,7 +28,7 @@ it('has every pattern on just one sheet', () => {
 })
 
 /** The first of the fourth set of lessons. Its sheet is made once the rest of the set is, so take it out of here then. */
-const SHEET_COMES_LATER: readonly PatternId[] = ['en']
+const SHEET_COMES_LATER: readonly PatternId[] = ['en', 'pre', 'mis', 'over_under', 'non', 'ment', 'or_ist', 'able', 'in_im', 'uni_bi_tri', 'ic', 'ous']
 
 /** Patterns that add to another on their sheet, so that their words have its spelling too: *hopping* also has the -ing of *jumping*. */
 const ADDS_TO: Partial<Record<PatternId, readonly PatternId[]>> = {

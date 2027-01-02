@@ -132,7 +132,8 @@ approved which animals these are, and how all twelve look, on 2026-12-31.
 For lessons 91 to 102, whose animals and drawings the owner approved on 2026-12-31: *bush baby*, *emu*, *oyster* with a pearl, *wolf*,
 *chipmunk*, *yak*, *polar bear*, *okapi*, *lynx*, *guinea pig*, *chamois* (a mountain animal a bit like a goat) and *gray catbird*.
 
-For *-en*, not approved yet: *golden eagle*.
+For *-en*, not approved yet: *golden eagle*. For lessons 104 to 114, which animals the owner agreed to on 2027-01-01: *robin*, *decorator crab*, *aardvark*, *albatross*, *cheetah*,
+*puffer fish*, *tapir*, *leaf insect*, *triceratops*, *manta ray* and *toucan*.
 
 ## Pictures
 
