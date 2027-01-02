@@ -63,6 +63,14 @@
     "width": 698,
     "height": 406
   },
+  "tree-parts": {
+    "width": 374,
+    "height": 573
+  },
+  "clearing-parts": {
+    "width": 699,
+    "height": 382
+  },
   "nest": {
     "width": 475,
     "height": 394
@@ -2024,6 +2032,10 @@
     "height": 1024
   },
   "inside-puff": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-parts": {
     "width": 1536,
     "height": 1024
   },

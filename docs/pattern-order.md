@@ -142,7 +142,7 @@ It waits for lesson 92, because few short words use it.
 
 ## What the wood needs
 
-Eight clearings of up to 16 nests. Which pattern goes in which is in `docs/wood.md`.
+Nine clearings of up to 16 nests. Which pattern goes in which is in `docs/wood.md`.
 
 ## Sources
 

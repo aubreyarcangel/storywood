@@ -43,6 +43,8 @@ const woodSheets = {
   'wood/clearings-4': ['clearing-sand'],
   'wood/trees-3': ['tree-puff'],
   'wood/clearings-5': ['clearing-puff'],
+  'wood/trees-4': ['tree-parts'],
+  'wood/clearings-6': ['clearing-parts'],
   'wood/nest': ['nest', 'egg', 'tile'],
   'wood/flower': ['flower'],
   'wood/ponds': ['pond', 'pond-lily'],
@@ -187,7 +189,7 @@ export const sets: readonly PictureSet[] = [
     eggs,
     offWater: { lily: 'pond-lily' },
     scenes: [
-      ...['green', 'birch', 'plum', 'autumn', 'blossom', 'fir', 'sand', 'puff'].map((land) => `wood/inside-${land}`),
+      ...['green', 'birch', 'plum', 'autumn', 'blossom', 'fir', 'sand', 'puff', 'parts'].map((land) => `wood/inside-${land}`),
       'wood/inside-garden',
       'stories/treehouse-room',
     ],
