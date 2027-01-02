@@ -503,6 +503,50 @@
     "width": 180,
     "height": 237
   },
+  "robin-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "decorator-crab-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "aardvark-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "albatross-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "cheetah-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "puffer-fish-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "tapir-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "leaf-insect-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "triceratops-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "manta-ray-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "toucan-egg": {
+    "width": 180,
+    "height": 237
+  },
   "seahorse-egg": {
     "width": 180,
     "height": 237
@@ -1667,6 +1711,138 @@
     "width": 556,
     "height": 620
   },
+  "robin-hatching": {
+    "width": 338,
+    "height": 335
+  },
+  "robin-baby": {
+    "width": 430,
+    "height": 427
+  },
+  "robin-grown": {
+    "width": 600,
+    "height": 611
+  },
+  "decorator-crab-hatching": {
+    "width": 338,
+    "height": 320
+  },
+  "decorator-crab-baby": {
+    "width": 430,
+    "height": 355
+  },
+  "decorator-crab-grown": {
+    "width": 600,
+    "height": 519
+  },
+  "aardvark-hatching": {
+    "width": 338,
+    "height": 423
+  },
+  "aardvark-baby": {
+    "width": 430,
+    "height": 458
+  },
+  "aardvark-grown": {
+    "width": 600,
+    "height": 617
+  },
+  "albatross-hatching": {
+    "width": 338,
+    "height": 296
+  },
+  "albatross-baby": {
+    "width": 430,
+    "height": 389
+  },
+  "albatross-grown": {
+    "width": 600,
+    "height": 539
+  },
+  "cheetah-hatching": {
+    "width": 338,
+    "height": 364
+  },
+  "cheetah-baby": {
+    "width": 372,
+    "height": 460
+  },
+  "cheetah-grown": {
+    "width": 503,
+    "height": 620
+  },
+  "puffer-fish-hatching": {
+    "width": 338,
+    "height": 343
+  },
+  "puffer-fish-baby": {
+    "width": 430,
+    "height": 352
+  },
+  "puffer-fish-grown": {
+    "width": 600,
+    "height": 519
+  },
+  "tapir-hatching": {
+    "width": 338,
+    "height": 359
+  },
+  "tapir-baby": {
+    "width": 430,
+    "height": 439
+  },
+  "tapir-grown": {
+    "width": 599,
+    "height": 620
+  },
+  "leaf-insect-hatching": {
+    "width": 338,
+    "height": 384
+  },
+  "leaf-insect-baby": {
+    "width": 322,
+    "height": 459
+  },
+  "leaf-insect-grown": {
+    "width": 478,
+    "height": 620
+  },
+  "triceratops-hatching": {
+    "width": 338,
+    "height": 413
+  },
+  "triceratops-baby": {
+    "width": 430,
+    "height": 433
+  },
+  "triceratops-grown": {
+    "width": 600,
+    "height": 598
+  },
+  "manta-ray-hatching": {
+    "width": 338,
+    "height": 343
+  },
+  "manta-ray-baby": {
+    "width": 429,
+    "height": 379
+  },
+  "manta-ray-grown": {
+    "width": 600,
+    "height": 542
+  },
+  "toucan-hatching": {
+    "width": 338,
+    "height": 309
+  },
+  "toucan-baby": {
+    "width": 430,
+    "height": 395
+  },
+  "toucan-grown": {
+    "width": 600,
+    "height": 593
+  },
   "beetle-hatching": {
     "width": 336,
     "height": 438
@@ -2050,181 +2226,5 @@
   "lily": {
     "width": 224,
     "height": 193
-  },
-  "robin-hatching": {
-    "width": 338,
-    "height": 335
-  },
-  "robin-baby": {
-    "width": 430,
-    "height": 427
-  },
-  "robin-grown": {
-    "width": 600,
-    "height": 611
-  },
-  "decorator-crab-hatching": {
-    "width": 338,
-    "height": 320
-  },
-  "decorator-crab-baby": {
-    "width": 430,
-    "height": 355
-  },
-  "decorator-crab-grown": {
-    "width": 600,
-    "height": 519
-  },
-  "aardvark-hatching": {
-    "width": 338,
-    "height": 472
-  },
-  "aardvark-baby": {
-    "width": 430,
-    "height": 458
-  },
-  "aardvark-grown": {
-    "width": 600,
-    "height": 617
-  },
-  "albatross-hatching": {
-    "width": 338,
-    "height": 296
-  },
-  "albatross-baby": {
-    "width": 430,
-    "height": 389
-  },
-  "albatross-grown": {
-    "width": 600,
-    "height": 539
-  },
-  "cheetah-hatching": {
-    "width": 338,
-    "height": 364
-  },
-  "cheetah-baby": {
-    "width": 372,
-    "height": 460
-  },
-  "cheetah-grown": {
-    "width": 503,
-    "height": 620
-  },
-  "puffer-fish-hatching": {
-    "width": 338,
-    "height": 343
-  },
-  "puffer-fish-baby": {
-    "width": 430,
-    "height": 352
-  },
-  "puffer-fish-grown": {
-    "width": 600,
-    "height": 519
-  },
-  "tapir-hatching": {
-    "width": 338,
-    "height": 407
-  },
-  "tapir-baby": {
-    "width": 430,
-    "height": 439
-  },
-  "tapir-grown": {
-    "width": 599,
-    "height": 620
-  },
-  "leaf-insect-hatching": {
-    "width": 338,
-    "height": 384
-  },
-  "leaf-insect-baby": {
-    "width": 322,
-    "height": 459
-  },
-  "leaf-insect-grown": {
-    "width": 478,
-    "height": 620
-  },
-  "triceratops-hatching": {
-    "width": 338,
-    "height": 413
-  },
-  "triceratops-baby": {
-    "width": 430,
-    "height": 433
-  },
-  "triceratops-grown": {
-    "width": 600,
-    "height": 598
-  },
-  "manta-ray-hatching": {
-    "width": 338,
-    "height": 343
-  },
-  "manta-ray-baby": {
-    "width": 429,
-    "height": 379
-  },
-  "manta-ray-grown": {
-    "width": 600,
-    "height": 542
-  },
-  "toucan-hatching": {
-    "width": 338,
-    "height": 309
-  },
-  "toucan-baby": {
-    "width": 430,
-    "height": 395
-  },
-  "toucan-grown": {
-    "width": 600,
-    "height": 593
-  },
-  "robin-egg": {
-    "width": 180,
-    "height": 237
-  },
-  "decorator-crab-egg": {
-    "width": 180,
-    "height": 237
-  },
-  "aardvark-egg": {
-    "width": 180,
-    "height": 237
-  },
-  "albatross-egg": {
-    "width": 180,
-    "height": 237
-  },
-  "cheetah-egg": {
-    "width": 180,
-    "height": 237
-  },
-  "puffer-fish-egg": {
-    "width": 180,
-    "height": 237
-  },
-  "tapir-egg": {
-    "width": 180,
-    "height": 237
-  },
-  "leaf-insect-egg": {
-    "width": 180,
-    "height": 237
-  },
-  "triceratops-egg": {
-    "width": 180,
-    "height": 237
-  },
-  "manta-ray-egg": {
-    "width": 180,
-    "height": 237
-  },
-  "toucan-egg": {
-    "width": 180,
-    "height": 237
   }
 }

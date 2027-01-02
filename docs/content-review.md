@@ -28,7 +28,11 @@ not check. `npm run check` catches part of this and proves none of it.
 5. **Pictures match the words**: color, number, and who is where. Someone who has not seen the word can name the picture: a lamp was once
    drawn as a light bulb. *In* shows the thing itself inside: juice was once a carton standing in a glass. The picture on a nest's sign is small, so look at it at phone size. Colors can change what a thing seems to be: a straw
    with red and white stripes looked like a candy cane. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
-   A creature is the same animal at every age and in every card of a set, with no white ring round its eyes: put hatching, baby and grown side by side, and match its colors, markings and stitching.
+   **The picture shows the word, not near it.** *Sits* is drawn sitting, and *wears* is on the body. Anything *in* a boat, a wagon or a box has the near side drawn
+   in front of it. When only a feeling or a manner changes, as in *nonstop* and *with enjoyment*, the wrong picture has none of the signs of the right one: no hearts, no row of hops.
+   A tall hat has no point, which looks like a witch's. Two round paws that meet, and a bent spoon or handle, have no rude outline.
+   No white paper is left inside a tail's loop, a car's window or the gap under an arm.
+   A creature is the same animal at every age and in every card of a set, with no white ring round its eyes: put hatching, baby and grown side by side, and match its colors, markings and stitching. In its shell it has a neck and shoulders, not a head alone.
    Look at each one at four times its size: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. A dark, short face under a hat
    or hair can read as a person, so what makes it that animal, such as its antlers or its long muzzle, shows clearly at a child's size. An
    animal doing a chore stands up: a dark brown moose was once drawn on its knees, scrubbing a floor. Whoever sleeps in a car is parked on grass, not on a road. Read picture notes too: write *round*, not *fat*.
